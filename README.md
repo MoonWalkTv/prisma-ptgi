@@ -4,6 +4,7 @@ Showcase site for **Prisma PTGI**, a path traced and ray traced shaderpack for M
 
 - Live site: https://prismaptgi.com
 - Get the shaderpack: https://www.patreon.com/cw/MoonWalkTv/membership
+- Community: https://discord.gg/TyTVbm5VgA
 
 This repository only contains the website (HTML and screenshots), not the shaderpack.
 
