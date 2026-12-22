@@ -12,507 +12,421 @@
 <meta property="og:url" content="https://prismaptgi.com/">
 <meta property="og:image" content="https://prismaptgi.com/img/warmocean-p.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0c14">
+<meta name="theme-color" content="#17181b">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: one cinematic column; every section is a "shot" with a full-width image moment,
-   text sits in a narrow measure beside or under it. Single dark look (a night sky lit by a prism). */
+/* White light goes in, the spectrum comes out: the page is neutral charcoal and white,
+   and the six prism colors only appear where light does (hero beam, rail, light swatches). */
+@font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 :root {
-  --night: #0a0c14;
-  --night-2: #111522;
-  --panel: #161b2b;
-  --line: #262d44;
-  --text: #ecedf4;
-  --muted: #9ba3bc;
-  --sun: #ffcf7a;
-  --sky: #86b8ff;
-  --spectrum: linear-gradient(90deg, #ff5d6c, #ffa94d, #ffe36e, #6dffb3, #5cc8ff, #a07bff);
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  color-scheme: dark;
+  --bg: #17181b; --surface: #1f2024; --raised: #292b30; --line: #303238; --line-strong: #4a4d55;
+  --text: #dddee2; --bright: #fff; --muted: #a8abb4; --link: #9ccbff;
+  --red: #ff5d6c; --orange: #ffa94d; --yellow: #ffe36e; --green: #6dffb3; --blue: #5cc8ff; --violet: #a07bff;
+  --display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(80px, 10vw, 144px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark; accent-color: var(--link);
 }
-* { box-sizing: border-box; }
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-body { margin: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--night);
-  color: var(--text);
-  font: 400 17px/1.6 var(--body);
-  overflow-x: hidden;
-}
-img { max-width: 100%; display: block; }
-a { color: var(--sky); }
-:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
-.wrap {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding-left: var(--gutter-l);
-  padding-right: var(--gutter-r);
-}
-.eyebrow {
-  font: 600 12px/1 var(--mono);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(32px, 5vw, 58px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
-h3 { font-size: 22px; font-weight: 700; }
-p { margin: 0; max-width: 62ch; color: #cfd3e2; }
-.spectral {
-  background: var(--spectrum);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 9s linear infinite;
-}
-@keyframes shimmer { to { background-position: -200% 0; } }
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scrollbar-color: var(--line-strong) var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--text); font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: #3d5f86; color: #fff; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 500; color: var(--bright); letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, .9rem + 3vw, 3rem); line-height: 1.1; }
+h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.015em; }
+p { margin: 0; text-wrap: pretty; }
+b { font-weight: 600; color: var(--bright); }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+code { font: 400 .86em/1.5 var(--mono); color: var(--bright); overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+section { scroll-margin-top: 64px; }
+.window { scroll-margin-top: 88px; }
+.wrap { width: 100%; max-width: calc(1160px + 2 * var(--gutter)); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.block { padding-block: calc(var(--section) / 2); }
+.head { max-width: 720px; margin: 0 auto clamp(36px, 5vw, 60px); text-align: center; }
+.head p { margin-top: 16px; font-size: 1.0625rem; color: var(--muted); }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.solid { fill: currentColor; stroke: none; }
+.skip { position: absolute; left: 12px; top: 12px; z-index: 30; padding: 10px 16px; border-radius: 99px; background: var(--bright); color: var(--bg); translate: 0 -200%; }
+.skip:focus { translate: none; }
 
-/* ---------------- top bar ---------------- */
-/* The bar always sits on a dark, blurred band: the hero sky behind it is bright (clouds, sun),
-   so a fade-to-transparent gradient left the links unreadable. */
-.bar {
-  position: fixed; inset: 0 0 auto 0; z-index: 20;
-  padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(8,10,18,.62);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  transition: background .3s ease, border-color .3s ease;
-}
-.bar.solid { background: rgba(8,10,18,.9); border-bottom-color: var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; min-width: 0; }
-.logo canvas { width: 28px; height: 28px; flex: 0 0 auto; }
-.logo-text { display: grid; gap: 3px; }
-.logo-text b { font: 800 18px/1 var(--display); letter-spacing: .02em; }
-.logo-text small { font: 600 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #b9c0d6; }
-.logo-text small em { font-style: normal; color: var(--sun); }
-.bar nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.bar nav a { color: #dfe3ef; text-decoration: none; font: 500 14px/1 var(--body); }
-.bar nav a:hover { color: #fff; }
-.bar nav a.nav-cta { padding: 9px 14px; border-radius: 10px; color: #0a0c14; font-weight: 700; background: var(--spectrum); background-size: 200% 100%; animation: shimmer 9s linear infinite; }
-@media (max-width: 900px) { .bar nav a:not(.nav-cta) { display: none; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 22px; border: 1px solid transparent; border-radius: 99px;
+  font: 600 1rem/1.2 var(--body); text-decoration: none; background: #f5f5f3; color: #17181b; transition: background .15s, border-color .15s; }
+.btn:hover { background: #fff; }
+.btn:active { background: #d9d9d6; }
+.btn.ghost { background: color-mix(in srgb, var(--bg) 60%, transparent); border-color: var(--line-strong); color: var(--bright); }
+.btn.ghost:hover { border-color: #7d818b; background: var(--raised); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
-/* ---------------- hero ---------------- */
-.hero { position: relative; min-height: min(92vh, 900px); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
-.hero-stage { position: absolute; inset: 0; z-index: -2; }
-.hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: drift 26s ease-in-out infinite alternate; }
-.hero-stage .p { clip-path: inset(0 0 0 0); }
-.hero-stage.reveal .p { animation: drift 26s ease-in-out infinite alternate, wipe 3.2s cubic-bezier(.7,0,.2,1) .4s both; }
-@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes drift { from { transform: scale(1.06) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
-.beam {
-  position: absolute; top: -10%; bottom: -10%; width: 3px; left: 0; z-index: -1;
-  background: var(--spectrum);
-  box-shadow: 0 0 24px 6px rgba(255,220,150,.55), 0 0 90px 30px rgba(140,180,255,.25);
-  opacity: 0; transform: skewX(-8deg);
-}
-.hero-stage.reveal ~ .beam { animation: beam 3.2s cubic-bezier(.7,0,.2,1) .4s both; }
-@keyframes beam { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-/* Scrim: dark at the bottom (into the page), along the left edge (behind the text column)
-   and at the very top (behind the bar), so every line of hero text sits on a dark base. */
-.hero::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(to top, var(--night) 3%, rgba(10,12,20,.62) 36%, rgba(10,12,20,.18) 66%, rgba(10,12,20,.6) 100%),
-    linear-gradient(90deg, rgba(8,10,18,.78) 0%, rgba(8,10,18,.5) 38%, rgba(8,10,18,.08) 68%, rgba(8,10,18,0) 100%);
-}
-#motes { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.hero .wrap { padding-block: 132px 56px; display: grid; gap: 22px; }
-.hero-kicker { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.hero .eyebrow {
-  color: #eef0f7; padding: 9px 13px; border-radius: 999px;
-  background: rgba(8,10,18,.66); border: 1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.hero .eyebrow b { color: var(--sun); font-weight: 600; }
-.new-badge {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 9px; border-radius: 999px; text-decoration: none;
-  font: 600 12px/1 var(--mono); letter-spacing: .1em; color: #eef0f7;
-  background: rgba(8,10,18,.66); border: 1px solid rgba(109,255,179,.45);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.new-badge span { padding: 4px 6px; border-radius: 5px; background: #6dffb3; color: #06120c; }
-.new-badge:hover { border-color: #6dffb3; }
-.hero h1 {
-  font-size: clamp(56px, 13vw, 168px); line-height: .86; font-weight: 800; letter-spacing: -.045em;
-  filter: drop-shadow(0 6px 30px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.35));
-}
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; background: transparent; border-bottom: 1px solid transparent; transition: background .2s, border-color .2s; }
+.bar.solid { background: var(--bg); border-color: var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; max-width: 1440px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bright); text-decoration: none; font: 500 1.125rem/1 var(--display); letter-spacing: -.01em; white-space: nowrap; }
+.brand svg { width: 30px; height: 30px; }
+.links { display: flex; align-items: center; gap: 28px; }
+.links a:not(.btn) { color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem; padding-block: 8px; }
+.links a:not(.btn):hover { color: var(--bright); }
+.links .btn, .menu .btn { min-height: 36px; padding: 6px 18px; font-size: .9375rem; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--bright); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary .icon { width: 24px; height: 24px; }
+.menu div { position: absolute; right: 0; top: 52px; display: grid; width: 230px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 20px 40px -12px rgb(0 0 0 / .6); }
+.menu a:not(.btn) { padding: 11px 12px; color: var(--text); text-decoration: none; font-weight: 500; }
+.menu .btn { margin-top: 8px; min-height: 44px; }
+@media (max-width: 860px) { .links { display: none; } .menu { display: block; } }
+
+/* hero */
+.hero { position: relative; margin-top: -65px; padding-top: 65px; overflow-x: clip; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(720px 460px at 24% 250px, rgb(255 255 255 / .085), transparent 100%), radial-gradient(900px 380px at 50% 640px, rgb(255 255 255 / .045), transparent 100%); }
+.hero .wrap { position: relative; }
+.prism { width: clamp(112px, 12vw, 148px); aspect-ratio: 1; margin: clamp(44px, 7vh, 84px) auto 0; overflow: visible; position: relative; z-index: -1; }
+.hero h1 { font-size: clamp(2.6rem, .7rem + 6vw, 5.25rem); line-height: 1.02; letter-spacing: -.035em; margin-top: 18px; }
 .hero h1 span { display: block; }
-.hero .lede { font-size: clamp(17px, 2vw, 21px); color: #eef0f7; max-width: 46ch; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
-.hero .lede b { color: #fff; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag { font: 600 12px/1 var(--mono); letter-spacing: .08em; padding: 8px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(8,10,18,.62); color: #eef0f7; backdrop-filter: blur(6px); }
-.hero-hint { display: flex; align-items: center; gap: 10px; color: #c3c9dc; font: 500 13px/1.4 var(--mono); text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-.hero-hint b { color: var(--text); font-weight: 600; }
-
-/* ---------------- compare slider ---------------- */
-section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 40px; }
-.sec-head { display: grid; gap: 14px; margin-bottom: 30px; }
-.compare {
-  position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%;
-  border-radius: 14px; overflow: hidden; background: var(--night-2);
-  box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px var(--line);
-  touch-action: pan-y; user-select: none; cursor: ew-resize;
+.lead { max-width: 560px; margin: 22px auto 30px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--text); }
+.needs { margin-top: 18px; font-size: .875rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .ray { stroke-dasharray: 3100; animation: ray .9s var(--ease) both; }
+  .fan { transform-origin: 336px 250px; animation: fan 1.5s var(--ease) .55s both; }
+  @keyframes ray { from { stroke-dashoffset: 3100; } to { stroke-dashoffset: 0; } }
+  @keyframes fan { from { transform: scale(.05, .3); opacity: 0; } to { transform: none; opacity: 1; } }
 }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease; }
+
+/* comparison window */
+.window { display: grid; grid-template-columns: 218px minmax(0, 1fr); margin-top: clamp(48px, 7vw, 84px); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); text-align: left;
+  box-shadow: 0 50px 90px -30px rgb(0 0 0 / .75), 0 12px 30px -10px rgb(0 0 0 / .4); }
+.scenes { display: flex; flex-direction: column; border-right: 1px solid var(--line); padding: 6px; }
+.scene { flex: 1 1 0; display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: 500 .9rem/1.2 var(--body); text-align: left; cursor: pointer; }
+.scene img { width: 46px; height: 28px; object-fit: cover; border-radius: 4px; }
+.scene:hover { color: var(--bright); background: #26282d; }
+.scene[aria-pressed=true] { color: var(--bright); background: #33363d; }
+.scene:focus-visible { outline-offset: -2px; border-radius: 7px; }
+.status { grid-column: 1 / -1; display: flex; gap: 6px 20px; justify-content: space-between; padding: 13px 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.status b { white-space: nowrap; font-weight: 500; }
+.under { max-width: 640px; margin: 22px auto 0; font-size: .875rem; color: var(--muted); }
+.compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0d0e10; user-select: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+.compare.fading img { opacity: .25; }
 .compare .top { clip-path: inset(0 0 0 var(--pos, 50%)); }
-.compare .handle {
-  position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; transform: translateX(-1px);
-  background: var(--spectrum); box-shadow: 0 0 18px rgba(255,230,170,.7); pointer-events: none;
+.compare .handle { position: absolute; inset-block: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.compare .knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #17181b; box-shadow: 0 4px 14px rgb(0 0 0 / .4); }
+.compare .lab { position: absolute; bottom: 14px; padding: 5px 11px; border-radius: 99px; background: rgb(16 17 20 / .82); color: #fff; font: 500 .8125rem/1.3 var(--body); pointer-events: none; }
+.compare .l { left: 14px; } .compare .r { right: 14px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) .knob { outline: 3px solid var(--link); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .window { grid-template-columns: minmax(0, 1fr); }
+  .window .compare { order: -1; }
+  .scenes { order: 1; flex-direction: row; overflow-x: auto; border: 0; border-top: 1px solid var(--line); gap: 4px; scrollbar-width: thin; }
+  .scene { flex: none; min-height: 48px; padding-right: 12px; white-space: nowrap; }
+  .status { flex-direction: column; border-top: 0; padding-top: 14px; }
 }
-.compare .knob {
-  position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; transform: translate(-50%, -50%);
-  border-radius: 50%; background: rgba(10,12,20,.7); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px);
-  display: grid; place-items: center;
-}
-.compare .knob svg { width: 22px; height: 22px; fill: none; stroke: var(--text); stroke-width: 2; }
-.compare .lab {
-  position: absolute; bottom: 14px; font: 600 11px/1 var(--mono); letter-spacing: .16em; padding: 8px 10px; border-radius: 6px;
-  background: rgba(10,12,20,.6); backdrop-filter: blur(6px); pointer-events: none;
-}
-.compare .lab.l { left: 14px; color: var(--muted); }
-.compare .lab.r { right: 14px; color: var(--text); }
-.compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-.compare.fading img { opacity: .2; }
 
-.scene-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
-.scene-meta h3 { font-size: clamp(20px, 2.4vw, 28px); }
-.scene-meta .eyebrow { color: var(--sun); }
-.scene-meta p { font-size: 15px; color: var(--muted); }
-.chips { display: flex; gap: 10px; overflow-x: auto; padding: 18px 2px 8px; scrollbar-width: thin; }
-.chip {
-  flex: 0 0 auto; width: 132px; display: grid; gap: 7px; padding: 0; border: 0; background: none; color: var(--muted);
-  font: 500 13px/1.2 var(--body); text-align: left; cursor: pointer;
+/* light path rail */
+.rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
+.rail::before { content: ""; position: absolute; left: 6px; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, #fff 0 25%, var(--yellow) 50%, var(--orange) 66%, var(--red) 75%, var(--violet) 88%, transparent); opacity: .65; }
+.rail li { position: relative; padding-top: 38px; }
+.rail li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--c); background: var(--bg); }
+.rail .icon { width: 22px; height: 22px; margin-bottom: 12px; color: var(--muted); }
+.rail p { margin-top: 8px; font-size: .9688rem; color: var(--muted); }
+@media (max-width: 860px) {
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .rail::before { left: 6px; right: auto; top: 6px; bottom: 0; width: 1px; height: auto; background: linear-gradient(#fff 0 25%, var(--yellow) 50%, var(--red) 75%, var(--violet)); }
+  .rail li { padding: 0 0 0 36px; } .rail li::before { top: 4px; } .rail .icon { display: none; }
 }
-.chip img { width: 132px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; outline: 1px solid var(--line); transition: transform .25s ease, outline-color .25s; }
-.chip:hover img { transform: translateY(-3px); }
-.chip[aria-pressed=true] { color: var(--text); }
-.chip[aria-pressed=true] img { outline: 2px solid var(--sun); }
 
-/* ---------------- feature shots ---------------- */
-.split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+/* features */
+.frame { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0d0e10; }
+.split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
 .split.flip .copy { order: -1; }
+.copy h2 { font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem); }
+.copy p { margin-top: 16px; color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: .9375rem; font-weight: 500; }
+.swatches li { display: flex; align-items: center; gap: 9px; }
+.swatches i { width: 13px; height: 13px; border-radius: 3px; background: var(--c); }
 @media (max-width: 860px) { .split, .split.flip { grid-template-columns: minmax(0, 1fr); } .split.flip .copy { order: 0; } }
-.copy { display: grid; gap: 18px; min-width: 0; }
-.facts { display: grid; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; }
-.facts li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; color: #cfd3e2; font-size: 15.5px; }
-.facts li i { width: 10px; height: 10px; margin-top: 7px; border-radius: 2px; background: var(--c, var(--sun)); box-shadow: 0 0 12px var(--c, var(--sun)); transform: rotate(45deg); }
-.shot { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px var(--line); }
-.shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform 1.2s ease; }
-.shot:hover img { transform: scale(1.03); }
-.shot figcaption { position: absolute; left: 14px; bottom: 14px; font: 600 11px/1.3 var(--mono); letter-spacing: .12em; padding: 8px 10px; border-radius: 6px; background: rgba(10,12,20,.6); backdrop-filter: blur(6px); max-width: calc(100% - 28px); }
-.sweep::before {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(105deg, transparent 40%, rgba(255,240,210,.22) 50%, transparent 60%);
-  transform: translateX(-100%);
-}
-.sweep.lit::before { animation: sweep 1.6s ease .2s; }
-@keyframes sweep { to { transform: translateX(100%); } }
 
-/* colored light section */
-.rgb { position: relative; overflow: hidden; }
-.rgb::before {
-  content: ""; position: absolute; inset: -20% -10%; z-index: -1; opacity: .5;
-  background:
-    radial-gradient(40% 50% at 18% 40%, rgba(70,110,255,.35), transparent 70%),
-    radial-gradient(35% 45% at 50% 55%, rgba(255,60,60,.30), transparent 70%),
-    radial-gradient(40% 50% at 82% 45%, rgba(60,255,120,.28), transparent 70%);
-  animation: breathe 7s ease-in-out infinite alternate;
-}
-.rgb { isolation: isolate; }
-@keyframes breathe { from { opacity: .35; transform: scale(1); } to { opacity: .6; transform: scale(1.06); } }
-.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
-.sw { display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font: 500 13.5px/1 var(--body); }
-.sw b { width: 14px; height: 14px; border-radius: 3px; background: var(--c); box-shadow: 0 0 14px 2px var(--c); animation: pulse 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
-@keyframes pulse { 50% { box-shadow: 0 0 22px 6px var(--c); } }
+.band { display: grid; grid-template-columns: minmax(0, 1.25fr) auto auto; gap: 32px clamp(36px, 6vw, 88px); align-items: center; padding-block: clamp(44px, 5vw, 68px); border-block: 1px solid var(--line); }
+.band p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
+.band dl { margin: 0; }
+.band dt { font-size: .9375rem; color: var(--muted); }
+.band dd { margin: 0 0 6px; font: 500 clamp(2.2rem, 1.2rem + 2.6vw, 3.5rem)/1 var(--display); letter-spacing: -.035em; color: var(--bright); white-space: nowrap; }
+.band dl { display: flex; flex-direction: column-reverse; }
+@media (max-width: 960px) { .band { grid-template-columns: auto auto; justify-content: start; } .band > div { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .band { grid-template-columns: minmax(0, 1fr); } }
 
-/* gallery */
-.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
-.gallery .shot:nth-child(1) { grid-column: span 7; }
-.gallery .shot:nth-child(2) { grid-column: span 5; }
-.gallery .shot:nth-child(3) { grid-column: span 4; }
-.gallery .shot:nth-child(4) { grid-column: span 4; }
-.gallery .shot:nth-child(5) { grid-column: span 4; }
-.gallery .shot img { height: 100%; aspect-ratio: auto; min-height: 220px; }
-@media (max-width: 760px) { .gallery .shot { grid-column: span 12 !important; } }
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 20px; }
+.gallery figure { margin: 0; grid-column: span 2; }
+.gallery figure:nth-child(-n+2) { grid-column: span 3; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.gallery figcaption { margin-top: 11px; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 700px) { .gallery figure, .gallery figure:nth-child(-n+2) { grid-column: span 6; } }
 
-/* tech sheet */
-.sheet { width: 100%; border-collapse: collapse; font-size: 15px; }
-.sheet-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--night-2); }
-.sheet th, .sheet td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.sheet tr:last-child th, .sheet tr:last-child td { border-bottom: 0; }
-.sheet th { font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); width: 32%; }
-.sheet td { color: #dde0ea; font-variant-numeric: tabular-nums; }
-.sheet td code { font-family: var(--mono); font-size: 13.5px; color: var(--sun); }
-
-/* buttons */
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 12px;
-  font: 700 16px/1 var(--display); letter-spacing: .01em; text-decoration: none; color: #0a0c14;
-  background: var(--spectrum); background-size: 200% 100%; animation: shimmer 9s linear infinite;
-  box-shadow: 0 10px 40px -10px rgba(255,200,120,.55); transition: transform .2s ease, box-shadow .2s ease;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(255,200,120,.75); }
-.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; }
-.btn.ghost { background: rgba(10,12,20,.5); color: var(--text); border: 1px solid rgba(255,255,255,.25); box-shadow: none; animation: none; backdrop-filter: blur(6px); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 48px); }
+.news .frame { aspect-ratio: 16 / 9; }
+.news .frame img, .news .frame svg { width: 100%; height: 100%; object-fit: cover; }
+.news h3 { margin-top: 22px; font-size: 1.5rem; }
+.news h3 small { margin-left: 8px; font: 500 .875rem/1 var(--body); letter-spacing: 0; color: var(--muted); }
+.news p { margin-top: 8px; }
+.news ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: .9688rem; color: var(--muted); }
+@media (max-width: 760px) { .news { grid-template-columns: minmax(0, 1fr); } }
 
 /* plans */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } }
-.plan {
-  position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 20px; padding: 28px 24px 24px; border-radius: 18px;
-  background: linear-gradient(170deg, var(--panel), var(--night-2)); border: 1px solid var(--line);
-}
-.plan::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 18px 18px 0 0; background: var(--accent); }
-.plan.featured { border-color: var(--accent); box-shadow: 0 30px 80px -40px var(--accent); }
-.plan.featured .pill { position: absolute; top: -12px; right: 20px; background: var(--night); color: var(--accent); border-color: var(--accent); }
-.plan-top { display: grid; gap: 10px; }
-.plan .lvl { display: flex; gap: 8px; }
-.plan .lvl i { width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: rgba(255,255,255,.15); }
-.plan .lvl i.on { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.plan h3 { font-size: 34px; letter-spacing: -.02em; color: var(--accent); }
-.plan h3.spectral { color: transparent; }
-.plan-price { display: flex; align-items: baseline; gap: 8px; }
-.plan-price b { font: 800 44px/1 var(--display); letter-spacing: -.03em; }
-.plan-price span { font: 600 13px/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
-.plan-ver { font-size: 14.5px; color: var(--muted); }
-.plan-ver b { color: var(--text); }
-.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
-.plan-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; color: #cfd3e2; font-size: 15px; }
-.plan-list li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--accent); }
-.plan .btn { justify-content: center; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; }
+.plan { display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 36px); }
+.plan + .plan { border-left: 1px solid var(--line); }
+.plan.main { background: var(--raised); border: 0; margin: -13px 0; border-radius: 14px; box-shadow: 0 30px 50px -24px rgb(0 0 0 / .7); padding-block: calc(clamp(24px, 2.8vw, 36px) + 13px); }
+.plan.main + .plan { border-left: 0; }
+.price { display: flex; align-items: baseline; gap: 8px; margin-top: 18px; color: var(--muted); }
+.price b { font: 500 2.75rem/1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.plan .inc { margin-top: 12px; font-size: .9375rem; color: var(--muted); }
+.plan ul { flex: 1; margin: 24px 0 28px; padding: 0; list-style: none; display: grid; gap: 11px; align-content: start; font-size: .9688rem; }
+.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 11px; }
+.plan li .icon { margin-top: 3px; width: 17px; height: 17px; color: var(--muted); }
+.fine { font-size: .875rem; color: var(--muted); }
+.plans + .fine { max-width: 76ch; margin: 38px auto 0; text-align: center; }
+@media (max-width: 860px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan + .plan { border-left: 0; } .plan.main { margin: 0; border-radius: 0; box-shadow: none; padding-block: clamp(24px, 2.8vw, 36px); order: -1; border-radius: 13px 13px 0 0; } .plan:last-child { border-top: 1px solid var(--line); } }
 
-/* download */
-.dl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
-@media (max-width: 860px) { .dl { grid-template-columns: minmax(0, 1fr); } }
-.dl-card {
-  position: relative; display: grid; gap: 20px; align-content: start; padding: clamp(22px, 3vw, 34px); border-radius: 18px;
-  background: linear-gradient(160deg, var(--panel), var(--night-2)); border: 1px solid var(--line); overflow: hidden;
-}
-.dl-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--spectrum); }
-.dl-ver { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.dl-ver b { font: 800 clamp(44px, 6vw, 64px)/1 var(--display); letter-spacing: -.03em; }
-.pill { font: 600 11px/1 var(--mono); letter-spacing: .14em; padding: 7px 10px; border-radius: 999px; background: rgba(109,255,179,.12); color: #6dffb3; border: 1px solid rgba(109,255,179,.35); }
-.pill.old { background: rgba(155,163,188,.1); color: var(--muted); border-color: var(--line); }
-.dl-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; margin: 0; font-size: 14.5px; }
-.dl-meta dt { font: 600 12px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.dl-meta dd { margin: 0; color: #dde0ea; min-width: 0; overflow-wrap: anywhere; }
-.dl-meta code { font: 400 12.5px/1.5 var(--mono); color: var(--sun); }
-.dl-note { font-size: 13.5px; color: var(--muted); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
-.steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: s; color: #cfd3e2; font-size: 15.5px; }
-.steps li::before {
-  content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
-  font: 700 16px/1 var(--display); color: var(--text); background: var(--night); border: 1px solid var(--line);
-}
-.steps b { color: var(--text); }
-.steps code { font: 400 13px/1.5 var(--mono); color: var(--sun); overflow-wrap: anywhere; }
+.install { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); }
+.install h2 { font-size: clamp(1.75rem, 1rem + 2vw, 2.25rem); margin-bottom: 26px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; color: var(--muted); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line-strong); border-radius: 50%; font: 600 .875rem/1 var(--body); color: var(--bright); }
+.install .fine { margin-top: 26px; }
+.meta { margin: 0; font-size: .9375rem; }
+.meta div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.meta div:last-child { border-bottom: 1px solid var(--line); }
+.meta dt { color: var(--muted); } .meta dd { margin: 0; }
+@media (max-width: 860px) { .install { grid-template-columns: minmax(0, 1fr); } }
 
 /* versions */
-.ver-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
-.ver-tab {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; cursor: pointer;
-  font: 600 14px/1 var(--mono); color: var(--muted); background: var(--night-2); border: 1px solid var(--line);
-  transition: color .2s, border-color .2s, background .2s;
-}
-.ver-tab:hover { color: var(--text); }
-.ver-tab[aria-selected=true] { color: var(--text); border-color: var(--sun); background: var(--panel); }
-.ver-tab .dot { width: 7px; height: 7px; border-radius: 50%; background: #6dffb3; box-shadow: 0 0 10px #6dffb3; }
-.ver-panel { border: 1px solid var(--line); border-radius: 16px; background: var(--night-2); padding: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
+.versions { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.ver-tabs { position: sticky; top: 88px; display: grid; gap: 2px; }
+.ver-tab { padding: 10px 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--body); text-align: left; cursor: pointer; white-space: nowrap; }
+.ver-tab:hover { color: var(--bright); background: var(--surface); }
+.ver-tab[aria-selected=true] { color: var(--bright); background: var(--raised); }
 .ver-panel[hidden] { display: none; }
-.ver-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-.ver-head h3 { font-size: clamp(22px, 3vw, 30px); }
-.ver-panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.ver-panel li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: baseline; color: #cfd3e2; font-size: 15.5px; }
-.ver-panel li span { font: 600 10.5px/1 var(--mono); letter-spacing: .12em; padding: 6px 7px; border-radius: 5px; text-align: center; }
-.k-new { color: #6dffb3; background: rgba(109,255,179,.1); }
-.k-imp { color: var(--sky); background: rgba(134,184,255,.12); }
-.k-fix { color: var(--sun); background: rgba(255,207,122,.12); }
-.k-rem { color: #ff8a8a; background: rgba(255,120,120,.1); }
-@media (max-width: 520px) { .ver-panel li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .ver-panel li span { justify-self: start; } }
-.ver-sub { display: grid; gap: 12px; padding-top: 18px; border-top: 1px dashed var(--line); }
-.ver-sub h4 { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font: 700 17px/1.3 var(--display); }
-.ver-sub h4 code { font: 600 12.5px/1 var(--mono); color: var(--sun); padding: 5px 7px; border-radius: 5px; background: rgba(255,207,122,.1); }
-
-/* what's new in v21 */
-.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 900px) { .news { grid-template-columns: minmax(0, 1fr); } }
-.news-card {
-  position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 18px; overflow: hidden;
-  background: linear-gradient(170deg, var(--panel), var(--night-2)); border: 1px solid var(--line);
+.ver-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.ver-head h3 { font-size: 1.75rem; }
+.pill { font-size: .9375rem; color: var(--muted); }
+.ver-sub { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+.ver-sub h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.125rem; letter-spacing: -.01em; }
+.ver-sub h4 code { color: var(--muted); letter-spacing: 0; }
+.ver-panel ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 13px; }
+.ver-panel li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px; font-size: .9688rem; }
+.ver-panel li span { font-weight: 600; font-size: .875rem; line-height: 1.75; }
+.ver-panel > p { margin-top: 18px; max-width: 68ch; }
+.k-new { color: #83e6b2; } .k-imp { color: var(--link); } .k-fix { color: #f3c98b; } .k-rem { color: #ff9ba3; }
+@media (max-width: 760px) {
+  .versions { grid-template-columns: minmax(0, 1fr); }
+  .ver-tabs { position: static; display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .ver-panel li { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
-.news-art { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: #070910; border-bottom: 1px solid var(--line); }
-.news-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.news-art .ver { position: absolute; left: 14px; top: 14px; font: 600 11px/1 var(--mono); letter-spacing: .14em; padding: 7px 9px; border-radius: 6px; background: rgba(8,10,18,.72); color: #eef0f7; border: 1px solid rgba(255,255,255,.14); }
-.news-body { display: grid; gap: 14px; align-content: start; padding: clamp(20px, 3vw, 28px); }
-.news-body h3 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.01em; }
-.news-body .facts li { font-size: 15px; }
-.glass-patch { animation: glow 5.5s ease-in-out infinite alternate; }
-@keyframes glow { from { opacity: .55; } to { opacity: .95; } }
-.shine { animation: shine 6s ease-in-out infinite; }
-@keyframes shine { 0%, 100% { transform: translateX(-60px); opacity: 0; } 30% { opacity: .9; } 60% { transform: translateX(60px); opacity: 0; } }
 
-/* creator */
-.maker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center;
-  padding: clamp(24px, 4vw, 44px); border-radius: 22px; border: 1px solid var(--line);
-  background: radial-gradient(70% 120% at 0% 0%, rgba(92,200,255,.12), transparent 60%), radial-gradient(60% 120% at 100% 100%, rgba(160,123,255,.14), transparent 60%), var(--night-2); }
-@media (max-width: 700px) { .maker { grid-template-columns: minmax(0, 1fr); } }
-.moon { position: relative; width: clamp(120px, 18vw, 170px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
-.moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 3px; background: conic-gradient(#ff5d6c, #ffa94d, #ffe36e, #6dffb3, #5cc8ff, #a07bff, #ff5d6c);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 14s linear infinite; }
-@keyframes spin { to { transform: rotate(1turn); } }
-.moon svg { width: 72%; height: 72%; }
-.maker-copy { display: grid; gap: 16px; min-width: 0; }
-.maker-copy h2 { font-size: clamp(30px, 4.4vw, 50px); }
-.maker-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-.maker-stats span { font: 600 12px/1 var(--mono); letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: #dfe3ef; }
-.maker-stats b { color: var(--sun); font-weight: 600; }
+.sheet { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { padding: 16px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sheet tr:last-child > * { border-bottom: 1px solid var(--line); }
+.sheet th { width: 24%; padding-right: 24px; font-weight: 500; color: var(--bright); }
+.sheet td { color: var(--muted); }
+@media (max-width: 600px) { .sheet, .sheet tbody, .sheet tr, .sheet th, .sheet td { display: block; width: 100%; } .sheet th { padding-bottom: 0; } .sheet td { border-top: 0; padding-top: 4px; } .sheet tr:last-child th { border-bottom: 0; } }
 
-/* real screenshots in news cards */
-.news-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-/* community */
-.community { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center;
-  padding: clamp(24px, 4vw, 44px); border-radius: 22px; border: 1px solid var(--line);
-  background: radial-gradient(70% 120% at 0% 0%, rgba(114,137,255,.20), transparent 60%), radial-gradient(60% 120% at 100% 100%, rgba(160,123,255,.14), transparent 60%), var(--night-2); }
-@media (max-width: 700px) { .community { grid-template-columns: minmax(0, 1fr); } }
-.community .crest { width: clamp(110px, 16vw, 160px); aspect-ratio: 1; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(114,137,255,.8); }
-.community .crest img { width: 100%; height: 100%; display: block; }
-.community-copy { display: grid; gap: 16px; min-width: 0; }
-.community-copy h2 { font-size: clamp(30px, 4.4vw, 50px); }
-.chan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; list-style: none; margin: 0; padding: 0; }
-@media (max-width: 700px) { .chan { grid-template-columns: minmax(0, 1fr); } }
-.chan li { font-size: 15px; color: #cfd3e2; }
-.chan code { font: 600 13px/1 var(--mono); color: #aab6ff; background: rgba(114,137,255,.12); padding: 4px 6px; border-radius: 5px; margin-right: 6px; }
-.btn.discord { background: #5865f2; color: #fff; box-shadow: 0 10px 40px -12px rgba(88,101,242,.9); animation: none; }
-.btn.discord:hover { box-shadow: 0 16px 50px -10px rgba(114,137,255,.95); }
+.chan { margin: 0; padding: 0; list-style: none; }
+.chan li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--line); color: var(--muted); }
+.chan li:last-child { border-bottom: 1px solid var(--line); }
+#community .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#community .actions { justify-content: flex-start; margin-top: 28px; }
+@media (max-width: 860px) { #community .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .chan li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
-footer { padding-block: 56px calc(48px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
-footer .wrap { display: grid; gap: 14px; }
-footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
-.copyright { font: 600 13px/1.4 var(--mono); color: var(--text); letter-spacing: .04em; }
+.maker { padding-block: var(--section); text-align: center; }
+.maker svg.moon { width: 84px; margin: 0 auto 22px; }
+.maker p { max-width: 620px; margin: 18px auto 30px; font-size: 1.0625rem; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero-stage img { transform: none; }
-  html { scroll-behavior: auto; }
-}
+footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 72px) 40px; font-size: .9375rem; color: var(--muted); }
+.foot { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.foot p { margin-top: 16px; max-width: 40ch; }
+.foot h2 { font: 600 .9375rem/1.4 var(--body); letter-spacing: 0; margin-bottom: 8px; }
+.foot a:not(.brand) { display: block; width: fit-content; padding-block: 5px; color: var(--muted); text-decoration: none; }
+.foot a:not(.brand):hover { color: var(--bright); }
+.legal { display: grid; gap: 12px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); font-size: .8438rem; }
+.legal p { max-width: 110ch; }
+@media (max-width: 760px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot > div:first-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="30 60 456 360"><path d="M240 88 400 392H80Z" fill="none" stroke="#f0f0ee" stroke-width="30" stroke-linejoin="round"/><path d="M40 278 150 258" stroke="#fff" stroke-width="22" stroke-linecap="round"/><g stroke-width="17" stroke-linecap="round"><path d="M345 246 465 176" stroke="#ff5d6c"/><path d="M345 247 465 211" stroke="#ffa94d"/><path d="M345 248 465 246" stroke="#ffe36e"/><path d="M345 250 465 281" stroke="#6dffb3"/><path d="M345 251 465 317" stroke="#5cc8ff"/><path d="M345 252 465 352" stroke="#a07bff"/></g></symbol>
+  <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.873-.892.077.077 0 0 1-.007-.128c.126-.094.251-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top"><canvas id="logoPrism" width="56" height="56" aria-hidden="true"></canvas><span class="logo-text"><b>Prisma PTGI</b><small>by <em>MoonWalk</em></small></span></a>
-    <nav aria-label="Sections">
-      <a href="#compare">Compare</a>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#raytracing">Features</a>
       <a href="#new">What's new</a>
-      <a href="#raytracing">Ray tracing</a>
-      <a href="#lights">Colored light</a>
-      <a href="#worlds">Worlds</a>
+      <a href="#install">Install</a>
       <a href="#versions">Versions</a>
       <a href="#community">Discord</a>
-      <a href="#moonwalk">MoonWalk</a>
-      <a class="nav-cta" href="#download">Plans</a>
+      <a class="btn ghost" href="#download">Get Prisma</a>
     </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <div>
+        <a href="#raytracing">Features</a>
+        <a href="#new">What's new</a>
+        <a href="#install">Install</a>
+        <a href="#versions">Versions</a>
+        <a href="#community">Discord</a>
+        <a class="btn" href="#download">Get Prisma</a>
+      </div>
+    </details>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" aria-label="Prisma PTGI">
-    <div class="hero-stage" id="heroStage">
-      <img class="v" src="img/warmocean-v.jpg" alt="Warm ocean in Minecraft without shaders">
-      <img class="p" src="img/warmocean-p.jpg" alt="The same ocean with Prisma PTGI: turquoise water, sun reflections and volumetric clouds">
-    </div>
-    <div class="beam" aria-hidden="true"></div>
-    <canvas id="motes" aria-hidden="true"></canvas>
+<main id="main">
+  <section class="hero" id="top" aria-label="Prisma PTGI">
     <div class="wrap">
-      <div class="hero-kicker">
-        <span class="eyebrow">Shaderpack for Iris · by <b>MoonWalk</b></span>
-        <a class="new-badge" href="#new"><span>NEW</span>v22 · starry nights, aurora &amp; SEUS-style lamps</a>
+      <svg class="prism" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <linearGradient id="gRay" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="-2300" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="gFade" gradientUnits="userSpaceOnUse" cx="336" cy="250" r="2700"><stop offset="0" stop-color="#fff"/><stop offset=".07" stop-color="#fff" stop-opacity=".62"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <mask id="mFade" maskUnits="userSpaceOnUse" x="300" y="-2000" width="3000" height="4600"><rect x="300" y="-2000" width="3000" height="4600" fill="url(#gFade)"/></mask>
+          <filter id="fFan" filterUnits="userSpaceOnUse" x="300" y="-1300" width="3000" height="3300"><feGaussianBlur stdDeviation="7"/></filter>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9aab0"/></linearGradient>
+        </defs>
+        <path class="ray" d="M-2850 803 150 258" stroke="url(#gRay)" stroke-width="13" fill="none"/>
+        <g class="fan"><g mask="url(#mFade)"><g filter="url(#fFan)"><path d="M330 238 L3228 -526 L3301 -168 L330 242Z" fill="#ff5d6c"/><path d="M330 242 L3301 -168 L3330 198 L330 246Z" fill="#ffa94d"/><path d="M330 246 L3330 198 L3314 564 L330 250Z" fill="#ffe36e"/><path d="M330 250 L3314 564 L3253 925 L330 254Z" fill="#6dffb3"/><path d="M330 254 L3253 925 L3149 1276 L330 258Z" fill="#5cc8ff"/><path d="M330 258 L3149 1276 L3003 1612 L330 262Z" fill="#a07bff"/></g></g></g>
+        <path d="M240 88 400 392H80Z" fill="#1d1e22" stroke="url(#gBody)" stroke-width="27" stroke-linejoin="round"/>
+      </svg>
+      <h1><span>Light that</span> <span>really bounces.</span></h1>
+      <p class="lead">Prisma PTGI is a path traced and ray traced shaderpack for Minecraft Java, made by MoonWalk.</p>
+      <div class="actions">
+        <a class="btn" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-get"/></svg>Get Prisma</a>
+        <a class="btn ghost" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
       </div>
-      <h1><span class="spectral">Prisma</span><span>PTGI</span></h1>
-      <p class="lede">Light that really bounces. Voxel path tracing and ray tracing for Minecraft Java: exact shadows, colored light that spreads block by block, <b>light that takes the color of stained glass</b>, and real LabPBR materials.</p>
-      <div class="hero-tags">
-        <span class="tag">PATH TRACING</span><span class="tag">RAY TRACED SHADOWS</span><span class="tag">COLORED LIGHTS</span><span class="tag">LABPBR 1.3</span><span class="tag">STAINED GLASS LIGHT</span><span class="tag">BIOME WATER</span>
+      <p class="needs">Latest version v22 · from €2.99/month · needs Fabric, Sodium and Iris</p>
+
+      <div class="window" id="compare">
+        <div class="scenes" id="scenes" role="group" aria-label="Choose a scene"></div>
+        <div class="compare" id="cmp">
+          <img id="cmpV" src="img/noon-v.jpg" alt="Midday in vanilla Minecraft" width="1600" height="901">
+          <img class="top" id="cmpP" src="img/noon-p.jpg" alt="Midday with Prisma PTGI" width="1600" height="901" fetchpriority="high">
+          <div class="handle"><div class="knob"><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg></div></div><span class="lab l">Vanilla</span><span class="lab r">Prisma</span>
+          <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparison position between vanilla and Prisma">
+        </div>
+        <div class="status" aria-live="polite"><b id="sceneTag">Village · 12:00</b><span id="sceneText">Blue sky with volumetric cumulus and cirrus, soft shadows, water reflecting the village.</span></div>
       </div>
-      <div class="hero-actions">
-        <a class="btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Get it · from €2.99/month</a>
-        <a class="btn ghost" href="#compare">Compare with vanilla</a>
-      </div>
-      <div class="hero-hint">The light beam turns <b>vanilla</b> into <b>Prisma</b> · same spot, same moment</div>
+      <p class="under">Drag the line. Every pair was captured from the same spot at the same time of day, switching the shaders off and on again (HIGH profile, v20).</p>
     </div>
   </section>
 
-  <section id="compare">
+  <section class="block" style="padding-top:var(--section)" aria-labelledby="h-path">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Vanilla vs Prisma</span>
-        <h2>Drag the line. <span class="spectral">See what changes.</span></h2>
-        <p>Every pair was captured from the same spot at the same time of day, switching the shaders off and on again. Vanilla Minecraft on the left, Prisma PTGI on the HIGH profile on the right (captured with v20).</p>
-      </div>
-      <div class="compare" id="cmp" style="--pos:50%">
-        <img class="bot" id="cmpV" src="img/noon-v.jpg" alt="">
-        <img class="top" id="cmpP" src="img/noon-p.jpg" alt="">
-        <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
-        <span class="lab l">VANILLA</span><span class="lab r">PRISMA PTGI</span>
-        <input type="range" id="cmpRange" min="0" max="100" value="50" step="0.1" aria-label="Comparison position between vanilla and Prisma">
-      </div>
-      <div class="scene-meta">
-        <div><span class="eyebrow" id="sceneTag">Village · 12:00</span><h3 id="sceneTitle">Midday</h3></div>
-        <p id="sceneText">Blue sky with volumetric cumulus and cirrus, soft shadows, water reflecting the village.</p>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Choose a scene"></div>
+      <div class="head"><h2 id="h-path">From the sun to the last wall</h2></div>
+      <ol class="rail">
+        <li style="--c:#fff"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>Voxels</h3><p>The world around you is turned into voxels every frame, so rays can travel through it.</p></li>
+        <li style="--c:#fff3b8"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><h3>Shadows</h3><p>Rays find what the sun really reaches, block by block near you, with a shadow map out to 192 blocks for everything else.</p></li>
+        <li style="--c:var(--orange)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l6 15 5-10 4 8M15 17h3.500v-3.500M3 21h18"/></svg><h3>Bounces</h3><p>A patch of sunlight on the floor brightens the walls and ceiling, while interiors stay dark where light can't reach.</p></li>
+        <li style="--c:var(--violet)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.500 6.600 6.500 11.200a6.500 6.500 0 0 1-13 0C5.500 9.600 12 3 12 3ZM9 14.500a3 3 0 0 0 3 3"/></svg><h3>Color</h3><p>Block light spreads through a colored 3D volume, and stained glass tints the light that crosses it.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="new">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">What's new · latest v22</span>
-        <h2>Materials that feel real. <span class="spectral">Glass that paints the light.</span></h2>
-        <p>The biggest additions since the comparisons above were captured: a night sky with thousands of stars and aurora, lamps that light a room like SEUS, full support for LabPBR resource packs, and sunlight, moonlight and torchlight that take the color of stained glass. The cards below with a screenshot are real in-game captures.</p>
+  <section class="block" id="raytracing">
+    <div class="wrap split">
+      <div class="compare frame">
+        <img src="img/lab_window-v.jpg" alt="Room lit by a window, vanilla" loading="lazy">
+        <img class="top" src="img/lab_window-p.jpg" alt="The same room with Prisma: a patch of sunlight on the floor and light bouncing off the walls" loading="lazy">
+        <div class="handle"><div class="knob"><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg></div></div><span class="lab l">Vanilla</span><span class="lab r">Prisma</span>
+        <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Window room comparison">
       </div>
+      <div class="copy">
+        <h2>The sun comes in. The room lights up.</h2>
+        <p>Rays travel through the voxel world to find out what the sun really reaches and where the light comes from.</p>
+        <p><b>Doors and windows matter.</b> Open a door and the light comes in, close it and the room goes dark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="lights">
+    <div class="wrap split flip">
+      <div class="compare frame" style="--pos:27%">
+        <img src="img/lab_night-v.jpg" alt="Lapis, redstone and emerald blocks in the dark, vanilla" loading="lazy">
+        <img class="top" src="img/lab_night-p.jpg" alt="The same blocks with Prisma: blue, red and green light coloring the floor and walls" loading="lazy">
+        <div class="handle"><div class="knob"><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg></div></div><span class="lab l">Vanilla</span><span class="lab r">Prisma</span>
+        <input type="range" min="0" max="100" value="27" step="0.1" aria-label="Colored light comparison">
+      </div>
+      <div class="copy">
+        <h2>Every light has its own color.</h2>
+        <p>Block light spreads block by block like Minecraft's own light, and path tracing adds the bounces. Faces turned toward a light get more of it, faces turned away stay in shadow.</p>
+        <ul class="swatches">
+          <li><i style="--c:#ff3b24"></i>Redstone</li><li><i style="--c:#2a63ff"></i>Lapis lazuli</li><li><i style="--c:#2bff5a"></i>Emerald</li><li><i style="--c:#1fd2ff"></i>Soul torch</li><li><i style="--c:#ff8a2a"></i>Torch</li>
+        </ul>
+        <p class="fine">Redstone, lapis and emerald blocks glow by default. Diamond, gold, amethyst and ores can be switched on in the "Glowing Blocks" menu. A light held in either hand shines with the color of that item.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-band">
+    <div class="wrap"><div class="band">
+      <div><h2 id="h-band">The world, rebuilt every frame</h2><p>Light travels through the real blocks around you. Stairs, slabs and doors cast their real shape.</p></div>
+      <dl><dt>voxel blocks around you</dt><dd>128 × 96 × 128</dd></dl>
+      <dl><dt>blocks of shadow distance</dt><dd>192</dd></dl>
+    </div></div>
+  </section>
+
+  <section class="block" id="worlds">
+    <div class="wrap">
+      <div class="head"><h2>From cherry groves to snowy peaks</h2><p>A hand-tuned palette for the sky, sun and moon, volumetric clouds, and water that takes the color of its biome: turquoise in warm oceans, dark green in swamps.</p></div>
+      <div class="gallery">
+        <figure><img src="img/cherry-p.jpg" alt="Cherry grove at sunset with light rays" loading="lazy" width="1600" height="901"><figcaption>Cherry grove at sunset</figcaption></figure>
+        <figure><img src="img/warmocean-p.jpg" alt="Sun reflecting on a warm ocean" loading="lazy" width="1600" height="901"><figcaption>Warm ocean. Islands show up in the water even when they are off screen.</figcaption></figure>
+        <figure><img src="img/peaks-p.jpg" alt="Snowy mountains under a high sun" loading="lazy" width="1600" height="901"><figcaption>Jagged peaks</figcaption></figure>
+        <figure><img src="img/badlands-p.jpg" alt="Colored terraces of the badlands" loading="lazy" width="1600" height="901"><figcaption>Badlands</figcaption></figure>
+        <figure><img src="img/hero_sunset-p.jpg" alt="Golden sunset over the ocean" loading="lazy" width="1600" height="901"><figcaption>Ocean at golden hour</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="new">
+    <div class="wrap">
+      <div class="head"><h2>What's new in v21 and v22</h2><p>The biggest additions since the comparisons above were captured.</p></div>
       <div class="news">
-        <article class="news-card">
-          <div class="news-art"><img src="img/v21-night-p.jpg" alt="Prisma PTGI at night: a Nether portal glowing under a moonlit sky" loading="lazy"><span class="ver">v21</span></div>
-          <div class="news-body">
-            <h3>Starry nights and lamps like SEUS</h3>
-            <p>Nights are no longer pitch black, and a room lit by a lamp finally looks like a lit room.</p>
-            <ul class="facts">
-              <li><i style="--c:#a07bff"></i><span><b>Thousands of colored stars</b> and the <b>Milky Way</b> that turn with the sky, an <b>aurora borealis</b> in snowy biomes, and a new <b>Night brightness</b> option.</span></li>
-              <li><i style="--c:#ffb13d"></i><span><b>Lamps keep their color</b> and fade out softly: redstone lamps, glowstone, sea lanterns and shroomlights each have their own tone, with darker interiors and caves.</span></li>
-              <li><i style="--c:#2bd4ff"></i><span><b>Colored glass works as a filter</b>, half blocks are no longer full cubes for GI and shadows, and a new debug view helps tune the light.</span></li>
-            </ul>
-          </div>
+        <article>
+          <div class="frame"><img src="img/v22-portal-p.jpg" alt="Prisma PTGI v22: a lit Nether portal at sunset" loading="lazy"></div>
+          <h3>Every fix in one version <small>v22</small></h3>
+          <p>v22 collects all the corrections made since v21, with no changes to how it looks or plays.</p>
+          <ul><li><b>Back where they belong</b>: the moon in the sky, block cracks on Minecraft 26.2 and the enchantment glint on armor and items.</li><li><b>Nether portal</b> glows and lights its surroundings purple; the lava cauldron (only the lava glows) and the enchanting table give light.</li><li><b>Thin blocks</b> (potted plants, chains, candles, corals, bamboo, shelves…) stop casting square black shadows, and sky light no longer leaks through doors and slabs.</li></ul>
         </article>
-        <article class="news-card">
-          <div class="news-art"><img src="img/v22-portal-p.jpg" alt="Prisma PTGI v22: a lit Nether portal at sunset" loading="lazy"><span class="ver">v22</span></div>
-          <div class="news-body">
-            <h3>Every fix in one version</h3>
-            <p>v22 collects all the corrections made since v21, with no changes to how it looks or plays.</p>
-            <ul class="facts">
-              <li><i style="--c:#ff5d6c"></i><span><b>Back where they belong</b>: the moon in the sky, block cracks on Minecraft 26.2 and the enchantment glint on armor and items.</span></li>
-              <li><i style="--c:#a07bff"></i><span><b>Nether portal</b> glows and lights its surroundings purple; the lava cauldron (only the lava glows) and the enchanting table give light.</span></li>
-              <li><i style="--c:#6dffb3"></i><span><b>Thin blocks</b> (potted plants, chains, candles, corals, bamboo, shelves…) stop casting square black shadows, and sky light no longer leaks through doors and slabs.</span></li>
-            </ul>
-          </div>
+        <article>
+          <div class="frame"><img src="img/v21-night-p.jpg" alt="Prisma PTGI at night: a Nether portal glowing under a moonlit sky" loading="lazy"></div>
+          <h3>Starry nights and lamps like SEUS <small>v21</small></h3>
+          <p>Nights are no longer pitch black, and a room lit by a lamp finally looks like a lit room.</p>
+          <ul><li><b>Thousands of colored stars</b> and the <b>Milky Way</b> that turn with the sky, an <b>aurora borealis</b> in snowy biomes, and a new <b>Night brightness</b> option.</li><li><b>Lamps keep their color</b> and fade out softly: redstone lamps, glowstone, sea lanterns and shroomlights each have their own tone, with darker interiors and caves.</li><li><b>Colored glass works as a filter</b>, half blocks are no longer full cubes for GI and shadows, and a new debug view helps tune the light.</li></ul>
         </article>
-        <article class="news-card">
-          <div class="news-art"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunlight passing through a stained glass window and painting colored patches on the floor">
+        <article>
+          <div class="frame"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunlight passing through a stained glass window and painting colored patches on the floor">
 <defs><linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a29"/><stop offset="1" stop-color="#0f1320"/></linearGradient>
 <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151925"/><stop offset="1" stop-color="#0b0e17"/></linearGradient>
 <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".22"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
@@ -522,23 +436,17 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
 <g stroke="#1c2233" stroke-width="2"><line x1="0" y1="282" x2="-120" y2="400"/><line x1="100" y1="282" x2="-20" y2="400"/><line x1="200" y1="282" x2="80" y2="400"/><line x1="300" y1="282" x2="180" y2="400"/><line x1="400" y1="282" x2="280" y2="400"/><line x1="500" y1="282" x2="380" y2="400"/><line x1="600" y1="282" x2="480" y2="400"/><line x1="700" y1="282" x2="580" y2="400"/><line x1="800" y1="282" x2="680" y2="400"/></g>
 <polygon points="300,46 460,46 760.0,392.0 560.0,392.0" fill="url(#gBeam)"/>
 <polygon points="304.4,72.7 348.9,72.7 538.8,300.3 486.8,300.3" fill="#ff4d5e" opacity=".07"/><polygon points="357.8,72.7 402.2,72.7 594.3,300.3 542.3,300.3" fill="#ffb13d" opacity=".07"/><polygon points="411.1,72.7 455.6,72.7 649.9,300.3 597.9,300.3" fill="#ffe14d" opacity=".07"/><polygon points="304.4,126.0 348.9,126.0 571.0,337.0 519.0,337.0" fill="#3dff8f" opacity=".07"/><polygon points="357.8,126.0 402.2,126.0 631.0,337.0 579.0,337.0" fill="#2bd4ff" opacity=".07"/><polygon points="411.1,126.0 455.6,126.0 691.0,337.0 639.0,337.0" fill="#4d6bff" opacity=".07"/><polygon points="304.4,179.3 348.9,179.3 603.2,373.7 551.2,373.7" fill="#a35cff" opacity=".07"/><polygon points="357.8,179.3 402.2,179.3 667.7,373.7 615.7,373.7" fill="#ff4dc4" opacity=".07"/><polygon points="411.1,179.3 455.6,179.3 732.1,373.7 680.1,373.7" fill="#ff7a3d" opacity=".07"/>
-<g filter="url(#fGlow)" opacity=".7"><polygon class="glass-patch" style="animation-delay:0.00s" points="470.0,282.0 523.3,282.0 557.8,318.7 500.0,318.7" fill="#ff4d5e"/><polygon class="glass-patch" style="animation-delay:0.35s" points="523.3,282.0 576.7,282.0 615.6,318.7 557.8,318.7" fill="#ffb13d"/><polygon class="glass-patch" style="animation-delay:0.70s" points="576.7,282.0 630.0,282.0 673.3,318.7 615.6,318.7" fill="#ffe14d"/><polygon class="glass-patch" style="animation-delay:1.05s" points="500.0,318.7 557.8,318.7 592.2,355.3 530.0,355.3" fill="#3dff8f"/><polygon class="glass-patch" style="animation-delay:1.40s" points="557.8,318.7 615.6,318.7 654.4,355.3 592.2,355.3" fill="#2bd4ff"/><polygon class="glass-patch" style="animation-delay:1.75s" points="615.6,318.7 673.3,318.7 716.7,355.3 654.4,355.3" fill="#4d6bff"/><polygon class="glass-patch" style="animation-delay:2.10s" points="530.0,355.3 592.2,355.3 626.7,392.0 560.0,392.0" fill="#a35cff"/><polygon class="glass-patch" style="animation-delay:2.45s" points="592.2,355.3 654.4,355.3 693.3,392.0 626.7,392.0" fill="#ff4dc4"/><polygon class="glass-patch" style="animation-delay:2.80s" points="654.4,355.3 716.7,355.3 760.0,392.0 693.3,392.0" fill="#ff7a3d"/></g><g filter="url(#fSoft)"><polygon class="glass-patch" style="animation-delay:0.00s" points="470.0,282.0 523.3,282.0 557.8,318.7 500.0,318.7" fill="#ff4d5e"/><polygon class="glass-patch" style="animation-delay:0.35s" points="523.3,282.0 576.7,282.0 615.6,318.7 557.8,318.7" fill="#ffb13d"/><polygon class="glass-patch" style="animation-delay:0.70s" points="576.7,282.0 630.0,282.0 673.3,318.7 615.6,318.7" fill="#ffe14d"/><polygon class="glass-patch" style="animation-delay:1.05s" points="500.0,318.7 557.8,318.7 592.2,355.3 530.0,355.3" fill="#3dff8f"/><polygon class="glass-patch" style="animation-delay:1.40s" points="557.8,318.7 615.6,318.7 654.4,355.3 592.2,355.3" fill="#2bd4ff"/><polygon class="glass-patch" style="animation-delay:1.75s" points="615.6,318.7 673.3,318.7 716.7,355.3 654.4,355.3" fill="#4d6bff"/><polygon class="glass-patch" style="animation-delay:2.10s" points="530.0,355.3 592.2,355.3 626.7,392.0 560.0,392.0" fill="#a35cff"/><polygon class="glass-patch" style="animation-delay:2.45s" points="592.2,355.3 654.4,355.3 693.3,392.0 626.7,392.0" fill="#ff4dc4"/><polygon class="glass-patch" style="animation-delay:2.80s" points="654.4,355.3 716.7,355.3 760.0,392.0 693.3,392.0" fill="#ff7a3d"/></g>
+<g filter="url(#fGlow)" opacity=".7"><polygon points="470.0,282.0 523.3,282.0 557.8,318.7 500.0,318.7" fill="#ff4d5e"/><polygon points="523.3,282.0 576.7,282.0 615.6,318.7 557.8,318.7" fill="#ffb13d"/><polygon points="576.7,282.0 630.0,282.0 673.3,318.7 615.6,318.7" fill="#ffe14d"/><polygon points="500.0,318.7 557.8,318.7 592.2,355.3 530.0,355.3" fill="#3dff8f"/><polygon points="557.8,318.7 615.6,318.7 654.4,355.3 592.2,355.3" fill="#2bd4ff"/><polygon points="615.6,318.7 673.3,318.7 716.7,355.3 654.4,355.3" fill="#4d6bff"/><polygon points="530.0,355.3 592.2,355.3 626.7,392.0 560.0,392.0" fill="#a35cff"/><polygon points="592.2,355.3 654.4,355.3 693.3,392.0 626.7,392.0" fill="#ff4dc4"/><polygon points="654.4,355.3 716.7,355.3 760.0,392.0 693.3,392.0" fill="#ff7a3d"/></g><g filter="url(#fSoft)"><polygon points="470.0,282.0 523.3,282.0 557.8,318.7 500.0,318.7" fill="#ff4d5e"/><polygon points="523.3,282.0 576.7,282.0 615.6,318.7 557.8,318.7" fill="#ffb13d"/><polygon points="576.7,282.0 630.0,282.0 673.3,318.7 615.6,318.7" fill="#ffe14d"/><polygon points="500.0,318.7 557.8,318.7 592.2,355.3 530.0,355.3" fill="#3dff8f"/><polygon points="557.8,318.7 615.6,318.7 654.4,355.3 592.2,355.3" fill="#2bd4ff"/><polygon points="615.6,318.7 673.3,318.7 716.7,355.3 654.4,355.3" fill="#4d6bff"/><polygon points="530.0,355.3 592.2,355.3 626.7,392.0 560.0,392.0" fill="#a35cff"/><polygon points="592.2,355.3 654.4,355.3 693.3,392.0 626.7,392.0" fill="#ff4dc4"/><polygon points="654.4,355.3 716.7,355.3 760.0,392.0 693.3,392.0" fill="#ff7a3d"/></g>
 <rect x="290" y="36" width="180" height="180" fill="#2a2f3f" rx="3"/>
 <rect x="300" y="46" width="160" height="160" fill="#0c0f18"/>
 <g filter="url(#fGlow)" opacity=".55"><rect x="304" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ff4d5e"/><rect x="357.3333333333333" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ffb13d"/><rect x="410.6666666666667" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ffe14d"/><rect x="304" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#3dff8f"/><rect x="357.3333333333333" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#2bd4ff"/><rect x="410.6666666666667" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#4d6bff"/><rect x="304" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#a35cff"/><rect x="357.3333333333333" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#ff4dc4"/><rect x="410.6666666666667" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#ff7a3d"/></g><rect x="304" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ff4d5e"/><rect x="357.3333333333333" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ffb13d"/><rect x="410.6666666666667" y="50" width="45.333333333333336" height="45.333333333333336" fill="#ffe14d"/><rect x="304" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#3dff8f"/><rect x="357.3333333333333" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#2bd4ff"/><rect x="410.6666666666667" y="103.33333333333334" width="45.333333333333336" height="45.333333333333336" fill="#4d6bff"/><rect x="304" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#a35cff"/><rect x="357.3333333333333" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#ff4dc4"/><rect x="410.6666666666667" y="156.66666666666669" width="45.333333333333336" height="45.333333333333336" fill="#ff7a3d"/>
-</svg><span class="ver">v21</span></div>
-          <div class="news-body">
-            <h3>Light through stained glass</h3>
-            <p>Turn on <b>Colored glass light</b> and every stained glass window becomes a light filter, like in a church.</p>
-            <ul class="facts">
-              <li><i style="--c:#ff4dc4"></i><span><b>Colored patches of sun and moon</b> on the floor, also inside the volumetric light shafts.</span></li>
-              <li><i style="--c:#2bd4ff"></i><span><b>Torchlight is tinted</b> on the other side of a window; path traced GI and skylight are tinted too.</span></li>
-              <li><i style="--c:#3dff8f"></i><span><b>Color bleeding</b>: light bouncing off colored blocks tints what's next to them. Clear glass, panes and water stay neutral.</span></li>
-            </ul>
-          </div>
+</svg></div>
+          <h3>Light through stained glass <small>v21</small></h3>
+          <p>Turn on <b>Colored glass light</b> and every stained glass window becomes a light filter, like in a church.</p>
+          <ul><li><b>Colored patches of sun and moon</b> on the floor, also inside the volumetric light shafts.</li><li><b>Torchlight is tinted</b> on the other side of a window; path traced GI and skylight are tinted too.</li><li><b>Color bleeding</b>: light bouncing off colored blocks tints what's next to them. Clear glass, panes and water stay neutral.</li></ul>
         </article>
-        <article class="news-card">
-          <div class="news-art"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Iron, gold and copper blocks with sharp metallic highlights next to a parallax mapped brick block">
+        <article>
+          <div class="frame"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Iron, gold and copper blocks with sharp metallic highlights next to a parallax mapped brick block">
 <defs><clipPath id="cFace"><rect width="80" height="80"/></clipPath>
 <linearGradient id="mIronT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset=".55" stop-color="#aeb7c4"/><stop offset="1" stop-color="#cfd6e0"/></linearGradient>
 <linearGradient id="mGoldT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#f2be3a"/><stop offset="1" stop-color="#ffd86a"/></linearGradient>
@@ -549,182 +457,73 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
 <radialGradient id="rgFloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1d2337"/><stop offset="1" stop-color="#070910"/></radialGradient></defs>
 <rect width="800" height="400" fill="url(#rgFloor)"/>
 <g fill="#000" opacity=".45"><ellipse cx="130" cy="282" rx="78" ry="16"/><ellipse cx="310" cy="282" rx="78" ry="16"/><ellipse cx="490" cy="282" rx="78" ry="16"/><ellipse cx="670" cy="282" rx="78" ry="16"/></g>
-<g transform="matrix(0.866 .5 -0.866 .5 130 120)"><rect width="80" height="80" fill="url(#mIronT)"/><ellipse class="shine" cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlW)"/></g><g transform="matrix(0.866 .5 0 1 60.72 160)"><rect width="80" height="80" fill="#8f99a8"/></g><g transform="matrix(0.866 -.5 0 1 130 200)"><rect width="80" height="80" fill="#5d6573"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="130" y="318" text-anchor="middle">IRON</text><g transform="matrix(0.866 .5 -0.866 .5 310 120)"><rect width="80" height="80" fill="url(#mGoldT)"/><ellipse class="shine" cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlY)"/></g><g transform="matrix(0.866 .5 0 1 240.72 160)"><rect width="80" height="80" fill="#d9a52b"/></g><g transform="matrix(0.866 -.5 0 1 310 200)"><rect width="80" height="80" fill="#9c6f12"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="310" y="318" text-anchor="middle">GOLD</text><g transform="matrix(0.866 .5 -0.866 .5 490 120)"><rect width="80" height="80" fill="url(#mCopT)"/><ellipse class="shine" cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlO)"/></g><g transform="matrix(0.866 .5 0 1 420.72 160)"><rect width="80" height="80" fill="#c56a42"/></g><g transform="matrix(0.866 -.5 0 1 490 200)"><rect width="80" height="80" fill="#8a4325"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="490" y="318" text-anchor="middle">COPPER</text><g transform="matrix(0.866 .5 -0.866 .5 670 120)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g></g><g transform="matrix(0.866 .5 0 1 600.72 160)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g><rect width="80" height="80" fill="#000" opacity=".28"/></g><g transform="matrix(0.866 -.5 0 1 670 200)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g><rect width="80" height="80" fill="#000" opacity=".28"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="670" y="318" text-anchor="middle">PARALLAX</text>
-</svg><span class="ver">v21</span></div>
-          <div class="news-body">
-            <h3>Full LabPBR 1.3 support</h3>
-            <p>A new <b>PBR Materials</b> menu for resource packs that ship normal and specular maps.</p>
-            <ul class="facts">
-              <li><i style="--c:#ffd86a"></i><span><b>Real metals</b>: iron, gold, copper and the rest reflect with their own color, with sharp GGX highlights from the sun, moon, block lights and the light in your hand.</span></li>
-              <li><i style="--c:#86b8ff"></i><span><b>Parallax occlusion mapping</b> from the height map, with its own shadows toward the sun.</span></li>
-              <li><i style="--c:#6dffb3"></i><span><b>Subsurface scattering</b> for leaves, <b>porosity in the rain</b> (porous blocks darken, dense ones turn glossy) and emission straight from the texture.</span></li>
-            </ul>
-          </div>
+<g transform="matrix(0.866 .5 -0.866 .5 130 120)"><rect width="80" height="80" fill="url(#mIronT)"/><ellipse cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlW)"/></g><g transform="matrix(0.866 .5 0 1 60.72 160)"><rect width="80" height="80" fill="#8f99a8"/></g><g transform="matrix(0.866 -.5 0 1 130 200)"><rect width="80" height="80" fill="#5d6573"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="130" y="318" text-anchor="middle">IRON</text><g transform="matrix(0.866 .5 -0.866 .5 310 120)"><rect width="80" height="80" fill="url(#mGoldT)"/><ellipse cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlY)"/></g><g transform="matrix(0.866 .5 0 1 240.72 160)"><rect width="80" height="80" fill="#d9a52b"/></g><g transform="matrix(0.866 -.5 0 1 310 200)"><rect width="80" height="80" fill="#9c6f12"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="310" y="318" text-anchor="middle">GOLD</text><g transform="matrix(0.866 .5 -0.866 .5 490 120)"><rect width="80" height="80" fill="url(#mCopT)"/><ellipse cx="40" cy="40" rx="26" ry="26" fill="url(#rgHlO)"/></g><g transform="matrix(0.866 .5 0 1 420.72 160)"><rect width="80" height="80" fill="#c56a42"/></g><g transform="matrix(0.866 -.5 0 1 490 200)"><rect width="80" height="80" fill="#8a4325"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="490" y="318" text-anchor="middle">COPPER</text><g transform="matrix(0.866 .5 -0.866 .5 670 120)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g></g><g transform="matrix(0.866 .5 0 1 600.72 160)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g><rect width="80" height="80" fill="#000" opacity=".28"/></g><g transform="matrix(0.866 -.5 0 1 670 200)"><rect width="80" height="80" fill="#3e414a"/><g clip-path="url(#cFace)"><rect width="80" height="80" fill="#3e414a"/><rect x="-38" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="14" width="36" height="4" fill="#5d616b"/><rect x="-38" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="14" width="36" height="4" fill="#5d616b"/><rect x="2" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="14" width="36" height="4" fill="#5d616b"/><rect x="42" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="2" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="14" width="36" height="4" fill="#5d616b"/><rect x="82" y="2" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="34" width="36" height="4" fill="#5d616b"/><rect x="-18" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="34" width="36" height="4" fill="#5d616b"/><rect x="22" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="34" width="36" height="4" fill="#5d616b"/><rect x="62" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="22" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="34" width="36" height="4" fill="#5d616b"/><rect x="102" y="22" width="36" height="2.5" fill="#b4b8c2"/><rect x="-38" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-38" y="54" width="36" height="4" fill="#5d616b"/><rect x="-38" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="2" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="2" y="54" width="36" height="4" fill="#5d616b"/><rect x="2" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="42" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="42" y="54" width="36" height="4" fill="#5d616b"/><rect x="42" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="82" y="42" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="82" y="54" width="36" height="4" fill="#5d616b"/><rect x="82" y="42" width="36" height="2.5" fill="#b4b8c2"/><rect x="-18" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="-18" y="74" width="36" height="4" fill="#5d616b"/><rect x="-18" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="22" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="22" y="74" width="36" height="4" fill="#5d616b"/><rect x="22" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="62" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="62" y="74" width="36" height="4" fill="#5d616b"/><rect x="62" y="62" width="36" height="2.5" fill="#b4b8c2"/><rect x="102" y="62" width="36" height="16" rx="1.5" fill="#8b8f99"/><rect x="102" y="74" width="36" height="4" fill="#5d616b"/><rect x="102" y="62" width="36" height="2.5" fill="#b4b8c2"/></g><rect width="80" height="80" fill="#000" opacity=".28"/></g><text fill="#c3c9dc" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" letter-spacing="2.4" x="670" y="318" text-anchor="middle">PARALLAX</text>
+</svg></div>
+          <h3>Full LabPBR 1.3 support <small>v21</small></h3>
+          <p>A new <b>PBR Materials</b> menu for resource packs that ship normal and specular maps.</p>
+          <ul><li><b>Real metals</b>: iron, gold, copper and the rest reflect with their own color, with sharp GGX highlights from the sun, moon, block lights and the light in your hand.</li><li><b>Parallax occlusion mapping</b> from the height map, with its own shadows toward the sun.</li><li><b>Subsurface scattering</b> for leaves, <b>porosity in the rain</b> (porous blocks darken, dense ones turn glossy) and emission straight from the texture.</li></ul>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="raytracing">
-    <div class="wrap split">
-      <div class="compare" id="cmpRt" style="--pos:50%">
-        <img class="bot" src="img/lab_window-v.jpg" alt="Room lit by a window, vanilla">
-        <img class="top" src="img/lab_window-p.jpg" alt="The same room with Prisma: a patch of sunlight on the floor and light bouncing off the walls">
-        <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
-        <span class="lab l">VANILLA</span><span class="lab r">PRISMA PTGI</span>
-        <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Window room comparison">
-      </div>
-      <div class="copy">
-        <span class="eyebrow">Ray tracing + path tracing</span>
-        <h2>The sun comes in.<br><span class="spectral">The room lights up.</span></h2>
-        <p>The world around you is turned into voxels every frame. Rays travel through it to find out what the sun really reaches and where the light comes from.</p>
-        <ul class="facts">
-          <li><i></i><span><b>Ray traced shadows</b> block by block near the player, with a shadow map out to 192 blocks for everything else.</span></li>
-          <li><i style="--c: var(--sky)"></i><span><b>Path traced global illumination</b>: the patch of sunlight on the floor brightens the walls and ceiling, while interiors stay dark where light can't reach.</span></li>
-          <li><i style="--c: #6dffb3"></i><span><b>Doors and windows matter</b>: open a door and the light comes in, close it and the room goes dark.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap" style="margin-top: clamp(28px, 5vw, 56px)">
-      <div class="split flip">
-        <figure class="shot sweep" style="margin:0"><img src="img/warmocean-p.jpg" alt="Sun reflecting on a warm ocean" loading="lazy"><figcaption>REFLECTIONS · VOXEL + SCREEN SPACE</figcaption></figure>
-        <div class="copy">
-          <span class="eyebrow">Reflections</span>
-          <h3>Water that mirrors the real world</h3>
-          <p>Reflections search the voxel world first, then the screen, then the sky and its clouds: islands show up in the water even when they are off screen, and the sun leaves a trail of light on the waves.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="lights" class="rgb">
-    <div class="wrap split flip">
-      <div class="compare" id="cmpRgb" style="--pos:50%">
-        <img class="bot" src="img/lab_night-v.jpg" alt="Lapis, redstone and emerald blocks in the dark, vanilla">
-        <img class="top" src="img/lab_night-p.jpg" alt="The same blocks with Prisma: blue, red and green light coloring the floor and walls">
-        <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
-        <span class="lab l">VANILLA</span><span class="lab r">PRISMA PTGI</span>
-        <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Colored light comparison">
-      </div>
-      <div class="copy">
-        <span class="eyebrow">Colored volumetric lighting</span>
-        <h2>Every light <span class="spectral">has its own color.</span></h2>
-        <p>Block light spreads through a colored 3D volume, block by block like Minecraft's own light, and path tracing adds the bounces. Faces turned toward a light get more of it, faces turned away stay in shadow.</p>
-        <div class="swatches">
-          <span class="sw" style="--c:#ff3b24"><b></b>Redstone</span>
-          <span class="sw" style="--c:#2a63ff;--d:.4s"><b></b>Lapis lazuli</span>
-          <span class="sw" style="--c:#2bff5a;--d:.8s"><b></b>Emerald</span>
-          <span class="sw" style="--c:#1fd2ff;--d:1.2s"><b></b>Soul torch</span>
-          <span class="sw" style="--c:#ff8a2a;--d:1.6s"><b></b>Torch</span>
-        </div>
-        <p style="font-size:15px;color:var(--muted)">Redstone, lapis and emerald blocks glow by default. Diamond, gold, amethyst and ores can be switched on in the "Glowing Blocks" menu. A light held in your hand shines with the color of that item, in either hand.</p>
-      </div>
-    </div>
-    <div class="wrap" style="margin-top: clamp(28px, 5vw, 56px)">
-      <figure class="shot sweep" style="margin:0"><img src="img/lab_day-p.jpg" alt="Sunlight through the window and colored lights in the same room" loading="lazy"><figcaption>SUNLIGHT + COLORED LIGHT · SAME SCENE</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="worlds">
+  <section class="block" id="download">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">One world, many skies</span>
-        <h2>From cherry groves <span class="spectral">to snowy peaks.</span></h2>
-        <p>A hand-tuned palette for the sky, sun and moon, volumetric clouds, and water that takes the color of its biome: turquoise in warm oceans, dark green in swamps.</p>
-      </div>
-      <div class="gallery">
-        <figure class="shot sweep" style="margin:0"><img src="img/cherry-p.jpg" alt="Cherry grove at sunset with light rays" loading="lazy"><figcaption>CHERRY GROVE · SUNSET</figcaption></figure>
-        <figure class="shot sweep" style="margin:0"><img src="img/hero_sunset-p.jpg" alt="Golden sunset over the ocean" loading="lazy"><figcaption>OCEAN · GOLDEN HOUR</figcaption></figure>
-        <figure class="shot sweep" style="margin:0"><img src="img/peaks-p.jpg" alt="Snowy mountains under a high sun" loading="lazy"><figcaption>JAGGED PEAKS</figcaption></figure>
-        <figure class="shot sweep" style="margin:0"><img src="img/badlands-p.jpg" alt="Colored terraces of the badlands" loading="lazy"><figcaption>BADLANDS</figcaption></figure>
-        <figure class="shot sweep" style="margin:0"><img src="img/coast-p.jpg" alt="Coastline with a village and turquoise water" loading="lazy"><figcaption>COASTLINE</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="download">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Get Prisma PTGI</span>
-        <h2>Pick your <span class="spectral">light.</span></h2>
-        <p>Prisma PTGI is available through a Patreon membership. The plans differ only in which versions you get: Prism always has the newest one, Spark has the previous ones, and the oldest versions are free. Spectrum is the same as Prism for those who want to support the project more.</p>
-      </div>
+      <div class="head"><h2>Pick your light</h2><p>Prisma PTGI is available through a Patreon membership. The plans differ only in which versions you get, and the oldest versions are free.</p></div>
       <div class="plans">
-        <article class="plan" style="--accent:#ffb35c">
-          <div class="plan-top"><div class="lvl"><i class="on"></i><i></i><i></i></div><h3>Spark</h3>
-            <div class="plan-price"><b>€2.99</b><span>/ month</span></div>
-            <p class="plan-ver">Includes <b>v21</b> · the previous full version</p></div>
-          <ul class="plan-list">
-            <li>Previous versions of Prisma PTGI</li>
-            <li>A version reaches Spark when the next full version comes out</li>
-            <li>Private Discord channel with the download</li>
-          </ul>
+        <article class="plan">
+          <h3>Spark</h3>
+          <p class="price"><b>€2.99</b> / month</p>
+          <p class="inc">Includes <b>v21</b> · the previous full version</p>
+          <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Previous versions of Prisma PTGI</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A version reaches Spark when the next full version comes out</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul>
           <a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Spark</a>
         </article>
-        <article class="plan featured" style="--accent:#6dd3ff">
-          <span class="pill">LATEST VERSION</span>
-          <div class="plan-top"><div class="lvl"><i class="on"></i><i class="on"></i><i></i></div><h3>Prism</h3>
-            <div class="plan-price"><b>€5.99</b><span>/ month</span></div>
-            <p class="plan-ver">Includes <b>v22</b> · the latest version</p></div>
-          <ul class="plan-list">
-            <li>Always the newest version of Prisma PTGI</li>
-            <li>The newest full version, the day it comes out</li>
-            <li>All previous versions too</li>
-            <li>Private Discord channel with the download</li>
-          </ul>
+        <article class="plan main">
+          <h3>Prism</h3>
+          <p class="price"><b>€5.99</b> / month</p>
+          <p class="inc">Includes <b>v22</b> · the latest version</p>
+          <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Always the newest version of Prisma PTGI</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The newest full version, the day it comes out</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>All previous versions too</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul>
           <a class="btn" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Prism</a>
         </article>
-        <article class="plan" style="--accent:#ffe36e">
-          <div class="plan-top"><div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></div><h3 class="spectral">Spectrum</h3>
-            <div class="plan-price"><b>€12.99</b><span>/ month</span></div>
-            <p class="plan-ver">Includes <b>v22</b> · the latest version</p></div>
-          <ul class="plan-list">
-            <li>The same as Prism</li>
-            <li>For those who want to support the project more</li>
-            <li>Private Discord channel with the download</li>
-          </ul>
+        <article class="plan">
+          <h3>Spectrum</h3>
+          <p class="price"><b>€12.99</b> / month</p>
+          <p class="inc">Includes <b>v22</b> · the latest version</p>
+          <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The same as Prism</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>For those who want to support the project more</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul>
           <a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Spectrum</a>
         </article>
       </div>
-      <p class="dl-note" style="margin-top:16px">Plans open the official <b>MoonWalk</b> Patreon in a new tab. Local taxes may be added at checkout. Older versions (up to v20) are free in the free post on Patreon. The license is included in every zip (LICENSE.txt): you can play, record and stream with it; re-uploading, sharing the file, modified versions and reuse in other shaders are not allowed.</p>
+      <p class="fine">Plans open the official MoonWalk Patreon in a new tab. Local taxes may be added at checkout. Older versions (up to v20) are free in <a href="https://www.patreon.com/cw/MoonWalkTv" target="_blank" rel="noopener">the free post on Patreon</a>. The license is included in every zip (LICENSE.txt): you can play, record and stream with it; re-uploading, sharing the file, modified versions and reuse in other shaders are not allowed.</p>
+    </div>
+  </section>
 
-      <div class="dl" style="margin-top: clamp(28px, 4vw, 44px)">
-        <div class="dl-card">
-          <div class="dl-ver"><b>v22</b><span class="pill">LATEST · PRISM &amp; SPECTRUM</span></div>
-          <dl class="dl-meta">
-            <dt>File</dt><dd>PrismaPTGI_v22.zip</dd>
-            <dt>Size</dt><dd>178 KB</dd>
-            <dt>Minecraft</dt><dd>Java Edition with Fabric</dd>
-            <dt>Needs</dt><dd>Sodium + Iris (tested with Iris 1.11.4, Minecraft 26.2)</dd>
-            <dt>PBR</dt><dd>Any LabPBR 1.3 resource pack (optional)</dd>
-            <dt>SHA-256</dt><dd><code>07c0585e3c6e862f1ac577b69e84e920c4e86deb88beb3862213c687deebd49c</code></dd>
-          </dl>
-          <p class="dl-note">Spark members get <b>v21</b>, with all its revisions up to <b>v21v10</b> (PrismaPTGI_v21v10.zip, SHA-256 <code>3314cb15751e93bf704724f22882f39c9986d0adaf8222b788987b713c4334bd</code>). Check the code of your file to be sure it's the official one.</p>
-        </div>
-        <div class="dl-card">
-          <h3>How to install</h3>
-          <ol class="steps">
+  <section class="block" id="install">
+    <div class="wrap install">
+      <div>
+        <h2>How to install</h2>
+        <ol class="steps">
             <li><span><b>Download the zip</b> from the Patreon post or the private Discord channel that matches your plan.</span></li>
             <li><span><b>Install Fabric, Sodium and Iris</b> for your Minecraft version (the Iris installer sets up all three).</span></li>
             <li><span><b>Open the shaderpacks folder</b>: in Minecraft go to Options → Video Settings → Shader Packs → Open Shader Pack Folder.</span></li>
             <li><span><b>Copy the zip</b> into that folder. Do not unzip it.</span></li>
             <li><span><b>Select Prisma PTGI</b> in the list and press Apply. Change quality with the Profile button (LOW to EXTREME).</span></li>
           </ol>
-          <p class="dl-note">Updating? Iris keeps settings per file name: rename your old <code>PrismaPTGI_v….zip.txt</code> in the shaderpacks folder to the new name to keep them. Tip: press <code>K</code> in game to switch shaders off and on, the same way the comparisons on this page were made. Questions? Ask on <a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">the Discord</a>.</p>
-        </div>
+        <p class="fine">Updating? Iris keeps settings per file name: rename your old <code>PrismaPTGI_v….zip.txt</code> in the shaderpacks folder to the new name to keep them. Tip: press <code>K</code> in game to switch shaders off and on, the same way the comparisons on this page were made. Questions? Ask on <a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">the Discord</a>.</p>
+      </div>
+      <div>
+        <h2>The file</h2>
+        <dl class="meta"><div><dt>File</dt><dd>PrismaPTGI_v22.zip</dd></div><div><dt>Size</dt><dd>178 KB</dd></div><div><dt>Minecraft</dt><dd>Java Edition with Fabric</dd></div><div><dt>Needs</dt><dd>Sodium + Iris (tested with Iris 1.11.4, Minecraft 26.2)</dd></div><div><dt>PBR</dt><dd>Any LabPBR 1.3 resource pack (optional)</dd></div><div><dt>SHA-256</dt><dd><code>07c0585e3c6e862f1ac577b69e84e920c4e86deb88beb3862213c687deebd49c</code></dd></div></dl>
+        <p class="fine">Spark members get <b>v21</b>, with all its revisions up to <b>v21v10</b> (PrismaPTGI_v21v10.zip, SHA-256 <code>3314cb15751e93bf704724f22882f39c9986d0adaf8222b788987b713c4334bd</code>). Check the code of your file to be sure it's the official one.</p>
       </div>
     </div>
   </section>
 
-  <section id="versions">
+  <section class="block" id="versions">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Versions</span>
-        <h2>What changed, <span class="spectral">version by version.</span></h2>
-        <p>The latest versions are for Prism and Spectrum members, the previous ones for Spark, and the oldest are free. Fix releases keep the same number with a suffix (v20v2, v20v3…), so a new number always means new features.</p>
-      </div>
-      <div class="ver-tabs" role="tablist" aria-label="Versions" id="verTabs">
-        <button class="ver-tab" role="tab" aria-selected="true" aria-controls="v22" id="t-v22"><i class="dot"></i>v22</button>
+      <div class="head"><h2>What changed, version by version</h2><p>Fix releases keep the same number with a suffix (v20v2, v20v3…), so a new number always means new features.</p></div>
+      <div class="versions">
+        <div class="ver-tabs" role="tablist" aria-orientation="vertical" aria-label="Versions" id="verTabs">
+        <button class="ver-tab" role="tab" aria-selected="true" aria-controls="v22" id="t-v22">v22</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v21" id="t-v21">v21</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v20" id="t-v20">v20</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v19" id="t-v19">v19</button>
@@ -733,24 +532,24 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v16" id="t-v16">v16</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="vdev" id="t-vdev">v1–v15</button>
       </div>
-
-      <div class="ver-panel" role="tabpanel" id="v22" aria-labelledby="t-v22">
-        <div class="ver-head"><h3>v22 · All the fixes in one version</h3><span class="pill">LATEST · PRISM &amp; SPECTRUM</span></div>
+        <div>
+<div class="ver-panel" role="tabpanel" id="v22" aria-labelledby="t-v22">
+        <div class="ver-head"><h3>v22 · All the fixes in one version</h3><span class="pill">Latest, for Prism and Spectrum</span></div>
         <div class="ver-sub">
           <h4><code>v22</code>Everything since v21</h4>
           <ul>
-            <li><span class="k-fix">FIXED</span>Block cracks show again on Minecraft 26.2.</li>
-            <li><span class="k-fix">FIXED</span>The moon is back in the sky.</li>
-            <li><span class="k-fix">FIXED</span>The enchantment glint is visible again on armor and items.</li>
-            <li><span class="k-fix">FIXED</span>Many thin or partial blocks (potted plants, iron and copper chains, copper bars, repeaters, comparators, unlit redstone torches, candles, campfires, corals, mushrooms, bamboo, dripstone, shelves, eggs…) are no longer full cubes for the path tracer: no more square black shadows and blocked GI.</li>
-            <li><span class="k-fix">FIXED</span>The Nether portal enters the light volume (purple light around it) and glows; the lava cauldron and the enchanting table give light. The grey body of the lava cauldron no longer glows, only the lava does.</li>
-            <li><span class="k-fix">FIXED</span>Sky light no longer enters through doors, stairs, trapdoors, half blocks and lamps: interiors are less bright and blue.</li>
-            <li><span class="k-fix">FIXED</span>Colored candles and oxidized copper lanterns give the same orange light as the others.</li>
+            <li><span class="k-fix">Fixed</span>Block cracks show again on Minecraft 26.2.</li>
+            <li><span class="k-fix">Fixed</span>The moon is back in the sky.</li>
+            <li><span class="k-fix">Fixed</span>The enchantment glint is visible again on armor and items.</li>
+            <li><span class="k-fix">Fixed</span>Many thin or partial blocks (potted plants, iron and copper chains, copper bars, repeaters, comparators, unlit redstone torches, candles, campfires, corals, mushrooms, bamboo, dripstone, shelves, eggs…) are no longer full cubes for the path tracer: no more square black shadows and blocked GI.</li>
+            <li><span class="k-fix">Fixed</span>The Nether portal enters the light volume (purple light around it) and glows; the lava cauldron and the enchanting table give light. The grey body of the lava cauldron no longer glows, only the lava does.</li>
+            <li><span class="k-fix">Fixed</span>Sky light no longer enters through doors, stairs, trapdoors, half blocks and lamps: interiors are less bright and blue.</li>
+            <li><span class="k-fix">Fixed</span>Colored candles and oxidized copper lanterns give the same orange light as the others.</li>
           </ul>
         </div>
       </div>
       <div class="ver-panel" role="tabpanel" id="v21" aria-labelledby="t-v21" hidden>
-        <div class="ver-head"><h3>v21 · PBR materials</h3><span class="pill old">SPARK · v21v10</span></div>
+        <div class="ver-head"><h3>v21 · PBR materials</h3><span class="pill old">Spark, now at v21v10</span></div>
         <div class="ver-sub">
           <h4><code>v21v4 – v21v10</code>Revisions of v21: lighting and fixes</h4>
           <ul>
@@ -766,36 +565,36 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
         <div class="ver-sub">
           <h4><code>v21v3</code>Night sky and aurora</h4>
           <ul>
-            <li><span class="k-new">NEW</span>Brighter nights with the Night brightness option (Night sky menu).</li>
-            <li><span class="k-new">NEW</span>A starry sky with thousands of stars of different colors and brightness, and the Milky Way, all turning with the sky.</li>
-            <li><span class="k-new">NEW</span>Aurora borealis in snowy and frozen biomes: it fades in slowly at the biome border and casts a green glow on the ground (options Aurora everywhere and Brightness).</li>
-            <li><span class="k-imp">IMPROVED</span>Half blocks are no longer full cubes for light: GI, ray traced shadows and reflections see only the real half. Block light no longer darkens near floors and walls.</li>
-            <li><span class="k-imp">IMPROVED</span>Stained glass light is traced block by block near the player: sharp patches with the exact shape of panes and glass, and several panes in a row mix their colors. Sky and fog are more saturated (new Fog saturation option).</li>
+            <li><span class="k-new">New</span>Brighter nights with the Night brightness option (Night sky menu).</li>
+            <li><span class="k-new">New</span>A starry sky with thousands of stars of different colors and brightness, and the Milky Way, all turning with the sky.</li>
+            <li><span class="k-new">New</span>Aurora borealis in snowy and frozen biomes: it fades in slowly at the biome border and casts a green glow on the ground (options Aurora everywhere and Brightness).</li>
+            <li><span class="k-imp">Improved</span>Half blocks are no longer full cubes for light: GI, ray traced shadows and reflections see only the real half. Block light no longer darkens near floors and walls.</li>
+            <li><span class="k-imp">Improved</span>Stained glass light is traced block by block near the player: sharp patches with the exact shape of panes and glass, and several panes in a row mix their colors. Sky and fog are more saturated (new Fog saturation option).</li>
           </ul>
         </div>
 
         <div class="ver-sub">
           <h4><code>v21v2</code>Light through stained glass</h4>
           <ul>
-            <li><span class="k-new">NEW</span>Stained glass colors the light that passes through it (new option Colored glass light): colored patches of sun and moon on the floor like in a church, also inside volumetric light shafts.</li>
-            <li><span class="k-new">NEW</span>Torchlight is tinted on the other side of a window; path traced GI and skylight are tinted by the glass too. Clear glass, clear panes and water don't tint.</li>
-            <li><span class="k-new">NEW</span>Color bleeding option: light bouncing off colored blocks tints the surfaces next to them.</li>
-            <li><span class="k-fix">FIXED</span>Fog through glass and water: whatever is behind, above or below the surface gets the fog of its real distance, also when looking out from under water.</li>
+            <li><span class="k-new">New</span>Stained glass colors the light that passes through it (new option Colored glass light): colored patches of sun and moon on the floor like in a church, also inside volumetric light shafts.</li>
+            <li><span class="k-new">New</span>Torchlight is tinted on the other side of a window; path traced GI and skylight are tinted by the glass too. Clear glass, clear panes and water don't tint.</li>
+            <li><span class="k-new">New</span>Color bleeding option: light bouncing off colored blocks tints the surfaces next to them.</li>
+            <li><span class="k-fix">Fixed</span>Fog through glass and water: whatever is behind, above or below the surface gets the fog of its real distance, also when looking out from under water.</li>
           </ul>
         </div>
         <div class="ver-sub">
           <h4><code>v21</code>Full LabPBR 1.3 support</h4>
           <ul>
-            <li><span class="k-new">NEW</span>PBR Materials menu. Parallax occlusion mapping from the height map with its own shadows toward the sun; it fades out beyond ~32 blocks and never samples neighbouring textures in the atlas.</li>
-            <li><span class="k-new">NEW</span>GGX specular highlights from the sun, the moon, block lights and the light in your hand.</li>
-            <li><span class="k-new">NEW</span>Real metals (iron, gold, copper…) that reflect with their own color and get no diffuse light.</li>
-            <li><span class="k-new">NEW</span>Subsurface scattering for leaves and translucent materials; emission straight from the texture; texture occlusion applied to ambient light only.</li>
-            <li><span class="k-imp">IMPROVED</span>Porosity in the rain: porous materials darken, dense ones turn glossy, rough surfaces stay dry (only truly smooth materials reflect).</li>
+            <li><span class="k-new">New</span>PBR Materials menu. Parallax occlusion mapping from the height map with its own shadows toward the sun; it fades out beyond ~32 blocks and never samples neighbouring textures in the atlas.</li>
+            <li><span class="k-new">New</span>GGX specular highlights from the sun, the moon, block lights and the light in your hand.</li>
+            <li><span class="k-new">New</span>Real metals (iron, gold, copper…) that reflect with their own color and get no diffuse light.</li>
+            <li><span class="k-new">New</span>Subsurface scattering for leaves and translucent materials; emission straight from the texture; texture occlusion applied to ambient light only.</li>
+            <li><span class="k-imp">Improved</span>Porosity in the rain: porous materials darken, dense ones turn glossy, rough surfaces stay dry (only truly smooth materials reflect).</li>
           </ul>
         </div>
       </div>
       <div class="ver-panel" role="tabpanel" id="v20" aria-labelledby="t-v20" hidden>
-        <div class="ver-head"><h3>v20 · Clear water</h3><span class="pill old">FREE · v20v7</span></div>
+        <div class="ver-head"><h3>v20 · Clear water</h3><span class="pill old">Free, now at v20v7</span></div>
         <div class="ver-sub">
           <h4><code>v20v2 – v20v7</code>Fix releases</h4>
           <ul>
@@ -810,89 +609,86 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
         <div class="ver-sub">
           <h4><code>v20</code>Clear water</h4>
         <ul>
-          <li><span class="k-imp">IMPROVED</span>Water has a color of its own even in the shallows, so it no longer looks like glass.</li>
-          <li><span class="k-imp">IMPROVED</span>Underwater redone: a clearer deep blue fog that lets you see about 20 blocks, softer light shafts.</li>
-          <li><span class="k-rem">REMOVED</span>Shoreline foam, the underwater view wobble and the extra underwater blur.</li>
-          <li><span class="k-new">NEW</span>License file and copyright notice in every file of the pack.</li>
+          <li><span class="k-imp">Improved</span>Water has a color of its own even in the shallows, so it no longer looks like glass.</li>
+          <li><span class="k-imp">Improved</span>Underwater redone: a clearer deep blue fog that lets you see about 20 blocks, softer light shafts.</li>
+          <li><span class="k-rem">Removed</span>Shoreline foam, the underwater view wobble and the extra underwater blur.</li>
+          <li><span class="k-new">New</span>License file and copyright notice in every file of the pack.</li>
         </ul>
         </div>
       </div>
       <div class="ver-panel" role="tabpanel" id="v19" aria-labelledby="t-v19" hidden>
-        <div class="ver-head"><h3>v19 · Biome water &amp; doors</h3><span class="pill old">ARCHIVED</span></div>
+        <div class="ver-head"><h3>v19 · Biome water &amp; doors</h3><span class="pill old">Archived</span></div>
         <ul>
-          <li><span class="k-new">NEW</span>Biome water: swamps murky green, warm oceans clear turquoise, cold oceans dark blue, also under water. New options for biome water and color intensity.</li>
-          <li><span class="k-new">NEW</span>Light changes when you open or close doors, trapdoors and fence gates; fences no longer block light.</li>
-          <li><span class="k-imp">IMPROVED</span>New waves with sharper crests and ripples that calm down in the distance.</li>
-          <li><span class="k-imp">IMPROVED</span>Directional block light: faces turned toward a light get more of it, with a softer falloff. Stronger light bounces indoors.</li>
-          <li><span class="k-fix">FIXED</span>A colored light held in the off hand turned white.</li>
+          <li><span class="k-new">New</span>Biome water: swamps murky green, warm oceans clear turquoise, cold oceans dark blue, also under water. New options for biome water and color intensity.</li>
+          <li><span class="k-new">New</span>Light changes when you open or close doors, trapdoors and fence gates; fences no longer block light.</li>
+          <li><span class="k-imp">Improved</span>New waves with sharper crests and ripples that calm down in the distance.</li>
+          <li><span class="k-imp">Improved</span>Directional block light: faces turned toward a light get more of it, with a softer falloff. Stronger light bounces indoors.</li>
+          <li><span class="k-fix">Fixed</span>A colored light held in the off hand turned white.</li>
         </ul>
       </div>
       <div class="ver-panel" role="tabpanel" id="v18" aria-labelledby="t-v18" hidden>
-        <div class="ver-head"><h3>v18 · Light that spreads</h3><span class="pill old">ARCHIVED</span></div>
+        <div class="ver-head"><h3>v18 · Light that spreads</h3><span class="pill old">Archived</span></div>
         <ul>
-          <li><span class="k-new">NEW</span>Block light spreads block by block through a colored light volume, with path traced bounces on top.</li>
-          <li><span class="k-imp">IMPROVED</span>Redstone, lapis, emerald, diamond, gold and amethyst blocks glow in much richer colors.</li>
-          <li><span class="k-fix">FIXED</span>A dark square around torches and other light sources.</li>
-          <li><span class="k-fix">FIXED</span>Water seemed to change depth depending on the viewing angle.</li>
+          <li><span class="k-new">New</span>Block light spreads block by block through a colored light volume, with path traced bounces on top.</li>
+          <li><span class="k-imp">Improved</span>Redstone, lapis, emerald, diamond, gold and amethyst blocks glow in much richer colors.</li>
+          <li><span class="k-fix">Fixed</span>A dark square around torches and other light sources.</li>
+          <li><span class="k-fix">Fixed</span>Water seemed to change depth depending on the viewing angle.</li>
         </ul>
       </div>
       <div class="ver-panel" role="tabpanel" id="v17" aria-labelledby="t-v17" hidden>
-        <div class="ver-head"><h3>v17 · Glowing blocks</h3><span class="pill old">ARCHIVED</span></div>
+        <div class="ver-head"><h3>v17 · Glowing blocks</h3><span class="pill old">Archived</span></div>
         <ul>
-          <li><span class="k-new">NEW</span>Glowing blocks menu: redstone, lapis and emerald blocks on by default; diamond, gold, amethyst and ores optional.</li>
-          <li><span class="k-new">NEW</span>The light you hold takes the color of the item (soul torch blue, redstone torch red).</li>
-          <li><span class="k-imp">IMPROVED</span>Darker interiors lit only by the light that comes in through windows and doors.</li>
-          <li><span class="k-fix">FIXED</span>Stairs, slabs, walls, beds and signs cast their real shape instead of full-block shadows.</li>
-          <li><span class="k-fix">FIXED</span>Dark lines along the edges of paths, farmland and slabs; black fire particles.</li>
+          <li><span class="k-new">New</span>Glowing blocks menu: redstone, lapis and emerald blocks on by default; diamond, gold, amethyst and ores optional.</li>
+          <li><span class="k-new">New</span>The light you hold takes the color of the item (soul torch blue, redstone torch red).</li>
+          <li><span class="k-imp">Improved</span>Darker interiors lit only by the light that comes in through windows and doors.</li>
+          <li><span class="k-fix">Fixed</span>Stairs, slabs, walls, beds and signs cast their real shape instead of full-block shadows.</li>
+          <li><span class="k-fix">Fixed</span>Dark lines along the edges of paths, farmland and slabs; black fire particles.</li>
         </ul>
       </div>
       <div class="ver-panel" role="tabpanel" id="v16" aria-labelledby="t-v16" hidden>
-        <div class="ver-head"><h3>v16 · The Prisma palette</h3><span class="pill old">ARCHIVED</span></div>
+        <div class="ver-head"><h3>v16 · The Prisma palette</h3><span class="pill old">Archived</span></div>
         <ul>
-          <li><span class="k-new">NEW</span>Hand-tuned Prisma color palette for sky, sunlight and moonlight; filmic tonemap.</li>
-          <li><span class="k-new">NEW</span>Night sky with stars and the vanilla moon texture, phases included.</li>
-          <li><span class="k-imp">IMPROVED</span>Golden sunsets, smaller and crisper cumulus clouds with grey bases, thin cirrus streaks.</li>
-          <li><span class="k-imp">IMPROVED</span>Darker caves, nights and storms; warmer torches and cyan soul torches; sunlight through door and trapdoor windows.</li>
+          <li><span class="k-new">New</span>Hand-tuned Prisma color palette for sky, sunlight and moonlight; filmic tonemap.</li>
+          <li><span class="k-new">New</span>Night sky with stars and the vanilla moon texture, phases included.</li>
+          <li><span class="k-imp">Improved</span>Golden sunsets, smaller and crisper cumulus clouds with grey bases, thin cirrus streaks.</li>
+          <li><span class="k-imp">Improved</span>Darker caves, nights and storms; warmer torches and cyan soul torches; sunlight through door and trapdoor windows.</li>
         </ul>
       </div>
       <div class="ver-panel" role="tabpanel" id="vdev" aria-labelledby="t-vdev" hidden>
-        <div class="ver-head"><h3>v1–v15 · Early development</h3><span class="pill old">PRIVATE BUILDS</span></div>
+        <div class="ver-head"><h3>v1–v15 · Early development</h3><span class="pill old">Private builds</span></div>
         <p>Private test builds that were never released. They laid the groundwork: the voxel path tracer, ray traced sun and handheld light shadows, the colored light volume, volumetric clouds, water reflections and rain puddles.</p>
+      </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="specs">
+  <section class="block" id="specs">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Technical specs</span>
-        <h2>Under the hood</h2>
-      </div>
-      <div class="sheet-wrap">
-        <table class="sheet">
-          <tr><th>Requirements</th><td>Minecraft Java with Fabric, Sodium and Iris (compute shaders). Tested with Iris <code>1.11.4</code> on Minecraft <code>26.2</code>.</td></tr>
-          <tr><th>Path tracing</th><td>Half resolution, 1 ray per pixel by default (up to 4), infinite bounces by reusing the previous frame, temporal + à-trous denoiser.</td></tr>
-          <tr><th>Voxel world</th><td><code>128 × 96 × 128</code> blocks around the player, rebuilt every frame from the shadow pass.</td></tr>
-          <tr><th>Shadows</th><td>Ray traced near you (64 steps), <code>2048</code> shadow map out to <code>192</code> blocks. Stairs, slabs and doors cast their real shape.</td></tr>
-          <tr><th>Colored light</th><td>3D RGBA volume with two propagation steps per frame, directional light, 18 light source types plus modded light blocks.</td></tr>
-          <tr><th>Sky</th><td>Physical atmosphere (Rayleigh, Mie, ozone) with the Prisma palette, volumetric cumulus, cirrus, thousands of colored stars, the Milky Way, aurora in snowy biomes and the vanilla moon with its phases.</td></tr>
-          <tr><th>Materials</th><td>LabPBR <code>1.3</code>: normal and specular maps, parallax occlusion mapping with self-shadowing, GGX highlights, metals, subsurface scattering, porosity, emission.</td></tr>
-          <tr><th>Stained glass</th><td>Sun, moon, block light, GI and skylight filtered by the color of the glass they cross, also in volumetric light; optional color bleeding from colored blocks.</td></tr>
-          <tr><th>Water</th><td>Crested waves, refraction, per-biome absorption, caustics, voxel + screen space reflections, puddles and ripples in the rain.</td></tr>
-          <tr><th>Profiles</th><td>LOW · MEDIUM · HIGH · ULTRA · EXTREME, plus a lighter mode without path tracing.</td></tr>
+      <div class="head"><h2>Under the hood</h2></div>
+      <table class="sheet">
+          <tr><th scope="row">Requirements</th><td>Minecraft Java with Fabric, Sodium and Iris (compute shaders). Tested with Iris <code>1.11.4</code> on Minecraft <code>26.2</code>.</td></tr>
+          <tr><th scope="row">Path tracing</th><td>Half resolution, 1 ray per pixel by default (up to 4), infinite bounces by reusing the previous frame, temporal + à-trous denoiser.</td></tr>
+          <tr><th scope="row">Voxel world</th><td><code>128 × 96 × 128</code> blocks around the player, rebuilt every frame from the shadow pass.</td></tr>
+          <tr><th scope="row">Shadows</th><td>Ray traced near you (64 steps), <code>2048</code> shadow map out to <code>192</code> blocks. Stairs, slabs and doors cast their real shape.</td></tr>
+          <tr><th scope="row">Colored light</th><td>3D RGBA volume with two propagation steps per frame, directional light, 18 light source types plus modded light blocks.</td></tr>
+          <tr><th scope="row">Sky</th><td>Physical atmosphere (Rayleigh, Mie, ozone) with the Prisma palette, volumetric cumulus, cirrus, thousands of colored stars, the Milky Way, aurora in snowy biomes and the vanilla moon with its phases.</td></tr>
+          <tr><th scope="row">Materials</th><td>LabPBR <code>1.3</code>: normal and specular maps, parallax occlusion mapping with self-shadowing, GGX highlights, metals, subsurface scattering, porosity, emission.</td></tr>
+          <tr><th scope="row">Stained glass</th><td>Sun, moon, block light, GI and skylight filtered by the color of the glass they cross, also in volumetric light; optional color bleeding from colored blocks.</td></tr>
+          <tr><th scope="row">Water</th><td>Crested waves, refraction, per-biome absorption, caustics, voxel + screen space reflections, puddles and ripples in the rain.</td></tr>
+          <tr><th scope="row">Profiles</th><td>LOW · MEDIUM · HIGH · ULTRA · EXTREME, plus a lighter mode without path tracing.</td></tr>
         </table>
-      </div>
     </div>
   </section>
-  <section id="community">
-    <div class="wrap">
-      <div class="community">
-        <div class="crest"><img src="img/prisma-logo.png" alt="Prisma PTGI logo: a prism splitting a white ray into the spectrum" width="160" height="160" loading="lazy"></div>
-        <div class="community-copy">
-          <span class="eyebrow">Community</span>
-          <h2>Join the <span class="spectral">Discord.</span></h2>
-          <p>The official Prisma PTGI server: new versions are announced there first, you can ask for help, share your screenshots and tell what you would like in the next update. Patreon members also get a private channel with the download for their plan.</p>
-          <ul class="chan">
+
+  <section class="block" id="community">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Join the Discord</h2>
+        <p>The official Prisma PTGI server: new versions are announced there first, you can ask for help, share your screenshots and tell what you would like in the next update. Patreon members also get a private channel with the download for their plan.</p>
+        <div class="actions"><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a></div>
+      </div>
+      <ul class="chan">
             <li><code>#announcements</code>every new release</li>
             <li><code>#changelog</code>what changed, version by version</li>
             <li><code>#help-and-bugs</code>setup, performance, bug reports</li>
@@ -900,44 +696,38 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
             <li><code>#suggestions</code>ideas for the next version</li>
             <li><code>#downloads</code>private, for Patreon members</li>
           </ul>
-          <div class="hero-actions"><a class="btn discord" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Join the Discord</a><a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Become a member</a></div>
-        </div>
-      </div>
     </div>
   </section>
-  <section id="moonwalk">
+
+  <section class="maker" id="moonwalk">
     <div class="wrap">
-      <div class="maker">
-        <div class="moon" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><defs><linearGradient id="mwG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient></defs>
-            <path d="M62 14a38 38 0 1 0 24 58A32 32 0 0 1 62 14Z" fill="url(#mwG)"/>
-            <g fill="#ecedf4"><circle cx="78" cy="26" r="2.2"/><circle cx="88" cy="44" r="1.4"/><circle cx="70" cy="40" r="1.1"/></g></svg>
-        </div>
-        <div class="maker-copy">
-          <span class="eyebrow">The creator</span>
-          <h2>Made by <span class="spectral">MoonWalk.</span></h2>
-          <p>Prisma PTGI is designed, written and tuned by MoonWalk. The engine is its own: the voxel path tracer, the ray traced shadows, the colored light volume, the sky and the water were built from scratch and tuned by eye, scene after scene, one version after another.</p>
-          <div class="maker-stats"><span><b>v1 → v22</b> · built version by version</span><span>Made for <b>Iris</b></span></div>
-          <div class="hero-actions"><a class="btn" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Support MoonWalk on Patreon</a></div>
-        </div>
-      </div>
+      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 14a38 38 0 1 0 24 58A32 32 0 0 1 62 14Z" fill="#ffe2a6"/><g fill="#f0f0ee"><circle cx="78" cy="26" r="2.200"/><circle cx="88" cy="44" r="1.400"/><circle cx="70" cy="40" r="1.100"/></g></svg>
+      <h2>Made by MoonWalk</h2>
+      <p>Prisma PTGI is designed, written and tuned by MoonWalk. The engine is its own: the voxel path tracer, the ray traced shadows, the colored light volume, the sky and the water were built from scratch and tuned by eye, scene after scene, from v1 to v22.</p>
+      <div class="actions"><a class="btn" href="#download">Get Prisma</a><a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Support MoonWalk on Patreon</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="copyright">Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</span>
-    <p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p>
-    <p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the pictures in the v21 and v22 cards are in-game screenshots too. The other v21 illustrations are drawings, not screenshots. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p>
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a><p>A path traced and ray traced shaderpack for Minecraft Java, by MoonWalk.</p></div>
+      <div><h2>Prisma</h2><a href="#compare">Compare</a><a href="#raytracing">Features</a><a href="#new">What's new</a><a href="#worlds">Worlds</a></div>
+      <div><h2>Get it</h2><a href="#download">Plans</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#specs">Specs</a></div>
+      <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="#moonwalk">MoonWalk</a></div>
+    </div>
+    <div class="legal">
+      <p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p>
+      <p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p>
+      <p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the pictures in the v21 and v22 cards are in-game screenshots too. The other v21 illustrations are drawings, not screenshots. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p>
+    </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---- scenes for the main comparison
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scenes = [
     { id: "noon", title: "Midday", tag: "Village · 12:00", text: "Blue sky with volumetric cumulus and cirrus, soft shadows, water reflecting the village." },
     { id: "sunset", title: "Sunset", tag: "Village · 18:36", text: "A golden sun, light rays between the houses and warm reflections on the water instead of an orange square." },
@@ -953,136 +743,82 @@ footer p { font-size: 14px; color: var(--muted); max-width: 80ch; }
     { id: "warmshore", title: "Turquoise shore", tag: "Warm ocean · midday", text: "Shallow water showing the bottom, deep blue where it drops off." }
   ];
 
-  function bindCompare(el, autoDemo) {
-    const range = el.querySelector("input[type=range]");
+  function bindCompare(el, demo) {
+    const range = el.querySelector("input");
+    let touched = false;
     const set = v => { el.style.setProperty("--pos", v + "%"); range.value = v; };
-    range.addEventListener("input", () => set(+range.value));
-    let dragging = false;
-    const fromEvent = e => {
-      const r = el.getBoundingClientRect();
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      set(Math.max(0, Math.min(100, x / r.width * 100)));
-    };
-    el.addEventListener("pointerdown", e => { dragging = true; fromEvent(e); });
-    window.addEventListener("pointermove", e => { if (dragging) fromEvent(e); });
-    window.addEventListener("pointerup", () => { dragging = false; });
-    if (autoDemo && !reduce && "IntersectionObserver" in window) {
-      let done = false;
-      new IntersectionObserver((entries, obs) => {
-        if (done || !entries[0].isIntersecting) return;
-        done = true; obs.disconnect();
-        const t0 = performance.now();
-        const step = t => {
-          if (dragging) return;
-          const k = Math.min(1, (t - t0) / 2600);
-          set(50 + Math.sin(k * Math.PI * 2) * 32 * (1 - k));
-          if (k < 1) requestAnimationFrame(step); else set(50);
-        };
-        requestAnimationFrame(step);
-      }, { threshold: 0.55 }).observe(el);
-    }
+    const at = e => { const r = el.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))); };
+    range.addEventListener("input", () => { touched = true; el.style.setProperty("--pos", range.value + "%"); });
+    // mouse and pen follow the pointer exactly; touch uses the native range so the page can still scroll
+    range.addEventListener("pointerdown", e => { touched = true; if (e.pointerType === "touch") return; e.preventDefault(); range.focus({ preventScroll: true }); range.setPointerCapture(e.pointerId); at(e); });
+    range.addEventListener("pointermove", e => { if (e.pointerType !== "touch" && range.hasPointerCapture(e.pointerId)) at(e); });
+    if (!demo || reduce) return;
+    // one slow sweep the first time the main comparison is seen, to show that the line moves
+    new IntersectionObserver((es, io) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      requestAnimationFrame(function step(t) {
+        if (touched) return;
+        const k = Math.max(0, Math.min(1, (t - t0) / 2600));
+        set(50 + Math.sin(k * Math.PI * 2) * 30 * (1 - k));
+        if (k < 1) requestAnimationFrame(step);
+      });
+    }, { threshold: .5 }).observe(el);
   }
-  document.querySelectorAll(".compare").forEach(c => bindCompare(c, true));
-
-  // scene chips
-  const chips = document.getElementById("chips");
   const cmp = document.getElementById("cmp");
-  const imgV = document.getElementById("cmpV"), imgP = document.getElementById("cmpP");
-  const pre = {};
+  document.querySelectorAll(".compare").forEach(c => bindCompare(c, c === cmp));
+
+  // scene list
+  const list = document.getElementById("scenes"), V = document.getElementById("cmpV"), P = document.getElementById("cmpP");
+  const cache = {};
+  const load = src => cache[src] || (cache[src] = new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+  let current = 0;
   scenes.forEach((s, i) => {
     const b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    b.innerHTML = '<img src="img/' + s.id + '-p.jpg" alt="" loading="lazy"><span>' + s.title + '</span>';
+    b.className = "scene"; b.type = "button"; b.setAttribute("aria-pressed", i === 0);
+    b.innerHTML = '<img src="img/thumb/' + s.id + '.jpg" alt="" width="92" height="56">' + s.title;
     b.addEventListener("click", () => show(i));
-    chips.appendChild(b);
+    list.appendChild(b);
   });
-  function load(src) { return pre[src] || (pre[src] = new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; })); }
   async function show(i) {
-    const s = scenes[i];
-    chips.querySelectorAll(".chip").forEach((c, k) => c.setAttribute("aria-pressed", k === i ? "true" : "false"));
+    const s = scenes[i], v = "img/" + s.id + "-v.jpg", p = "img/" + s.id + "-p.jpg";
+    current = i;
+    [...list.children].forEach((c, k) => c.setAttribute("aria-pressed", k === i));
     cmp.classList.add("fading");
-    await Promise.all([load("img/" + s.id + "-v.jpg"), load("img/" + s.id + "-p.jpg")]);
-    imgV.src = "img/" + s.id + "-v.jpg"; imgP.src = "img/" + s.id + "-p.jpg";
-    imgV.alt = s.title + " in vanilla Minecraft"; imgP.alt = s.title + " with Prisma PTGI";
-    document.getElementById("sceneTitle").textContent = s.title;
+    await Promise.all([load(v), load(p)]);
+    if (current !== i) return; // another scene was picked while this one was loading
+    V.src = v; P.src = p;
+    V.alt = s.title + " in vanilla Minecraft"; P.alt = s.title + " with Prisma PTGI";
     document.getElementById("sceneTag").textContent = s.tag;
     document.getElementById("sceneText").textContent = s.text;
-    requestAnimationFrame(() => cmp.classList.remove("fading"));
+    cmp.classList.remove("fading");
   }
-  imgV.alt = "Midday in vanilla Minecraft"; imgP.alt = "Midday with Prisma PTGI";
-  // keyboard: left / right arrows change scene when the chips have focus
-  chips.addEventListener("keydown", e => {
-    const cur = [...chips.children].findIndex(c => c.getAttribute("aria-pressed") === "true");
-    if (e.key === "ArrowRight") { const n = (cur + 1) % scenes.length; show(n); chips.children[n].focus(); e.preventDefault(); }
-    if (e.key === "ArrowLeft") { const n = (cur - 1 + scenes.length) % scenes.length; show(n); chips.children[n].focus(); e.preventDefault(); }
+  list.addEventListener("keydown", e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = (current + d + scenes.length) % scenes.length;
+    show(n); list.children[n].focus();
   });
 
-  // top bar gets more opaque once the page scrolls past the hero top
-  const bar = document.querySelector(".bar");
-  const onScroll = () => bar.classList.toggle("solid", window.scrollY > 60);
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const bar = document.querySelector(".bar"), menu = document.querySelector(".menu");
+  const onScroll = () => bar.classList.toggle("solid", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  menu.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 
   // version tabs
-  const tabs = [...document.querySelectorAll("#verTabs .ver-tab")];
-  function selectTab(t) {
-    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-  }
+  const tabs = [...document.querySelectorAll(".ver-tab")];
+  const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
   tabs.forEach((t, i) => {
-    t.tabIndex = i === 0 ? 0 : -1;
-    t.addEventListener("click", () => selectTab(t));
+    t.tabIndex = i ? -1 : 0;
+    t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", e => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); e.preventDefault(); }
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault(); }
     });
-  });
-
-  // hero: light beam wipe from vanilla to Prisma once the images are ready
-  const stage = document.getElementById("heroStage");
-  if (!reduce) {
-    const imgs = [...stage.querySelectorAll("img")];
-    Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => stage.classList.add("reveal"));
-  }
-
-  // light sweeps over feature shots as they scroll into view (content is visible before)
-  if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lit"); io.unobserve(e.target); } }), { threshold: 0.4 });
-    document.querySelectorAll(".sweep").forEach(el => io.observe(el));
-  }
-
-  // floating light motes in the hero (spectral dust caught in sunbeams)
-  const cv = document.getElementById("motes"), ctx = cv.getContext("2d");
-  const hues = [355, 30, 50, 150, 200, 260];
-  let W = 0, H = 0, motes = [];
-  function size() {
-    const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    motes = Array.from({ length: Math.round(Math.min(70, W / 18)) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8,
-      vx: .05 + Math.random() * .25, vy: -.05 - Math.random() * .2, h: hues[(Math.random() * hues.length) | 0], p: Math.random() * 6.28 }));
-  }
-  function frame(t) {
-    ctx.clearRect(0, 0, W, H);
-    for (const m of motes) {
-      m.x += m.vx; m.y += m.vy; m.p += .02;
-      if (m.x > W + 10) m.x = -10; if (m.y < -10) m.y = H + 10;
-      const a = .25 + .35 * Math.sin(m.p);
-      ctx.beginPath(); ctx.fillStyle = "hsla(" + m.h + ",100%,80%," + a + ")";
-      ctx.shadowColor = "hsla(" + m.h + ",100%,70%,.9)"; ctx.shadowBlur = 8;
-      ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
-    }
-    requestAnimationFrame(frame);
-  }
-  size(); window.addEventListener("resize", size);
-  if (!reduce) requestAnimationFrame(frame);
-
-  // logo: a tiny prism splitting a white ray into the spectrum
-  const lg = document.getElementById("logoPrism").getContext("2d");
-  lg.lineWidth = 2.4; lg.strokeStyle = "#ecedf4";
-  lg.beginPath(); lg.moveTo(26, 6); lg.lineTo(46, 44); lg.lineTo(6, 44); lg.closePath(); lg.stroke();
-  lg.beginPath(); lg.moveTo(0, 30); lg.lineTo(20, 27); lg.stroke();
-  ["#ff5d6c", "#ffa94d", "#ffe36e", "#6dffb3", "#5cc8ff", "#a07bff"].forEach((c, i) => {
-    lg.strokeStyle = c; lg.lineWidth = 2; lg.beginPath(); lg.moveTo(33, 27); lg.lineTo(52, 20 + i * 4); lg.stroke();
   });
 })();
 </script>
