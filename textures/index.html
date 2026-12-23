@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumina · a PBR texture pack by MoonWalk</title>
+<meta name="description" content="Lumina by MoonWalk: a Minecraft Java texture pack in 256x and 512x with LabPBR normal and specular maps. Available on Patreon.">
+<meta property="og:title" content="Lumina · by MoonWalk">
+<meta property="og:url" content="https://prismaptgi.com/textures/">
+<meta property="og:image" content="https://prismaptgi.com/img/warmocean-p.jpg">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="../more.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --sun: #ffe08a; }
+.lab { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center; }
+.lab canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; border-radius: 12px; cursor: crosshair; touch-action: none; background: #05070c; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 10px; margin: 22px 0; }
+.picks button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .3s var(--ease); } .picks button:hover { transform: translateY(-4px); }
+.picks button img { width: 100%; border-radius: 8px; } .picks button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--sun); }
+.flat { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 12px; background: #1a1f2c; color: #fff; font: 600 1rem/1.2 var(--body); cursor: pointer; }
+@media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-sky="noon">
+<div id="sky" aria-hidden="true"><canvas id="world"></canvas></div>
+<header class="bar"><a class="brand" href="../index.html">Prisma PTGI</a><nav aria-label="MoonWalk's projects"><a href="../index.html">Shaders</a><a href="index.html" aria-current="page">Textures</a><a href="../mods/index.html">Mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a></nav></header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Lumina: blocks that catch the light</h1>
+    <p class="lead">A texture pack for Minecraft Java by MoonWalk, in 256x and 512x, with LabPBR normal and specular maps.</p>
+    <div class="actions"><a class="btn" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Get Lumina on Patreon</a><a class="btn ghost" href="#try">Try the light</a></div>
+  </div>
+
+  <section class="sec" id="try"><div class="wrap">
+    <h2 data-in>Move the light over a block</h2>
+    <div class="glass lab" data-in>
+      <canvas id="tile" width="192" height="192" role="img" aria-label="A Lumina block texture lit by a light that follows the pointer"></canvas>
+      <div>
+        <p>Pick a block, then move your mouse or finger over it. The bumps and grooves come from the normal map shipped with the pack.</p>
+        <div class="picks" id="picks"></div>
+        <button type="button" class="flat" id="flat" aria-pressed="false">Show without the normal map</button>
+        <p class="note">A small preview drawn by this page, at a lower resolution than the pack. In game the look depends on your shaderpack.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2 data-in>How to get it</h2>
+    <ol class="steps grid">
+      <li class="glass" data-in style="--i:0"><h3>Join on Patreon</h3><p>Open <a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">MoonWalk's Patreon</a> and download Lumina in 256x or 512x.</p></li>
+      <li class="glass" data-in style="--i:1"><h3>Drop it in the folder</h3><p>Put the pack in <code>.minecraft/resourcepacks</code>. In game: Options, Resource Packs, then move Lumina to the right.</p></li>
+      <li class="glass" data-in style="--i:2"><h3>Turn on the shaders</h3><p>The normal and specular maps need a shaderpack that reads LabPBR, such as <a href="../index.html">Prisma PTGI</a>.</p></li>
+    </ol>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><a href="../index.html">Prisma PTGI shaders</a><a href="index.html">Lumina textures</a><a href="../mods/index.html">MCP MoonBridge mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><p>© 2026 MoonWalk, all rights reserved. Minecraft is a trademark of Mojang Studios; this site is not affiliated with Mojang or Microsoft.</p></div></footer>
+
+<script src="../world.js"></script>
+<script src="../more.js"></script>
+<script>
+(function () {
+  const names = "stone_bricks deepslate_tiles mossy_stone_bricks tuff_bricks cobblestone oak_planks cherry_planks bricks diamond_ore gold_block copper_block amethyst_block obsidian polished_blackstone_bricks prismarine_bricks red_nether_bricks".split(" ");
+  const tile = document.getElementById("tile"), g = tile.getContext("2d"), picks = document.getElementById("picks"), flat = document.getElementById("flat"), N = 192;
+  let color, normal, current, light = { x: .2, y: .2 }, moved = false, plain = false, queued = false;
+  const image = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  // reading pixels back is blocked on file:// pages: the flat picture stays there
+  const pixels = im => { g.drawImage(im, 0, 0, N, N); return g.getImageData(0, 0, N, N); };
+  async function show(name) {
+    current = name;
+    [...picks.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.name === name));
+    const [c, n] = await Promise.all([image("img/" + name + ".jpg"), image("img/" + name + "_n.jpg")]);
+    if (current !== name) return;
+    try { color = pixels(c); normal = pixels(n); } catch (e) { color = null; g.drawImage(c, 0, 0, N, N); return; }
+    draw();
+  }
+  // LabPBR normal map: red and green are the slope (green points down), blue is ambient occlusion
+  function draw() {
+    queued = false; if (!color) return;
+    const out = g.createImageData(N, N), c = color.data, m = normal.data, o = out.data, lx = light.x * N, ly = light.y * N, h = N * .28;
+    for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i += 4) {
+      let nx = plain ? 0 : m[i] / 127.5 - 1, ny = plain ? 0 : m[i + 1] / 127.5 - 1;
+      const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), dx = lx - x, dy = ly - y, d = Math.sqrt(dx * dx + dy * dy + h * h);
+      const lit = .28 * (plain ? 1 : m[i + 2] / 255) + Math.max(0, (nx * dx + ny * dy + nz * h) / d) * 1.5 / (1 + d * d / (N * N));
+      o[i] = c[i] * lit; o[i + 1] = c[i + 1] * lit * .96; o[i + 2] = c[i + 2] * lit * .88; o[i + 3] = 255;
+    }
+    g.putImageData(out, 0, 0);
+  }
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  const point = e => { moved = true; const r = tile.getBoundingClientRect(); light = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; redraw(); };
+  tile.addEventListener("pointermove", point); tile.addEventListener("pointerdown", point);
+  flat.addEventListener("click", () => { plain = !plain; flat.setAttribute("aria-pressed", plain); flat.textContent = plain ? "Show with the normal map" : "Show without the normal map"; redraw(); });
+  names.forEach(name => { const b = document.createElement("button"); b.type = "button"; b.dataset.name = name; b.title = name.replace(/_/g, " "); b.innerHTML = '<img src="img/' + name + '.jpg" alt="' + b.title + '" width="192" height="192">'; b.addEventListener("click", () => show(name)); picks.appendChild(b); });
+  show(names[0]);
+  // the light circles by itself until someone takes it
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(function orbit(t) { if (moved) return; light = { x: .5 + Math.cos(t / 900) * .4, y: .5 + Math.sin(t / 900) * .4 }; draw(); requestAnimationFrame(orbit); });
+})();
+</script>
+</body>
+</html>

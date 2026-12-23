@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCP MoonBridge · a Fabric mod by MoonWalk</title>
+<meta name="description" content="MCP MoonBridge by MoonWalk: a free, open source Fabric mod that lets an AI assistant see and play Minecraft through the Model Context Protocol.">
+<meta property="og:title" content="MCP MoonBridge · by MoonWalk">
+<meta property="og:url" content="https://prismaptgi.com/mods/">
+<meta property="og:image" content="https://prismaptgi.com/mods/img/village.jpg">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="../more.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --sun: #86f0c0; }
+.hero img { width: 96px; height: 96px; margin-bottom: 24px; border-radius: 20px; }
+.shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+pre { margin: 14px 0 0; padding: 16px; overflow-x: auto; border-radius: 12px; background: #05070c; font: 400 .88rem/1.6 var(--mono); }
+</style>
+</head>
+<body data-sky="night">
+<div id="sky" aria-hidden="true"><canvas id="world"></canvas></div>
+<header class="bar"><a class="brand" href="../index.html">Prisma PTGI</a><nav aria-label="MoonWalk's projects"><a href="../index.html">Shaders</a><a href="../textures/index.html">Textures</a><a href="index.html" aria-current="page">Mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a></nav></header>
+
+<main>
+  <div class="wrap hero">
+    <img src="img/icon.png" alt="" width="96" height="96">
+    <h1>Let an AI play Minecraft with you</h1>
+    <p class="lead">MCP MoonBridge runs a Model Context Protocol server inside your game. Your assistant can look around, walk, mine, build, use menus and run commands.</p>
+    <div class="actions"><a class="btn" href="https://modrinth.com/mod/mcp-moonbridge" target="_blank" rel="noopener">Modrinth</a><a class="btn" href="https://www.curseforge.com/minecraft/mc-mods/mcp-moonbridge" target="_blank" rel="noopener">CurseForge</a><a class="btn ghost" href="https://github.com/MoonWalkTv/MCP-MoonBridge" target="_blank" rel="noopener">Source on GitHub</a></div>
+    <p class="note">Free and open source (MIT). Fabric, Minecraft 1.20 to 26.4.</p>
+  </div>
+
+  <section class="sec"><div class="wrap">
+    <h2 data-in>What it can do</h2>
+    <div class="grid">
+      <div class="glass" data-in style="--i:0"><h3>63 tools</h3><p>Screenshots, pathfinding, mining, fighting, crafting, smelting, building, trading, farming and fishing.</p></div>
+      <div class="glass" data-in style="--i:1"><h3>Works in the background</h3><p>Leave the game open and keep using your PC while the assistant plays.</p></div>
+      <div class="glass" data-in style="--i:2"><h3>Secure by default</h3><p>Listens on your computer only, with a random token. There is an optional read-only mode and an emergency stop.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2 data-in>What the assistant sees</h2>
+    <div class="grid shots">
+      <figure data-in style="--i:0"><img src="img/village.jpg" alt="A village by a river seen from above" width="1400" height="788" loading="lazy"><figcaption>Screenshots from any position</figcaption></figure>
+      <figure data-in style="--i:1"><img src="img/panorama.jpg" alt="Four views north, east, south and west in one picture" width="1400" height="789" loading="lazy"><figcaption>Four directions in one shot</figcaption></figure>
+      <figure data-in style="--i:2"><img src="img/map.jpg" alt="A top-down map with coordinates" width="645" height="645" loading="lazy"><figcaption>A top-down map with coordinates</figcaption></figure>
+      <figure data-in style="--i:3"><img src="img/trading.jpg" alt="A farmer villager trading screen" width="1200" height="740" loading="lazy"><figcaption>Menus, inventories and villager trades</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2 data-in>How to install it</h2>
+    <ol class="steps grid">
+      <li class="glass" data-in style="--i:0"><h3>Get Fabric</h3><p>Install <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> and put <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> in your <code>mods</code> folder.</p></li>
+      <li class="glass" data-in style="--i:1"><h3>Add the mod</h3><p>Download the jar for your version from <a href="https://modrinth.com/mod/mcp-moonbridge" target="_blank" rel="noopener">Modrinth</a>, <a href="https://www.curseforge.com/minecraft/mc-mods/mcp-moonbridge" target="_blank" rel="noopener">CurseForge</a> or <a href="https://github.com/MoonWalkTv/MCP-MoonBridge/releases" target="_blank" rel="noopener">GitHub</a>, put it in <code>mods</code> and start the game.</p></li>
+      <li class="glass" data-in style="--i:2"><h3>Connect your AI</h3><p>Your token is in <code>.mcp-moonbridge/connection.json</code> in your user folder.</p></li>
+    </ol>
+    <div class="glass" data-in style="margin-top:18px"><h3>With Claude Code</h3><pre><code>claude mcp add --transport http minecraft http://127.0.0.1:25800/mcp --header "Authorization: Bearer YOUR_TOKEN"</code></pre><p class="note">Cursor, VS Code, Windsurf and other MCP clients: see the <a href="https://github.com/MoonWalkTv/MCP-MoonBridge#connect-your-ai" target="_blank" rel="noopener">instructions on GitHub</a>.</p></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><a href="../index.html">Prisma PTGI shaders</a><a href="../textures/index.html">Lumina textures</a><a href="index.html">MCP MoonBridge mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><p>© 2026 MoonWalk. Minecraft is a trademark of Mojang Studios; this site and the mod are not affiliated with Mojang or Microsoft.</p></div></footer>
+
+<script src="../world.js"></script>
+<script src="../more.js"></script>
+</body>
+</html>
