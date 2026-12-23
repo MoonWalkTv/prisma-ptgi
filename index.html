@@ -18,6 +18,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/world.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="img/world-tall.jpg" as="image" media="(max-aspect-ratio: 1/1)">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 /* The page is one day in a ray traced voxel world: world.js draws it behind everything, sections pick the
@@ -35,7 +37,7 @@
   --gutter: max(clamp(18px, 4.5vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right)); --gap: clamp(110px, 19vh, 200px); --w: 1240px; --ease: cubic-bezier(.16, .84, .24, 1);
   color-scheme: dark; accent-color: var(--sun); transition: --sun 1.6s linear, --veil 1.2s linear;
 }
-:root[data-env=noon] { --sun: #ffe08a; --veil: .2; } :root[data-env=late] { --sun: #ffd07a; --veil: .22; } :root[data-env=sunset] { --sun: #ffa36b; --veil: .26; }
+:root[data-env=noon] { --sun: #ffe08a; --veil: .16; } :root[data-env=late] { --sun: #ffd07a; --veil: .18; } :root[data-env=sunset] { --sun: #ffa36b; --veil: .26; }
 :root[data-env=night] { --sun: #ffc27a; --veil: .16; } :root[data-env=aurora] { --sun: #86f0c0; --veil: .3; } :root[data-env=nether] { --sun: #ff9a4a; --veil: .14; }
 @media (min-width: 1800px) { :root { font-size: 112.5%; --w: 1440px; } } @media (min-width: 2300px) { :root { font-size: 131.25%; --w: 1760px; } }
 *, ::before, ::after { box-sizing: border-box; }
@@ -59,7 +61,7 @@ section { position: relative; scroll-margin-top: 90px; }
 .muted { color: var(--muted); } .fine { font-size: .9rem; color: var(--muted); }
 
 /* the world */
-#sky { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -3; background: #2a2433 url(img/lake-sunset-p.jpg) center / cover; }
+#sky { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -3; background: #2a2433 url(img/world.jpg) center / cover; } @media (max-aspect-ratio: 1/1) { #sky { background-image: url(img/world-tall.jpg); } }
 #world { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s; } #world.on { opacity: 1; }
 #sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(6 8 14 / .42), transparent 170px), rgb(6 8 14 / var(--veil)); }
 
@@ -630,7 +632,7 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
     <div><h2>Get it</h2><a href="#download">Plans</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#specs">Specs</a></div>
     <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="#moonwalk">MoonWalk</a></div>
   </div>
-  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v24 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn by this page, not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v24 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
 </div></footer>
 
 <div class="clock" hidden>
