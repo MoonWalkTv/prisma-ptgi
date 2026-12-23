@@ -10,7 +10,7 @@
 <meta property="og:description" content="Path tracing and ray tracing for Minecraft Java (Iris). Latest: v25, the End update. A black hole in the sky of the End, path traced light in the Nether and the End, Distant Horizons support, starry nights with aurora, LabPBR and colored light through stained glass. Join the Discord.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prismaptgi.com/">
-<meta property="og:image" content="https://prismaptgi.com/img/warmocean-p.jpg">
+<meta property="og:image" content="https://prismaptgi.com/img/v25-blackhole-p.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0e16">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -144,6 +144,16 @@ section { position: relative; scroll-margin-top: 90px; }
 .nums dd { margin: 0; font: 700 clamp(1.7rem, .6rem + 2.7vw, 3.1rem)/1.05 var(--display); letter-spacing: -.045em; color: var(--sun); white-space: nowrap; font-variant-numeric: tabular-nums; } .nums dt { margin-top: 12px; color: var(--text); }
 @media (max-width: 760px) { .nums { grid-template-columns: 1fr 1fr; } .nums div:first-child { grid-column: 1 / -1; } .nums div:nth-child(2) { border-left: 0; } .nums div + div { border-top: 1px solid var(--line); } }
 
+/* end: a full width window on the sky of the End, which settles as you scroll to it */
+.void { position: relative; height: min(56.25vw, 100svh); min-height: 560px; overflow: hidden; background: #0b0614; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.void img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; scale: calc(1.18 - .18 * var(--p, 1)); transform-origin: 50% 27%; }
+.void::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(9 4 18 / .7) 55%, rgb(9 4 18 / .86)); }
+.void .title { position: absolute; z-index: 1; inset: auto 0 17%; text-align: center; text-shadow: 0 4px 30px rgb(0 0 0 / .85); }
+.void h2 { font-size: clamp(2.1rem, .6rem + 5.4vw, 5.2rem); line-height: 1.02; }
+.void .title p { max-width: 46ch; margin: 18px auto 0; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.45; color: #fff; }
+.void + .wrap { padding-block: clamp(28px, 6vh, 70px) calc(var(--gap) / 2); }
+.flag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 16px; border-radius: 99px; background: rgb(11 14 22 / .7); border: 1px solid rgb(255 255 255 / .28); color: #fff; font-weight: 600; font-size: .98rem; text-decoration: none; } .flag::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #05030a; box-shadow: 0 0 0 2px #ffe2b0, 0 0 14px 4px #ff9a4a; } .flag:hover { border-color: var(--sun); }
+
 /* nether */
 .nether .title { min-height: 82svh; display: grid; align-content: center; } .nether .title::before { content: ""; position: absolute; left: -260px; top: 50%; width: min(1150px, 150vw); height: 760px; translate: 0 -50%; z-index: -1; background: radial-gradient(closest-side, rgb(12 3 4 / .72), rgb(12 3 4 / .5) 40%, rgb(12 3 4 / .16) 75%, transparent); } .nether h2 { font-size: clamp(2.3rem, .5rem + 6.6vw, 6.2rem); line-height: 1; max-width: 10ch; text-shadow: 0 6px 50px rgb(0 0 0 / .7); } .nether .title p { max-width: 38ch; margin-top: 26px; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.45; color: #fff; text-shadow: 0 1px 16px rgb(0 0 0 / .8); }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; color: var(--muted); }
@@ -260,6 +270,7 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
 <main id="main">
   <section class="hero" id="top" data-env="dawn" data-time="06:20">
     <div class="wrap leave">
+      <a class="flag" href="#new" data-in="rise">New: the End update, with a black hole in the sky</a>
       <h1 class="words">Light that really bounces.</h1>
       <p class="lead" data-in="rise" style="--i:4">Prisma PTGI is a path traced and ray traced shaderpack for Minecraft Java, made by MoonWalk.</p>
       <div class="actions" data-in="rise" style="--i:6">
@@ -335,7 +346,25 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
     </div>
   </section>
 
-  <section class="nether" id="new" data-env="nether" data-time="Nether">
+  <section class="end" id="new" data-env="aurora" data-time="The End">
+    <div class="void" data-grow>
+      <img src="img/v25-blackhole-p.jpg" alt="The End with Prisma PTGI: an immense black hole with a glowing disc fills the sky above the obsidian pillars" loading="lazy" width="1920" height="1080">
+      <div class="wrap title leave"><h2 class="words">A black hole over the End</h2><p data-in="rise" style="--i:4">New in v25, the End update: the sky of the End is now the thing you came to see.</p></div>
+    </div>
+    <div class="wrap leave">
+      <div class="duo">
+        <figure class="frame" data-in="light"><img src="img/v25-nebula-p.jpg" alt="The other side of the End sky: blue and purple nebulae around a far spiral galaxy" loading="lazy" width="1920" height="1080"></figure>
+        <div class="copy glass lit" data-in="right" style="--i:3"><h2>A whole new sky <small>v25</small></h2><ul class="facts" style="margin-top:18px"><li><b>An immense black hole</b> with swirling gas, photon rings, two jets and light bent around it. It also lights the islands, and you can turn it off.</li><li><b>A living nebula</b> with fine filaments, dense star fields and a far spiral galaxy. It colors the light and the reflections.</li><li><b>Real light in the End:</b> glowing blocks cast their own colored light, with shadows and bounces. The End has its own brightness in the menu.</li></ul></div>
+      </div>
+      <div class="news">
+        <article class="card glass lit" data-in="flip" style="--i:0"><div class="in"><h3>Cane and kelp in the wind <small>v25v4</small></h3><p>Sugar cane and kelp now sway as one column, barely moving at the base. Columns no longer break apart, and two block tall plants stay joined.</p></div></article>
+        <article class="card glass lit" data-in="flip" style="--i:1"><div class="in"><h3>Smoke in the Nether <small>v25</small></h3><p>Banks of smoke drift through the Nether, with a warm glow from below in the red biomes.</p></div></article>
+        <article class="card glass lit" data-in="flip" style="--i:2"><div class="in"><h3>A better Overworld sky <small>v25</small></h3><p>Clouds with more varied shapes and heights, more natural thin clouds, brighter stars and Milky Way.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="nether" id="nether" data-env="nether" data-time="Nether">
     <div class="wrap">
       <div class="title leave"><h2 class="words">The Nether, finally lit</h2><p data-in="rise" style="--i:4">Added in v24: lava, glowstone, fire and shroomlights now light up what is around them.</p></div>
       <div class="duo leave">
@@ -371,8 +400,9 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
 
   <section class="film" id="worlds" data-env="noon" data-time="10:30">
     <div class="pin">
-      <div class="wrap"><div class="head"><h2 class="words">From cherry groves to snowy peaks</h2><p data-in="rise" style="--i:3">A hand-tuned palette for the sky, sun and moon, volumetric clouds, and water that takes the color of its biome.</p></div></div>
+      <div class="wrap"><div class="head"><h2 class="words">From the End to snowy peaks</h2><p data-in="rise" style="--i:3">A hand-tuned palette for the sky, sun and moon, volumetric clouds, and water that takes the color of its biome.</p></div></div>
       <div class="strip"><div class="reel">
+        <figure><img src="img/v25-islands-p.jpg" alt="The black hole above the outer islands of the End" loading="lazy" width="1920" height="1080"><figcaption>The End, under the black hole</figcaption></figure>
         <figure><img src="img/cherry-p.jpg" alt="Cherry grove at sunset with light rays" loading="lazy" width="1600" height="901"><figcaption>Cherry grove at sunset</figcaption></figure>
         <figure><img src="img/warmocean-p.jpg" alt="Sun reflecting on a warm ocean" loading="lazy" width="1600" height="901"><figcaption>Warm ocean, with islands mirrored in the water</figcaption></figure>
         <figure><img src="img/peaks-p.jpg" alt="Snowy mountains under a high sun" loading="lazy" width="1600" height="901"><figcaption>Jagged peaks</figcaption></figure>
@@ -407,7 +437,7 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
             <li><span><b>Copy the zip</b> into that folder. Do not unzip it.</span></li>
             <li><span><b>Select Prisma PTGI</b> in the list and press Apply. Change quality with the Profile button (LOW to EXTREME).</span></li>
           </ol><p class="fine">Updating? Iris keeps settings per file name: rename your old <code>PrismaPTGI_v….zip.txt</code> in the shaderpacks folder to the new name to keep them. Tip: press <code>K</code> in game to switch shaders off and on, the same way the comparisons on this page were made. Questions? Ask on <a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">the Discord</a>.</p></div>
-      <div class="glass lit" data-in="right" style="--i:1"><h2>The file</h2><dl class="meta"><div><dt>File</dt><dd>PrismaPTGI_v25v3.zip</dd></div><div><dt>Size</dt><dd>195 KB</dd></div><div><dt>Minecraft</dt><dd>Java Edition with Fabric</dd></div><div><dt>Needs</dt><dd>Sodium + Iris (tested with Iris 1.11.4, Minecraft 26.2)</dd></div><div><dt>Works with</dt><dd>Distant Horizons (optional)</dd></div><div><dt>PBR</dt><dd>Any LabPBR 1.3 resource pack (optional)</dd></div><div><dt>SHA-256</dt><dd><code>b3171a50b3c2496f4ecb6fe0cc1fa607fd2e28decf85835d5bc69c484877f0b0</code></dd></div></dl><p class="fine">Compare the SHA-256 code with the one of your file to be sure it's the official one. Spark members get PrismaPTGI_v21v10.zip: <code>3314cb15751e93bf704724f22882f39c9986d0adaf8222b788987b713c4334bd</code></p></div>
+      <div class="glass lit" data-in="right" style="--i:1"><h2>The file</h2><dl class="meta"><div><dt>File</dt><dd>PrismaPTGI_v25v4.zip</dd></div><div><dt>Size</dt><dd>196 KB</dd></div><div><dt>Minecraft</dt><dd>Java Edition with Fabric</dd></div><div><dt>Needs</dt><dd>Sodium + Iris (tested with Iris 1.11.4, Minecraft 26.2)</dd></div><div><dt>Works with</dt><dd>Distant Horizons (optional)</dd></div><div><dt>PBR</dt><dd>Any LabPBR 1.3 resource pack (optional)</dd></div><div><dt>SHA-256</dt><dd><code>f6e405acf398e25f1d79aad026bf9b0f2cdde6551abf06bddf30a8f64c728c42</code></dd></div></dl><p class="fine">Compare the SHA-256 code with the one of your file to be sure it's the official one. Spark members get PrismaPTGI_v21v10.zip: <code>3314cb15751e93bf704724f22882f39c9986d0adaf8222b788987b713c4334bd</code></p></div>
     </div></div>
   </section>
 
@@ -429,6 +459,13 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
       </div>
       <div class="ver-panel" role="tabpanel" id="v25" aria-labelledby="t-v25">
         <div class="ver-head"><h3>v25 · End update</h3><span class="pill">Latest, for Prism and Spectrum</span></div>
+        <div class="ver-sub">
+          <h4><code>v25v4</code>Cane and kelp</h4>
+          <ul>
+            <li><span class="k-imp">Improved</span>Sugar cane and kelp sway in the wind as one column, with the base barely moving.</li>
+            <li><span class="k-fix">Fixed</span>Sugar cane no longer breaks apart block by block in the wind, and the top half of two block tall plants stays joined to the bottom one.</li>
+          </ul>
+        </div>
         <div class="ver-sub">
           <h4><code>v25v3</code>End fixes</h4>
           <ul>
@@ -663,7 +700,7 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
     <div><h2>More by MoonWalk</h2><a href="textures/index.html">Lumina textures</a><a href="mods/index.html">MCP MoonBridge mod</a></div>
     <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="#moonwalk">MoonWalk</a></div>
   </div>
-  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v24 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v25 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
 </div></footer>
 
 <div class="clock" hidden>
