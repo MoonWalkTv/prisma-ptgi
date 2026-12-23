@@ -253,7 +253,7 @@ void main(){
     const coarse = matchMedia("(pointer: coarse)").matches;
 
     function size() {
-      const w = innerWidth, h = innerHeight, budget = (coarse ? 230000 : 620000) * quality, dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, budget = (coarse ? 300000 : 620000) * quality, dpr = Math.min(devicePixelRatio || 1, 1.5);
       const s = Math.min(dpr, Math.sqrt(budget / (w * h))); const W = Math.max(2, Math.round(w * s)), H = Math.max(2, Math.round(h * s));
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     }
@@ -278,7 +278,7 @@ void main(){
       const el = cur.el * Math.PI / 180, az = cur.az * Math.PI / 180 + Math.atan2(f[0], f[2]);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uT, clock); gl.uniform3fv(U.uPos, [((pos[0] % 128) + 128) % 128, pos[1], ((pos[2] % 128) + 128) % 128]);
-      gl.uniform3fv(U.uR, r); gl.uniform3fv(U.uU, u); gl.uniform3fv(U.uF, f); gl.uniform1f(U.uFov, innerWidth < innerHeight ? 1.75 : 1.45);
+      gl.uniform3fv(U.uR, r); gl.uniform3fv(U.uU, u); gl.uniform3fv(U.uF, f); gl.uniform1f(U.uFov, canvas.width < canvas.height ? 1.75 : 1.45);
       gl.uniform3f(U.uSun, Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
       gl.uniform3fv(U.uSunC, cur.sun); gl.uniform3fv(U.uZen, cur.zen); gl.uniform3fv(U.uHor, cur.hor);
       gl.uniform1f(U.uStar, cur.star); gl.uniform1f(U.uAur, cur.aur); gl.uniform1f(U.uLamp, cur.lamp); gl.uniform1f(U.uNeth, cur.neth); gl.uniform1f(U.uFog, cur.fog); gl.uniform1f(U.uExp, cur.exp); gl.uniform1f(U.uCloud, cur.cloud);
@@ -292,12 +292,21 @@ void main(){
       clock += s; travel += (travelTo - travel) * (1 - Math.exp(-s * 3));
       const k = 1 - Math.exp(-s * 1.9); KEYS.forEach(q => cur[q] += (target[q] - cur[q]) * k); VEC.forEach(q => { for (let i = 0; i < 3; i++) cur[q][i] += (target[q][i] - cur[q][i]) * k; });
       draw();
-      // keep it smooth: lower the internal resolution when frames take too long
-      if (dt < 250) { slow += dt; if (++count === 45 && !warm) { warm = true; slow = count = 0; } else if (count === 45) { const a = slow / count; if (a > 27 && quality > .3) { quality *= a > 45 ? .55 : .78; size(); } slow = count = 0; } }
+      // keep it smooth: measure 45 frames, or one second on slow devices, then lower the internal resolution if needed
+      if (dt < 1500) {
+        slow += dt; count++;
+        if (count >= 45 || (slow > 1000 && count >= 4)) {
+          const a = slow / count, ok = coarse ? 42 : 27; // phones draw at 30 fps on purpose
+          slow = count = 0;
+          if (!warm) warm = true; // the first round only covers start-up
+          else if (a > ok && quality > .3) { quality = Math.max(.28, quality * Math.min(.78, Math.max(.4, ok / a))); size(); }
+          else if (a > 95) { moving = false; opts.weak && opts.weak(); } // too slow even so: keep a still picture
+        }
+      }
       kick();
     }
     function kick() { if (!raf && moving && !dead) raf = requestAnimationFrame(frame); }
-    addEventListener("resize", () => { if (ready) { size(); draw(); } });
+    addEventListener("resize", () => { if (!ready || dead) return; const w = canvas.width, h = canvas.height; size(); if (canvas.width !== w || canvas.height !== h) draw(); });
     document.addEventListener("visibilitychange", () => { last = performance.now(); slow = count = 0; kick(); });
     canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; opts.fail && opts.fail(); });
 

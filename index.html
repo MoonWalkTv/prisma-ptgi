@@ -32,11 +32,12 @@
   --ink: #0b0e16; --panel: rgb(11 14 22 / .9); --raise: #1a1f2c; --line: rgb(255 255 255 / .13);
   --text: #e4e7ef; --bright: #fff; --muted: #b4bac9;
   --display: "Unbounded", "Segoe UI", system-ui, sans-serif; --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --gutter: clamp(20px, 4.5vw, 72px); --gap: clamp(130px, 24vh, 260px); --ease: cubic-bezier(.16, .84, .24, 1);
+  --gutter: max(clamp(18px, 4.5vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right)); --gap: clamp(110px, 19vh, 200px); --w: 1240px; --ease: cubic-bezier(.16, .84, .24, 1);
   color-scheme: dark; accent-color: var(--sun); transition: --sun 1.6s linear, --veil 1.2s linear;
 }
 :root[data-env=noon] { --sun: #ffe08a; --veil: .2; } :root[data-env=late] { --sun: #ffd07a; --veil: .22; } :root[data-env=sunset] { --sun: #ffa36b; --veil: .26; }
 :root[data-env=night] { --sun: #ffc27a; --veil: .16; } :root[data-env=aurora] { --sun: #86f0c0; --veil: .3; } :root[data-env=nether] { --sun: #ff9a4a; --veil: .14; }
+@media (min-width: 1800px) { :root { font-size: 112.5%; --w: 1440px; } } @media (min-width: 2300px) { :root { font-size: 131.25%; --w: 1760px; } }
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--ink); scroll-behavior: smooth; scrollbar-color: #4b5367 var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: var(--text); font: 400 1.0625rem/1.62 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -52,13 +53,13 @@ code { font: 400 .86em/1.5 var(--mono); overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
 main { overflow-x: clip; }
 section { position: relative; scroll-margin-top: 90px; }
-.wrap { width: 100%; max-width: calc(1240px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: calc(var(--w) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .icon { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .icon.solid { fill: currentColor; stroke: none; }
 .skip { position: absolute; left: 12px; top: 12px; z-index: 50; padding: 10px 16px; border-radius: 8px; background: #fff; color: #000; translate: 0 -250%; } .skip:focus { translate: none; }
 .muted { color: var(--muted); } .fine { font-size: .9rem; color: var(--muted); }
 
 /* the world */
-#sky { position: fixed; inset: 0; z-index: -3; background: #2a2433 url(img/lake-sunset-p.jpg) center / cover; }
+#sky { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -3; background: #2a2433 url(img/lake-sunset-p.jpg) center / cover; }
 #world { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s; } #world.on { opacity: 1; }
 #sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(6 8 14 / .42), transparent 170px), rgb(6 8 14 / var(--veil)); }
 
@@ -71,29 +72,32 @@ section { position: relative; scroll-margin-top: 90px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* top bar */
-.bar { position: fixed; inset: 0 0 auto; z-index: 20; transition: transform .5s var(--ease), background .3s; } .bar.away:not(:focus-within) { transform: translateY(-100%); } .bar.solid { background: rgb(11 14 22 / .9); }
+.bar { position: fixed; inset: 0 0 auto; z-index: 20; transition: transform .5s var(--ease); } .bar.away:not(:focus-within, :has([open])) { transform: translateY(-160%); }
+.bar::before { content: ""; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s; background: linear-gradient(rgb(11 14 22 / .96), rgb(11 14 22 / .92) 50%, rgb(11 14 22 / .5) 76%, transparent); } .bar.solid::before { opacity: 1; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; max-width: none; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; font: 700 1.02rem/1 var(--display); letter-spacing: -.02em; white-space: nowrap; } .brand svg { width: 36px; height: 36px; }
 .links { display: flex; align-items: center; gap: 6px; } .links a:not(.btn) { position: relative; padding: 10px 13px; color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; }
 .links a:not(.btn)::after { content: ""; position: absolute; inset: auto 13px 5px; height: 2px; background: var(--sun); scale: 0 1; transform-origin: left; transition: scale .35s var(--ease); } .links a:hover::after { scale: 1 1; }
 .links .btn { min-height: 44px; padding: 8px 20px; margin-left: 10px; font-size: 1rem; }
-.menu { display: none; position: relative; } .menu summary { list-style: none; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; color: #fff; } .menu summary::-webkit-details-marker { display: none; } .menu summary .icon { width: 28px; height: 28px; }
-.menu div { position: absolute; right: 0; top: 56px; display: grid; width: 250px; padding: 12px; border-radius: 14px; background: #10141f; border: 1px solid var(--line); box-shadow: 0 24px 50px -12px rgb(0 0 0 / .7); } .menu[open] div { animation: drop .4s var(--ease); } @keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
-.menu a:not(.btn) { padding: 12px; color: #fff; font-weight: 600; text-decoration: none; } .menu .btn { margin-top: 8px; }
-@media (max-width: 900px) { .links { display: none; } .menu { display: block; } }
+.phone { display: none; align-items: center; gap: 8px; } .phone > .btn { min-height: 44px; padding: 8px 15px; font-size: 1rem; white-space: nowrap; }
+.menu summary { list-style: none; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; color: #fff; } .menu summary::-webkit-details-marker { display: none; } .menu summary .icon { width: 28px; height: 28px; } .menu summary path { transition: transform .3s var(--ease); transform-origin: 12px 12px; } .menu[open] summary path:first-child { transform: translateY(4px) rotate(45deg); } .menu[open] summary path:last-child { transform: translateY(-4px) rotate(-45deg); }
+.menu .sheetmenu { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% + 4px); display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; max-height: calc(100svh - 96px); overflow-y: auto; padding: 16px; border-radius: 18px; background: #10141f; border: 1px solid var(--line); box-shadow: 0 24px 60px -8px rgb(0 0 0 / .8); } .menu[open] .sheetmenu { animation: drop .4s var(--ease); } @keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
+.menu .sheetmenu a:not(.btn) { padding: 14px 10px; color: #fff; font-size: 1.15rem; font-weight: 600; text-decoration: none; border-radius: 10px; } .menu .sheetmenu a:not(.btn):active { background: var(--raise); } .menu .sheetmenu .btn, .menu .switch { grid-column: 1 / -1; margin-top: 8px; }
+.switch { min-height: 48px; border: 0; border-radius: 12px; background: var(--raise); color: #fff; font: 600 1rem/1.2 var(--body); cursor: pointer; }
+@media (max-width: 900px) { .links { display: none; } .phone { display: flex; } } @media (max-width: 350px) { .phone > .btn { display: none; } }
 
 /* hero */
-.hero { min-height: 100svh; display: grid; align-items: end; padding: 110px 0 clamp(48px, 9vh, 96px); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(78deg, rgb(7 8 14 / .82), rgb(7 8 14 / .45) 42%, transparent 70%); }
+.hero { min-height: 100svh; display: grid; align-items: center; padding: 96px 0 clamp(60px, 13vh, 170px); }
+.hero::before { content: ""; position: absolute; inset: 0 0 -55vh; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(7 8 14 / .8), rgb(7 8 14 / .45) 42%, transparent 72%); -webkit-mask-image: linear-gradient(#000 38%, rgb(0 0 0 / .72) 55%, rgb(0 0 0 / .28) 76%, transparent); mask-image: linear-gradient(#000 38%, rgb(0 0 0 / .72) 55%, rgb(0 0 0 / .28) 76%, transparent); }
 .hero h1 { font-size: clamp(2.45rem, .6rem + 6.3vw, 6rem); line-height: 1; max-width: 12.5ch; text-shadow: 0 4px 40px rgb(0 0 0 / .4); }
 .hero .lead { max-width: 34rem; margin: 26px 0 34px; font-size: clamp(1.1rem, 1rem + .45vw, 1.35rem); line-height: 1.5; color: #fff; }
 .hero .needs { margin-top: 24px; font-size: .98rem; color: #eceef4; }
-.cue { position: absolute; right: var(--gutter); bottom: clamp(48px, 9vh, 96px); width: 190px; padding-left: 18px; color: #fff; font-size: .98rem; line-height: 1.4; text-shadow: 0 1px 12px rgb(0 0 0 / .7); }
+.cue { position: absolute; right: var(--gutter); bottom: clamp(48px, 9vh, 96px); width: 12.5rem; padding-left: 18px; color: #fff; font-size: .98rem; line-height: 1.4; text-shadow: 0 1px 12px rgb(0 0 0 / .7); }
 .cue[hidden] { display: none; } .cue i { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .28); } .cue i::after { content: ""; position: absolute; inset: 0; background: var(--sun); animation: cue 2.4s var(--ease) infinite; } @keyframes cue { from { translate: 0 -100%; } to { translate: 0 100%; } }
 @media (max-width: 1100px) { .cue { display: none; } }
 
 /* section headings sit straight on the world */
-.head { position: relative; max-width: 800px; margin-bottom: clamp(34px, 5vw, 64px); text-shadow: 0 2px 26px rgb(4 6 12 / .75), 0 1px 3px rgb(4 6 12 / .5); } .head p { margin-top: 18px; max-width: 60ch; font-size: 1.15rem; color: #fff; }
+.head { position: relative; max-width: 50rem; margin-bottom: clamp(34px, 5vw, 64px); text-shadow: 0 2px 26px rgb(4 6 12 / .75), 0 1px 3px rgb(4 6 12 / .5); } .head p { margin-top: 18px; max-width: 60ch; font-size: 1.15rem; color: #fff; }
 .head::before { content: ""; position: absolute; inset: -110px -150px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(6 9 18 / .5), rgb(6 9 18 / .4) 40%, rgb(6 9 18 / .14) 75%, transparent); }
 .head.mid { margin-inline: auto; text-align: center; } .head.mid p { margin-inline: auto; }
 .sec { padding-block: calc(var(--gap) / 2); }
@@ -102,14 +106,14 @@ section { position: relative; scroll-margin-top: 90px; }
 @media (hover: hover) { .lit:hover::after { opacity: 1; } }
 
 /* comparison */
-.stage { perspective: 1500px; }
-.window { border-radius: 18px; overflow: hidden; background: #0d111b; border: 1px solid rgb(255 255 255 / .2); box-shadow: 0 60px 120px -40px rgb(0 0 0 / .85); transform: rotateX(calc((1 - var(--p, 1)) * 22deg)) scale(calc(.82 + .18 * var(--p, 1))); transform-origin: 50% 100%; scroll-margin-top: 90px; }
-.compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05070c; user-select: none; } .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; } .compare.fading img { opacity: .2; }
+.stage { perspective: 1500px; scroll-margin-top: 84px; }
+.window { max-width: max(600px, calc((100svh - 170px) * 16 / 9)); margin-inline: auto; border-radius: 18px; overflow: hidden; background: #0d111b; border: 1px solid rgb(255 255 255 / .2); box-shadow: 0 60px 120px -40px rgb(0 0 0 / .85); transform: rotateX(calc((1 - var(--p, 1)) * 22deg)) scale(calc(.82 + .18 * var(--p, 1))); transform-origin: 50% 100%; scroll-margin-top: 90px; }
+.compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05070c; user-select: none; -webkit-user-select: none; cursor: ew-resize; touch-action: pan-y; } .compare img { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; } .compare.fading img { opacity: .2; }
 .compare .top { clip-path: inset(0 0 0 var(--pos, 50%)); }
 .compare .handle { position: absolute; inset-block: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
 .compare .knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #fff; color: #14100a; box-shadow: 0 8px 24px rgb(0 0 0 / .5); } .compare .knob .icon { width: 24px; height: 24px; }
 .compare .lab { position: absolute; bottom: 16px; padding: 7px 13px; border-radius: 9px; background: rgb(9 11 18 / .86); color: #fff; font: 600 .95rem/1.2 var(--body); pointer-events: none; } .compare .l { left: 16px; } .compare .r { right: 16px; background: var(--sun); color: #14100a; }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .compare:has(input:focus-visible) .knob { outline: 4px solid var(--sun); outline-offset: 3px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } .compare:has(input:focus-visible) .knob { outline: 4px solid var(--sun); outline-offset: 3px; }
 .status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding: 18px 22px 6px; } .status b { font-size: 1.1rem; } .status span { color: var(--muted); }
 .scenes { display: flex; gap: 10px; overflow-x: auto; padding: 12px 22px 20px; scrollbar-width: thin; }
 .scene { flex: 1 0 104px; padding: 0; border: 0; background: none; color: var(--muted); font: 600 .9rem/1.25 var(--body); text-align: left; cursor: pointer; } .scene img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 9px; margin-bottom: 8px; box-shadow: 0 0 0 0 var(--sun); transition: transform .4s var(--ease), box-shadow .25s; }
@@ -149,8 +153,8 @@ section { position: relative; scroll-margin-top: 90px; }
 /* worlds: a film strip that moves sideways while you scroll */
 .film { height: calc(100vh + var(--len, 0px)); } .film .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4vh, 44px); }
 .film .head { margin-bottom: 0; max-width: none; } .film .head p { max-width: 62ch; }
-.reel { display: flex; gap: 26px; width: max-content; margin: 0; padding: 0 max(var(--gutter), calc((100vw - 1240px) / 2)); list-style: none; will-change: transform; } .reel figure { margin: 0; width: min(66vw, 86vh); } .reel img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 1px solid rgb(255 255 255 / .22); } .reel figcaption { margin-top: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .8); }
-.film.native { height: auto; } .film.native .pin { position: static; height: auto; padding-block: calc(var(--gap) / 2); } .film.native .strip { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2)); scrollbar-width: thin; padding-bottom: 10px; } .film.native figure { width: min(82vw, 720px); scroll-snap-align: start; } .film.native .reel { gap: 14px; transform: none !important; }
+.reel { display: flex; gap: 26px; width: max-content; margin: 0; padding: 0 max(var(--gutter), calc((100vw - var(--w)) / 2)); list-style: none; will-change: transform; } .reel figure { margin: 0; width: min(66vw, 86vh); } .reel img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 1px solid rgb(255 255 255 / .22); } .reel figcaption { margin-top: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .8); }
+.film.native { height: auto; } .film.native .pin { position: static; height: auto; padding-block: calc(var(--gap) / 2); } .film.native .strip { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--w)) / 2)); scrollbar-width: thin; padding-bottom: 10px; } .film.native figure { width: min(82vw, 720px); scroll-snap-align: start; } .film.native .reel { gap: 14px; transform: none !important; }
 
 /* plans */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: center; } .plan { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 38px); } .plan h3 { font: 700 1.55rem/1.1 var(--display); letter-spacing: -.03em; }
@@ -183,13 +187,42 @@ section { position: relative; scroll-margin-top: 90px; }
 .discord { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 76px); align-items: center; padding: clamp(28px, 4.4vw, 68px); } .discord p { margin: 18px 0 28px; color: var(--muted); } .chan { margin: 0; padding: 0; list-style: none; } .chan li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 18px; align-items: baseline; padding-block: 14px; border-top: 1px solid var(--line); color: var(--muted); } .chan li:first-child { border: 0; } .chan code { color: #fff; font-size: .95rem; }
 @media (max-width: 900px) { .discord { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .chan li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .maker { min-height: 100svh; display: grid; align-content: center; text-align: center; padding-block: 120px; } .maker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 50%, rgb(7 8 14 / .72), transparent); } .maker h2 { font-size: clamp(2rem, .6rem + 5.4vw, 5rem); line-height: 1.02; } .maker p { max-width: 62ch; margin: 24px auto 34px; font-size: 1.15rem; color: #fff; } .maker .actions { justify-content: center; } .maker .prism { width: 170px; height: 134px; overflow: visible; margin: 0 auto 26px; }
-footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; } .foot p { margin-top: 16px; max-width: 38ch; } .foot h2 { font: 600 1.05rem/1.4 var(--body); letter-spacing: 0; margin-bottom: 8px; } .foot a:not(.brand) { display: block; width: fit-content; padding-block: 6px; color: var(--muted); text-decoration: none; } .foot a:not(.brand):hover { color: #fff; }
+footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, env(safe-area-inset-bottom)); color: var(--muted); } footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 34vh; z-index: -1; pointer-events: none; background: linear-gradient(transparent, rgb(11 14 22 / .3) 35%, rgb(11 14 22 / .78) 72%, #0b0e16); } .foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; } .foot p { margin-top: 16px; max-width: 38ch; } .foot h2 { font: 600 1.05rem/1.4 var(--body); letter-spacing: 0; margin-bottom: 8px; } .foot a:not(.brand) { display: block; width: fit-content; padding-block: 6px; color: var(--muted); text-decoration: none; } .foot a:not(.brand):hover { color: #fff; }
 .legal { display: grid; gap: 12px; margin-top: 46px; padding-top: 30px; border-top: 1px solid var(--line); font-size: .9rem; } .legal p { max-width: 110ch; } @media (max-width: 760px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot > div:first-child { grid-column: 1 / -1; } }
 
 /* the clock of the world, with the pause button for the background */
 .clock { position: fixed; right: 14px; bottom: 18px; z-index: 15; display: grid; justify-items: center; gap: 7px; width: 62px; padding: 13px 6px 7px; border-radius: 14px; background: rgb(11 14 22 / .88); border: 1px solid var(--line); color: #fff; font-weight: 600; font-size: .88rem; line-height: 1.2; transition: opacity .4s, translate .5s var(--ease); } .clock[hidden] { display: none; }
 .clock svg.arc { width: 44px; height: 25px; overflow: visible; } .clock .orb { fill: var(--sun); transition: transform 1.6s var(--ease); } .clock span { font-variant-numeric: tabular-nums; } .clock button { display: grid; place-items: center; width: 48px; height: 40px; border: 0; border-radius: 9px; background: var(--raise); color: #fff; cursor: pointer; } .clock button:hover { background: #2b3347; } .clock .play { display: none; } .paused .clock .play { display: block; } .paused .clock .stop { display: none; }
 @media (max-width: 1399px) { .bar.away ~ .clock:not(:focus-within) { opacity: 0; translate: 90px 0; pointer-events: none; } } @media (max-width: 760px) { .clock { right: 10px; bottom: 10px; padding: 5px; } .clock svg.arc, .clock span { display: none; } }
+
+/* phones: bigger pictures, sideways lists, less scrolling */
+.more { display: none; }
+@media (hover: none) { .btn:hover, .btn.ghost:hover { transform: none; } .btn:hover::before { translate: -110% 0; } .btn:active { transform: scale(.97); } }
+@media (max-width: 760px) {
+  :root { --gap: 112px; }
+  .bar .wrap { min-height: 64px; gap: 8px; } .bar .brand { gap: 8px; font-size: .95rem; } .bar .brand svg { width: 30px; height: 30px; } .phone { gap: 2px; margin-right: -10px; } .clock { display: none; }
+  .hero { padding: 84px 0 56px; } .hero h1 { font-size: min(13.4vw, 4.6rem); } .hero .lead { margin: 22px 0 28px; font-size: 1.15rem; } .hero .actions { display: grid; } .hero .btn { min-height: 58px; }
+  .hero::before { background: linear-gradient(rgb(7 8 14 / .3), rgb(7 8 14 / .62) 45%, rgb(7 8 14 / .5)); }
+  h2 { font-size: clamp(1.75rem, 7.8vw, 2.5rem); } .copy h2 { font-size: 1.6rem; } .head p { font-size: 1.08rem; } .head::before { inset: -50px -40px; }
+  .window { margin-inline: -8px; } .window .compare { aspect-ratio: 4 / 5; max-height: 72svh; width: 100%; } .duo .compare { aspect-ratio: 1; } .duo.flip .compare { aspect-ratio: 5 / 4; } .duo.flip .compare img { object-position: 10% 50%; } .duo figure.frame img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .compare .knob { width: 58px; height: 58px; } .scenes { padding: 12px 18px 20px; scroll-snap-type: x proximity; scroll-padding-inline: 18px; } .scene { flex: 0 0 112px; scroll-snap-align: start; }
+  .path { gap: 18px; } .path li { padding: 20px 22px; } .path h3 { font-size: 1.35rem; } .path p { margin-top: 6px; }
+  .nether .title { min-height: 62svh; } .nether h2 { font-size: min(13vw, 4.4rem); }
+  .news { display: flex; gap: 14px; margin: 56px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; } .news .card { flex: 0 0 86%; scroll-snap-align: start; }
+  .film.native figure { width: 86vw; } .film.native .strip { scrollbar-width: none; } .film.native img { aspect-ratio: 4 / 5; max-height: 66svh; }
+  .plan { padding: 26px 24px; } .plan ul { margin: 18px 0 24px; } .plan .btn { min-height: 56px; }
+  .matrix { overflow: visible; } .matrix table { min-width: 0; table-layout: fixed; } .matrix caption { padding: 20px 18px 6px; } .matrix th, .matrix td { padding: 13px 2px; } .matrix thead th { font-size: min(.86rem, 3.1vw); } .matrix tr > :first-child { width: 28%; padding-left: 18px; } .matrix .x { display: none; }
+  .install > div { padding: 24px 20px; } .steps li { gap: 14px; } .meta div { grid-template-columns: 86px minmax(0, 1fr); }
+  .versions { padding: 14px; margin-inline: -6px; } .ver-panel { padding: 16px 6px 6px; } .ver-tab { min-height: 48px; }
+  .sheet-box:not(.open) tr:nth-child(n+5) { display: none; } .sheet-box { padding-bottom: 20px; } .sheet-box:not(.open) .more { display: block; width: 100%; margin-top: 8px; }
+  .maker { min-height: 0; padding-block: 90px 130px; } .maker h2 { font-size: min(11vw, 4rem); } .maker .actions { display: grid; }
+}
+/* phones held sideways */
+@media (max-height: 520px) and (min-width: 560px) {
+  :root { --gap: 90px; } .bar .wrap { min-height: 58px; } .clock { display: none; }
+  .hero { padding: 66px 0 26px; } .hero h1 { font-size: min(6.4vw, 3.4rem); } .hero .lead { margin: 12px 0 16px; font-size: 1.05rem; max-width: 40rem; } .hero .btn { min-height: 46px; } .hero .needs { margin-top: 12px; }
+  .window { max-width: max(420px, calc((100svh - 40px) * 16 / 9)); } .duo .compare { aspect-ratio: auto; height: 82svh; } .duo { grid-template-columns: 1.3fr 1fr !important; gap: 18px; } .duo .frame, .duo.flip .frame { grid-area: 1 / 1; } .duo .copy, .duo.flip .copy { grid-area: 1 / 2; margin: 0; padding: 20px; }
+}
 
 /* entrances: everything is visible without JS; with JS each kind of block arrives in its own way */
 @media (prefers-reduced-motion: no-preference) {
@@ -201,6 +234,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
   .js .rows > * { opacity: 0; transform: translateX(-34px); transition: opacity .6s, transform .8s var(--ease); transition-delay: calc(var(--n) * 60ms); } .js .rows.in > * { opacity: 1; transform: none; }
   .leave { will-change: transform, opacity; }
 }
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) { .js [data-in=left]:not(.in), .js [data-in=right]:not(.in), .js [data-in=flip]:not(.in), .js [data-in=rise]:not(.in) { transform: translateY(46px); } .js [data-in] { transition-delay: calc(var(--i, 0) * 60ms); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -218,7 +252,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
 <header class="bar"><div class="wrap">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a>
   <nav class="links" aria-label="Sections"><a href="#compare">Compare</a><a href="#new">What's new</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#community">Discord</a><a class="btn" href="#download">Get Prisma</a></nav>
-  <details class="menu"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="#compare">Compare</a><a href="#new">What's new</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#community">Discord</a><a class="btn" href="#download">Get Prisma</a></div></details>
+  <div class="phone"><a class="btn" href="#download">Get Prisma</a><details class="menu"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div class="sheetmenu"><a href="#compare">Compare</a><a href="#new">What's new</a><a href="#worlds">Worlds</a><a href="#download">Plans</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#specs">Specs</a><a href="#moonwalk">MoonWalk</a><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a><button type="button" class="switch" hidden>Pause the background</button></div></details></div>
 </div></header>
 
 <main id="main">
@@ -238,7 +272,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
   <section class="sec" data-env="noon" data-time="12:00">
     <div class="wrap leave">
       <div class="head mid"><h2 class="words">Same world. Different light.</h2></div>
-      <div class="stage"><div class="window" id="compare" data-grow>
+      <div class="stage" id="compare"><div class="window" data-grow>
         <div class="compare" id="cmp">
           <img id="cmpV" src="img/noon-v.jpg" alt="Midday in vanilla Minecraft" width="1600" height="901">
           <img class="top" id="cmpP" src="img/noon-p.jpg" alt="Midday with Prisma PTGI" width="1600" height="901">
@@ -356,7 +390,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
         <article class="plan glass lit" data-in="flip" style="--i:2"><h3>Spectrum</h3><p class="price"><b>€12.99</b> / month</p><p class="inc">Includes <b>v24</b>, the latest version</p><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The same as Prism</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>For those who want to support the project more</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul><a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Spectrum</a></article>
       </div>
       <div class="matrix glass" data-in="rise" tabindex="0" role="region" aria-label="Versions in each plan">
-        <table><caption>Which versions you get</caption><thead><tr><td></td><th scope="col">Free</th><th scope="col">Spark</th><th scope="col">Prism</th><th scope="col">Spectrum</th></tr></thead><tbody><tr><th scope="row">v24, Nether update</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v23, Distant horizons</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v22, all the fixes</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v21v9 and v21v10</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v21 to v21v8</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v18, v19 and v20 (up to v20v7)</th><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr></tbody></table>
+        <table><caption>Which versions you get</caption><thead><tr><td></td><th scope="col">Free</th><th scope="col">Spark</th><th scope="col">Prism</th><th scope="col">Spectrum</th></tr></thead><tbody><tr><th scope="row">v24<span class="x">, Nether update</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v23<span class="x">, Distant horizons</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v22<span class="x">, all the fixes</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v21v9 and v21v10</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v21 to v21v8</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v18, v19, v20<span class="x"> (up to v20v7)</span></th><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr></tbody></table>
       </div>
       <p class="fine">Plans open the official MoonWalk Patreon in a new tab. Local taxes may be added at checkout. Older versions (up to v20) are free in <a href="https://www.patreon.com/cw/MoonWalkTv" target="_blank" rel="noopener">the free post on Patreon</a>. The license is included in every zip (LICENSE.txt): you can play, record and stream with it; re-uploading, sharing the file, modified versions and reuse in other shaders are not allowed.</p>
     </div>
@@ -548,7 +582,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
   <section class="sec" id="specs" data-env="aurora" data-time="02:10">
     <div class="wrap leave">
       <div class="head"><h2 class="words">Under the hood</h2></div>
-      <div class="sheet-box glass" data-in="rise"><table class="sheet">
+      <div class="sheet-box glass" data-in="rise"><table class="sheet" id="sheet">
           <tr><th scope="row">Requirements</th><td>Minecraft Java with Fabric, Sodium and Iris (compute shaders). Tested with Iris <code>1.11.4</code> on Minecraft <code>26.2</code>.</td></tr>
           <tr><th scope="row">Path tracing</th><td>Half resolution, 1 ray per pixel by default (up to 4), infinite bounces by reusing the previous frame, temporal + à-trous denoiser.</td></tr>
           <tr><th scope="row">Voxel world</th><td><code>128 × 96 × 128</code> blocks around the player, rebuilt every frame from the shadow pass.</td></tr>
@@ -561,7 +595,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
           <tr><th scope="row">Distant Horizons</th><td>Far terrain and water lit by Prisma, with fog that continues out to the horizon.</td></tr>
           <tr><th scope="row">Water</th><td>Crested waves, refraction, per-biome absorption, caustics, voxel + screen space reflections, puddles and ripples in the rain.</td></tr>
           <tr><th scope="row">Profiles</th><td>LOW · MEDIUM · HIGH · ULTRA · EXTREME, plus a lighter mode without path tracing.</td></tr>
-        </table></div>
+        </table><button type="button" class="switch more" aria-controls="sheet" aria-expanded="false">Show all the specs</button></div>
     </div>
   </section>
 
@@ -628,11 +662,12 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
   const canvas = $("#world"), clock = $(".clock"), pause = $("#pause");
   let still = reduce; try { still = reduce || localStorage.getItem("prisma-bg") === "off"; } catch (e) {}
   const envs = $$("[data-env]");
-  const world = window.PrismaWorld && PrismaWorld(canvas, { env: "dawn", still, clock: 2, ready() { canvas.classList.add("on"); clock.hidden = $(".cue").hidden = false; }, fail() { canvas.classList.remove("on"); clock.hidden = $(".cue").hidden = true; } });
+  const swap = $(".switch");
+  const world = window.PrismaWorld && PrismaWorld(canvas, { env: "dawn", still, clock: 2, ready() { canvas.classList.add("on"); clock.hidden = $(".cue").hidden = $(".switch").hidden = false; }, weak() { root.classList.add("paused"); swap.textContent = "Play the background"; pause.setAttribute("aria-label", "Play the background"); }, fail() { canvas.classList.remove("on"); clock.hidden = $(".cue").hidden = $(".switch").hidden = true; } });
   window.prismaWorld = world;
-  const setPause = off => { root.classList.toggle("paused", off); pause.setAttribute("aria-label", off ? "Play the background" : "Pause the background"); if (world) world.play(!off); };
+  const setPause = off => { swap.textContent = off ? "Play the background" : "Pause the background"; root.classList.toggle("paused", off); pause.setAttribute("aria-label", off ? "Play the background" : "Pause the background"); if (world) world.play(!off); };
   setPause(still);
-  pause.addEventListener("click", () => { const off = !root.classList.contains("paused"); setPause(off); try { localStorage.setItem("prisma-bg", off ? "off" : "on"); } catch (e) {} });
+  [pause, swap].forEach(b => b.addEventListener("click", () => { const off = !root.classList.contains("paused"); setPause(off); try { localStorage.setItem("prisma-bg", off ? "off" : "on"); } catch (e) {} }));
 
   // ---- headings arrive word by word, lists row by row
   $$(".words").forEach(h => { let n = 0; h.innerHTML = h.textContent.trim().split(/\s+/).map(w => '<span class="w" style="--n:' + n++ + '">' + w + "</span>").join(" "); });
@@ -646,6 +681,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
 
   // ---- everything tied to the scroll position
   const bar = $(".bar"), film = $(".film"), reel = $(".reel"), grow = $$("[data-grow]"), leave = $$(".leave"), orb = $(".orb"), time = $("#time");
+  const tint = $("meta[name=theme-color]"), TINT = { dawn: "#3b333f", noon: "#38465a", late: "#444650", sunset: "#523746", night: "#171a2c", aurora: "#0e1524", nether: "#3a0f0e" };
   let env = "", lastY = scrollY, queued = false, travel = 0;
   const clamp = v => Math.max(0, Math.min(1, v));
   function layout() {
@@ -655,7 +691,7 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
   function tick() {
     queued = false; const vh = innerHeight, y = scrollY;
     let now = envs[0]; for (const s of envs) if (s.getBoundingClientRect().top < vh * .58) now = s;
-    if (now.dataset.env !== env) { env = now.dataset.env; root.dataset.env = env; if (world) world.env(env); }
+    if (now.dataset.env !== env) { env = now.dataset.env; root.dataset.env = env; tint.content = TINT[env]; if (world) world.env(env); }
     if (time.textContent !== now.dataset.time) { time.textContent = now.dataset.time; const [h, m] = now.dataset.time.split(":"), hour = +h + (+m || 0) / 60;
       const k = isNaN(hour) ? .5 : hour >= 6 && hour < 19 ? (hour - 6) / 13 : ((hour + 5) % 24) / 11, a = Math.PI * (1 - k); orb.style.transform = "translate(" + Math.cos(a) * 30 + "px," + -Math.sin(a) * 30 + "px)"; }
     travel += Math.abs(y - lastY) * .006; if (world) world.travel(travel);
@@ -676,11 +712,14 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
     const range = el.querySelector("input");
     let touched = false;
     const set = v => { el.style.setProperty("--pos", v + "%"); range.value = v; };
-    const at = e => { set(Math.max(0, Math.min(100, e.offsetX / range.offsetWidth * 100))); };
+    const at = e => set(Math.max(0, Math.min(100, e.offsetX / el.clientWidth * 100)));
     range.addEventListener("input", () => { touched = true; el.style.setProperty("--pos", range.value + "%"); });
-    // mouse and pen follow the pointer exactly; touch uses the native range so the page can still scroll
-    range.addEventListener("pointerdown", e => { touched = true; if (e.pointerType === "touch") return; e.preventDefault(); range.focus({ preventScroll: true }); range.setPointerCapture(e.pointerId); at(e); });
-    range.addEventListener("pointermove", e => { if (e.pointerType !== "touch" && range.hasPointerCapture(e.pointerId)) at(e); });
+    // a finger moves the line only when it goes sideways: up and down still scrolls the page
+    let down = null;
+    el.addEventListener("pointerdown", e => { if (e.button) return; touched = true; down = { x: e.clientX, y: e.clientY, on: e.pointerType !== "touch" }; if (down.on) { e.preventDefault(); range.focus({ preventScroll: true }); el.setPointerCapture(e.pointerId); at(e); } });
+    el.addEventListener("pointermove", e => { if (!down) return; if (!down.on && Math.abs(e.clientX - down.x) > 5 && Math.abs(e.clientX - down.x) > Math.abs(e.clientY - down.y)) { down.on = true; el.setPointerCapture(e.pointerId); } if (down.on) at(e); });
+    el.addEventListener("pointerup", e => { if (down && !down.on && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8) at(e); down = null; });
+    el.addEventListener("pointercancel", () => down = null);
     if (!demo || reduce) return;
     // one slow sweep the first time the main comparison is seen, to show that the line moves
     new IntersectionObserver((es, io) => {
@@ -730,6 +769,8 @@ footer { background: #0b0e16; padding-block: 64px 44px; color: var(--muted); } .
     const n = (current + d + scenes.length) % scenes.length;
     show(n); list.children[n].focus();
   });
+
+  $(".more").addEventListener("click", e => { e.target.closest(".sheet-box").classList.add("open"); e.target.setAttribute("aria-expanded", true); $("#sheet tr:nth-child(5) th").focus({ preventScroll: true }); });
 
   const menu = $(".menu");
   menu.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
