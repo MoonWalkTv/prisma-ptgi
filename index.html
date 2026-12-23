@@ -232,7 +232,7 @@ footer { position: relative; background: #0b0e16; padding-block: 40px max(44px, 
   .js [data-in=rise] { transform: translateY(80px); } .js [data-in=left] { transform: translateX(-110px) rotate(-1.5deg); } .js [data-in=right] { transform: translateX(110px) rotate(1.5deg); } .js [data-in=flip] { transform: perspective(1100px) rotateX(-32deg) translateY(90px); transform-origin: 50% 0; }
   .js [data-in=light] { opacity: 1; clip-path: inset(0 100% 0 0 round 18px); filter: brightness(.05) saturate(.2); } .js .flip [data-in=light] { clip-path: inset(0 0 0 100% round 18px); }
   .js [data-in].in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 18px); filter: none; } .js [data-in=rise].in, .js [data-in=left].in, .js [data-in=right].in, .js [data-in=flip].in { clip-path: none; }
-  .js .words .w { display: inline-block; opacity: 0; transform: translateY(.7em) rotate(4deg); filter: blur(12px); transition: opacity .7s var(--ease), transform .95s var(--ease), filter .8s; transition-delay: calc(var(--n) * 75ms); } .js .words.in .w { opacity: 1; transform: none; filter: none; }
+  .js .words .w { display: inline-block; opacity: 0; transform: translateY(.7em) rotate(4deg); transition: opacity .7s var(--ease), transform .95s var(--ease); transition-delay: calc(var(--n) * 75ms); } .js .words.in .w { opacity: 1; transform: none; }
   .js .rows > * { opacity: 0; transform: translateX(-34px); transition: opacity .6s, transform .8s var(--ease); transition-delay: calc(var(--n) * 60ms); } .js .rows.in > * { opacity: 1; transform: none; }
   .leave { will-change: transform, opacity; }
 }
