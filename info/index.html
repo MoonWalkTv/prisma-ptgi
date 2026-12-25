@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Info · Prisma PTGI</title>
+<meta name="description" content="Prisma PTGI requirements, NVIDIA support, questions and technical details.">
+<meta name="author" content="MoonWalk">
+<meta property="og:title" content="Info · Prisma PTGI">
+<meta property="og:description" content="Prisma PTGI requirements, NVIDIA support, questions and technical details.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prismaptgi.com/info/">
+<meta property="og:image" content="https://prismaptgi.com/img/v25-blackhole-p.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/world.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="../img/world-tall.jpg" as="image" media="(max-aspect-ratio: 1/1)">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="30 60 456 360"><path d="M240 88 400 392H80Z" fill="none" stroke="#f0f0ee" stroke-width="30" stroke-linejoin="round"/><path d="M40 278 150 258" stroke="#fff" stroke-width="22" stroke-linecap="round"/><g stroke-width="17" stroke-linecap="round"><path d="M345 246 465 176" stroke="#ff5d6c"/><path d="M345 247 465 211" stroke="#ffa94d"/><path d="M345 248 465 246" stroke="#ffe36e"/><path d="M345 250 465 281" stroke="#6dffb3"/><path d="M345 251 465 317" stroke="#5cc8ff"/><path d="M345 252 465 352" stroke="#a07bff"/></g></symbol>
+  <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.873-.892.077.077 0 0 1-.007-.128c.126-.094.251-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="sky" aria-hidden="true"><canvas id="world"></canvas></div>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a>
+  <nav class="links" aria-label="Pages"><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../info/index.html" aria-current="page">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a class="btn" href="../download/index.html">Get Prisma</a></nav>
+  <div class="phone"><a class="btn" href="../download/index.html">Get Prisma</a><details class="menu"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div class="sheetmenu"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../download/index.html">Download</a><a href="../info/index.html" aria-current="page">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a><button type="button" class="switch" hidden>Pause the background</button></div></details></div>
+</div></header>
+
+<main id="main">
+  <section class="pagehead" data-env="night" data-time="22:00"><div class="wrap"><h1 class="words">Info</h1><p data-in="rise" style="--i:3">Requirements, graphics cards, questions and technical details.</p></div></section>
+
+  <section class="sec" id="faq" data-env="late" data-time="17:00">
+    <div class="wrap">
+      <div class="head"><h2 class="words">Questions</h2></div>
+      <div class="faq">
+        <div class="glass" id="nvidia" data-in="rise"><h3>Does it work on NVIDIA?</h3><p><b>Versions older than v26 do not support NVIDIA graphics cards: the game crashes.</b></p></div>
+        <div class="glass" data-in="rise"><h3>How heavy is it?</h3><p>The best shaders for quality and performance: the quality of SEUS with the performance of Sildur's. If you need more frames, lower the Profile in the shader menu.</p></div>
+        <div class="glass" data-in="rise"><h3>What do I need?</h3><p>Minecraft Java with Fabric, Sodium and Iris.</p></div>
+        <div class="glass" data-in="rise"><h3>Where do I get it?</h3><p>Through a <a href="../download/index.html">Patreon plan</a>; the oldest versions are free.</p></div>
+        <div class="glass" data-in="rise"><h3>Something is wrong. Where do I ask?</h3><p>In <code>#help-and-bugs</code> on <a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">the Discord</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" data-env="aurora" data-time="02:10">
+    <div class="wrap leave">
+      <div class="head"><h2 class="words">Under the hood</h2></div>
+      <div class="sheet-box glass" data-in="rise"><table class="sheet" id="sheet">
+          <tr><th scope="row">Requirements</th><td>Minecraft Java with Fabric, Sodium and Iris (compute shaders). Tested with Iris <code>1.11.4</code> on Minecraft <code>26.2</code>.</td></tr>
+          <tr><th scope="row">Path tracing</th><td>Half resolution, 1 ray per pixel by default (up to 4), infinite bounces by reusing the previous frame, temporal + à-trous denoiser.</td></tr>
+          <tr><th scope="row">Voxel world</th><td><code>128 × 96 × 128</code> blocks around the player, rebuilt every frame from the shadow pass.</td></tr>
+          <tr><th scope="row">Shadows</th><td>Ray traced near you (64 steps), <code>2048</code> shadow map out to <code>192</code> blocks. Stairs, slabs and doors cast their real shape.</td></tr>
+          <tr><th scope="row">Colored light</th><td>3D RGBA volume with two propagation steps per frame, directional light, 18 light source types plus modded light blocks.</td></tr>
+          <tr><th scope="row">Sky</th><td>Physical atmosphere (Rayleigh, Mie, ozone) with the Prisma palette, volumetric cumulus, cirrus, thousands of colored stars, the Milky Way, aurora in snowy biomes and the vanilla moon with its phases. In the End, a black hole and a nebula.</td></tr>
+          <tr><th scope="row">Materials</th><td>LabPBR <code>1.3</code>: normal and specular maps, parallax occlusion mapping with self-shadowing, GGX highlights, metals, subsurface scattering, porosity, emission.</td></tr>
+          <tr><th scope="row">Stained glass</th><td>Sun, moon, block light, GI and skylight filtered by the color of the glass they cross, also in volumetric light; optional color bleeding from colored blocks.</td></tr>
+          <tr><th scope="row">Nether</th><td>Path traced block light with its own brightness, an ambient tint for each biome and drifting smoke.</td></tr>
+          <tr><th scope="row">End</th><td>Path traced block light with its own brightness, under a sky with a black hole and a nebula.</td></tr>
+          <tr><th scope="row">Distant Horizons</th><td>Far terrain and water lit by Prisma, with fog that continues out to the horizon.</td></tr>
+          <tr><th scope="row">Water</th><td>Crested waves, refraction, per-biome absorption, caustics, voxel + screen space reflections, puddles and ripples in the rain.</td></tr>
+          <tr><th scope="row">Profiles</th><td>LOW · MEDIUM · HIGH · ULTRA · EXTREME, plus a lighter mode without path tracing.</td></tr>
+        </table><button type="button" class="switch more" aria-controls="sheet" aria-expanded="false">Show all the specs</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="community" data-env="night" data-time="04:45">
+    <div class="wrap leave"><div class="discord glass lit" data-in="flip">
+      <div><h2>Join the Discord</h2><p>The official Prisma PTGI server: new versions are announced there first, you can ask for help, share your screenshots and tell what you would like in the next update. Patreon members also get a private channel with the download for their plan.</p><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a></div>
+      <ul class="chan">
+            <li><code>#announcements</code>every new release</li>
+            <li><code>#changelog</code>what changed, version by version</li>
+            <li><code>#help-and-bugs</code>setup, performance, bug reports</li>
+            <li><code>#showcase</code>your screenshots and videos</li>
+            <li><code>#suggestions</code>ideas for the next version</li>
+            <li><code>#downloads</code>private, for Patreon members</li>
+          </ul>
+    </div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a><p>A path traced and ray traced shaderpack for Minecraft Java, by MoonWalk.</p></div>
+    <div><h2>Prisma</h2><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a></div>
+    <div><h2>Get it</h2><a href="../download/index.html">Download</a><a href="../info/index.html" aria-current="page">Info</a></div>
+    <div><h2>More by MoonWalk</h2><a href="../textures/index.html">Lumina textures</a><a href="../mods/index.html">MCP MoonBridge mod</a></div>
+    <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="../index.html#moonwalk">MoonWalk</a></div>
+  </div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v25 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+</div></footer>
+
+<div class="clock" hidden>
+  <svg class="arc" viewBox="0 0 66 36" aria-hidden="true"><path d="M3 33a30 30 0 0 1 60 0" fill="none" stroke="rgb(255 255 255 / .35)" stroke-width="2" stroke-dasharray="3 5"/><rect class="orb" x="28" y="28" width="10" height="10" rx="2"/></svg>
+  <span id="time">06:20</span>
+  <button type="button" id="pause" aria-label="Pause the background"><svg class="icon stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="icon solid play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500Z"/></svg></button>
+</div>
+
+<script src="../world.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

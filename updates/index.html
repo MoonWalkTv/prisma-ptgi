@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Updates · Prisma PTGI</title>
+<meta name="description" content="The changelog of Prisma PTGI, version by version.">
+<meta name="author" content="MoonWalk">
+<meta property="og:title" content="Updates · Prisma PTGI">
+<meta property="og:description" content="The changelog of Prisma PTGI, version by version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prismaptgi.com/updates/">
+<meta property="og:image" content="https://prismaptgi.com/img/v25-blackhole-p.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/world.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="../img/world-tall.jpg" as="image" media="(max-aspect-ratio: 1/1)">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="30 60 456 360"><path d="M240 88 400 392H80Z" fill="none" stroke="#f0f0ee" stroke-width="30" stroke-linejoin="round"/><path d="M40 278 150 258" stroke="#fff" stroke-width="22" stroke-linecap="round"/><g stroke-width="17" stroke-linecap="round"><path d="M345 246 465 176" stroke="#ff5d6c"/><path d="M345 247 465 211" stroke="#ffa94d"/><path d="M345 248 465 246" stroke="#ffe36e"/><path d="M345 250 465 281" stroke="#6dffb3"/><path d="M345 251 465 317" stroke="#5cc8ff"/><path d="M345 252 465 352" stroke="#a07bff"/></g></symbol>
+  <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.873-.892.077.077 0 0 1-.007-.128c.126-.094.251-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="sky" aria-hidden="true"><canvas id="world"></canvas></div>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a>
+  <nav class="links" aria-label="Pages"><a href="../news/index.html">News</a><a href="../updates/index.html" aria-current="page">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../info/index.html">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a class="btn" href="../download/index.html">Get Prisma</a></nav>
+  <div class="phone"><a class="btn" href="../download/index.html">Get Prisma</a><details class="menu"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div class="sheetmenu"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html" aria-current="page">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../download/index.html">Download</a><a href="../info/index.html">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a><button type="button" class="switch" hidden>Pause the background</button></div></details></div>
+</div></header>
+
+<main id="main">
+  <section class="pagehead" data-env="dawn" data-time="06:30"><div class="wrap"><h1 class="words">Updates</h1><p data-in="rise" style="--i:3">Versions older than v26 do not support NVIDIA graphics cards: the game crashes. <a href="../info/index.html#nvidia">Details</a></p></div></section>
+
+  <section class="sec" id="versions" data-env="aurora" data-time="00:30">
+    <div class="wrap leave">
+      <div class="head"><h2 class="words">What changed, version by version</h2><p data-in="rise" style="--i:3">Fix releases keep the same number with a suffix (v20v2, v20v3…), so a new number always means new features.</p></div>
+      <div class="versions glass" data-in="rise"><div class="ver-tabs" role="tablist" aria-label="Versions" id="verTabs">
+        <button class="ver-tab" role="tab" aria-selected="true" aria-controls="v25" id="t-v25">v25</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v24" id="t-v24">v24</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v23" id="t-v23">v23</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v22" id="t-v22">v22</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v21" id="t-v21">v21</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v20" id="t-v20">v20</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v19" id="t-v19">v19</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v18" id="t-v18">v18</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v17" id="t-v17">v17</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v16" id="t-v16">v16</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="vdev" id="t-vdev">v1–v15</button>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v25" aria-labelledby="t-v25">
+        <div class="ver-head"><h3>v25 · End update</h3><span class="pill">Latest, for Prism and Spectrum</span></div>
+        <div class="ver-sub">
+          <h4><code>v25v4</code>Cane and kelp</h4>
+          <ul>
+            <li><span class="k-imp">Improved</span>Sugar cane and kelp sway in the wind as one column, with the base barely moving.</li>
+            <li><span class="k-fix">Fixed</span>Sugar cane no longer breaks apart block by block in the wind, and the top half of two block tall plants stays joined to the bottom one.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v25v3</code>End fixes</h4>
+          <ul>
+            <li><span class="k-fix">Fixed</span>The nebula no longer shows on distant obsidian pillars, as if you could see through them.</li>
+            <li><span class="k-fix">Fixed</span>The black hole sits higher and is no longer hidden near the horizon.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v25v2</code>The black hole grows</h4>
+          <ul>
+            <li><span class="k-imp">Improved</span>An immense black hole, with swirling gas, photon rings, two jets and light bent around it.</li>
+            <li><span class="k-imp">Improved</span>A richer sky: fine filaments in the nebula, dense star fields, big shining stars and a far spiral galaxy.</li>
+            <li><span class="k-fix">Fixed</span>The sky no longer looks mirrored under the horizon.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v25</code>A new End</h4>
+          <ul>
+            <li><span class="k-new">New</span>A new End sky: a black hole that also lights the islands (it can be turned off) and a living nebula that colors the light and the reflections.</li>
+            <li><span class="k-new">New</span>Path traced light in the End: glowing blocks cast their own colored light, with shadows and bounces.</li>
+            <li><span class="k-new">New</span>The End has its own brightness, which you can adjust in the menu.</li>
+            <li><span class="k-new">New</span>Drifting smoke in the Nether, with a warm glow from below in the red biomes.</li>
+            <li><span class="k-imp">Improved</span>Overworld sky: clouds with more varied shapes and heights, more natural thin clouds, brighter stars and Milky Way.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v24" aria-labelledby="t-v24" hidden>
+        <div class="ver-head"><h3>v24 · Nether update</h3><span class="pill">Prism and Spectrum</span></div>
+        <div class="ver-sub">
+          <h4><code>v24</code>Light in the Nether</h4>
+          <ul>
+            <li><span class="k-new">New</span>Path traced light in the Nether: lava, glowstone, fire and shroomlights cast their own colored light, with shadows and bounces. Before, this did not work in the Nether at all.</li>
+            <li><span class="k-new">New</span>Nether Brightness option: the Nether has its own brightness, so crimson forests and soul sand valleys are no longer black.</li>
+            <li><span class="k-new">New</span>Nether Biome Tint option: the ambient light takes the color of the biome you are in, and you can make it stronger or weaker.</li>
+            <li><span class="k-imp">Improved</span>Lava no longer turns into a flat pale sheet: you can see its texture again.</li>
+            <li><span class="k-imp">Improved</span>The Nether fog is lighter and less milky, so you can see farther.</li>
+            <li><span class="k-fix">Fixed</span>Distant Horizons: far water no longer draws on top of nearby blocks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v23" aria-labelledby="t-v23" hidden>
+        <div class="ver-head"><h3>v23 · Distant horizons</h3><span class="pill">Prism and Spectrum</span></div>
+        <div class="ver-sub">
+          <h4><code>v23</code>Distant Horizons and PBR polish</h4>
+          <ul>
+            <li><span class="k-new">New</span>Distant Horizons support: far terrain is lit by Prisma itself, with the same sunlight, colors and fog as the blocks near you.</li>
+            <li><span class="k-new">New</span>Rounded Block Edges option for PBR resource packs: only the edges that are really exposed are softened, so there is no grid between neighbouring blocks. It can be turned off or tuned in the PBR menu.</li>
+            <li><span class="k-imp">Improved</span>Parallax relief no longer smears into streaks when you look at a surface from a shallow angle.</li>
+            <li><span class="k-imp">Improved</span>Iron, gold and copper no longer act like perfect mirrors: they reflect a bit less and look more natural.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v22" aria-labelledby="t-v22" hidden>
+        <div class="ver-head"><h3>v22 · All the fixes in one version</h3><span class="pill">Prism and Spectrum</span></div>
+        <div class="ver-sub">
+          <h4><code>v22</code>Everything since v21</h4>
+          <ul>
+            <li><span class="k-fix">Fixed</span>Block cracks show again on Minecraft 26.2.</li>
+            <li><span class="k-fix">Fixed</span>The moon is back in the sky.</li>
+            <li><span class="k-fix">Fixed</span>The enchantment glint is visible again on armor and items.</li>
+            <li><span class="k-fix">Fixed</span>Many thin or partial blocks (potted plants, iron and copper chains, copper bars, repeaters, comparators, unlit redstone torches, candles, campfires, corals, mushrooms, bamboo, dripstone, shelves, eggs…) are no longer full cubes for the path tracer: no more square black shadows and blocked GI.</li>
+            <li><span class="k-fix">Fixed</span>The Nether portal enters the light volume (purple light around it) and glows; the lava cauldron and the enchanting table give light. The grey body of the lava cauldron no longer glows, only the lava does.</li>
+            <li><span class="k-fix">Fixed</span>Sky light no longer enters through doors, stairs, trapdoors, half blocks and lamps: interiors are less bright and blue.</li>
+            <li><span class="k-fix">Fixed</span>Colored candles and oxidized copper lanterns give the same orange light as the others.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v21" aria-labelledby="t-v21" hidden>
+        <div class="ver-head"><h3>v21 · PBR materials</h3><span class="pill old">Spark and higher, up to v21v10</span></div>
+        <div class="ver-sub">
+          <h4><code>v21v4 – v21v10</code>Revisions of v21: lighting and fixes</h4>
+          <ul>
+            <li><span class="k-fix">v21v10</span>The moon is back (Iris was not drawing its texture). Thin and partial blocks stop being full cubes for the path tracer. Colored candles and oxidized copper lanterns light orange, the lava cauldron and the enchanting table give light, the Nether portal enters the light volume and glows, sky light no longer enters through doors, stairs, trapdoors, slabs and lamps, and the enchantment glint is visible again.</li>
+            <li><span class="k-fix">v21v9</span>Block cracks show again on Minecraft 26.2.</li>
+            <li><span class="k-imp">v21v8</span>Lamps are weaker compared with daylight, like SEUS: opening a door lets the daylight fill the room instead of staying tinted by the lamp. Stained glass lets 55% of lamp light through (new option Light through glass). New debug view 5.</li>
+            <li><span class="k-fix">v21v7</span>The sea lantern gives a soft aqua light again, at normal intensity (it was almost twice as strong in v21v6). Shroomlight is a bit less saturated.</li>
+            <li><span class="k-imp">v21v6</span>Lamp light measured against SEUS in the same corridor: walls and doors stop it, the light volume only adds what is around the lamp, and rays that hit walls out of view pick up lamp light too. Lit redstone lamps are red-orange, glowstone and shroomlight golden. New Debug view option.</li>
+            <li><span class="k-imp">v21v5</span>Interiors and caves are darker, like SEUS (new Indoor brightness option); light bounces are a little weaker.</li>
+            <li><span class="k-imp">v21v4</span>Closer to SEUS in lit rooms: a tonemap that keeps the color of strong lights (Keep vivid colors), skylight in the shadows with its own color, stronger and more colored bounces, sea lanterns and shroomlights lighting with their texture color, soft block light falloff (Block light diffusion), and stained glass working as a color filter.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v21v3</code>Night sky and aurora</h4>
+          <ul>
+            <li><span class="k-new">New</span>Brighter nights with the Night brightness option (Night sky menu).</li>
+            <li><span class="k-new">New</span>A starry sky with thousands of stars of different colors and brightness, and the Milky Way, all turning with the sky.</li>
+            <li><span class="k-new">New</span>Aurora borealis in snowy and frozen biomes: it fades in slowly at the biome border and casts a green glow on the ground (options Aurora everywhere and Brightness).</li>
+            <li><span class="k-imp">Improved</span>Half blocks are no longer full cubes for light: GI, ray traced shadows and reflections see only the real half. Block light no longer darkens near floors and walls.</li>
+            <li><span class="k-imp">Improved</span>Stained glass light is traced block by block near the player: sharp patches with the exact shape of panes and glass, and several panes in a row mix their colors. Sky and fog are more saturated (new Fog saturation option).</li>
+          </ul>
+        </div>
+
+        <div class="ver-sub">
+          <h4><code>v21v2</code>Light through stained glass</h4>
+          <ul>
+            <li><span class="k-new">New</span>Stained glass colors the light that passes through it (new option Colored glass light): colored patches of sun and moon on the floor like in a church, also inside volumetric light shafts.</li>
+            <li><span class="k-new">New</span>Torchlight is tinted on the other side of a window; path traced GI and skylight are tinted by the glass too. Clear glass, clear panes and water don't tint.</li>
+            <li><span class="k-new">New</span>Color bleeding option: light bouncing off colored blocks tints the surfaces next to them.</li>
+            <li><span class="k-fix">Fixed</span>Fog through glass and water: whatever is behind, above or below the surface gets the fog of its real distance, also when looking out from under water.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v21</code>Full LabPBR 1.3 support</h4>
+          <ul>
+            <li><span class="k-new">New</span>PBR Materials menu. Parallax occlusion mapping from the height map with its own shadows toward the sun; it fades out beyond ~32 blocks and never samples neighbouring textures in the atlas.</li>
+            <li><span class="k-new">New</span>GGX specular highlights from the sun, the moon, block lights and the light in your hand.</li>
+            <li><span class="k-new">New</span>Real metals (iron, gold, copper…) that reflect with their own color and get no diffuse light.</li>
+            <li><span class="k-new">New</span>Subsurface scattering for leaves and translucent materials; emission straight from the texture; texture occlusion applied to ambient light only.</li>
+            <li><span class="k-imp">Improved</span>Porosity in the rain: porous materials darken, dense ones turn glossy, rough surfaces stay dry (only truly smooth materials reflect).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v20" aria-labelledby="t-v20" hidden>
+        <div class="ver-head"><h3>v20 · Clear water</h3><span class="pill old">Free, up to v20v7</span></div>
+        <div class="ver-sub">
+          <h4><code>v20v2 – v20v7</code>Fix releases</h4>
+          <ul>
+            <li><span class="k-fix">v20v7</span>Light no longer shimmers while you stand still, and the dotted frame around torches is gone.</li>
+            <li><span class="k-fix">v20v6</span>No more dark square with a bright frame around torches on walls.</li>
+            <li><span class="k-fix">v20v5</span>The block a torch (or another light) is placed on gets its full light again.</li>
+            <li><span class="k-fix">v20v4</span>Global illumination no longer slowly builds up and collapses on textures with detailed normal maps.</li>
+            <li><span class="k-fix">v20v3</span>Ray traced reflections and shadows no longer pulse every ~2 seconds, and the GI stays precise after hours of play.</li>
+            <li><span class="k-fix">v20v2</span>Block light spreads smoothly through the whole light volume (it used to move in steps). LabPBR, volumetric clouds and volumetric light can be switched on from the menu again.</li>
+          </ul>
+        </div>
+        <div class="ver-sub">
+          <h4><code>v20</code>Clear water</h4>
+        <ul>
+          <li><span class="k-imp">Improved</span>Water has a color of its own even in the shallows, so it no longer looks like glass.</li>
+          <li><span class="k-imp">Improved</span>Underwater redone: a clearer deep blue fog that lets you see about 20 blocks, softer light shafts.</li>
+          <li><span class="k-rem">Removed</span>Shoreline foam, the underwater view wobble and the extra underwater blur.</li>
+          <li><span class="k-new">New</span>License file and copyright notice in every file of the pack.</li>
+        </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v19" aria-labelledby="t-v19" hidden>
+        <div class="ver-head"><h3>v19 · Biome water &amp; doors</h3><span class="pill old">Free</span></div>
+        <ul>
+          <li><span class="k-new">New</span>Biome water: swamps murky green, warm oceans clear turquoise, cold oceans dark blue, also under water. New options for biome water and color intensity.</li>
+          <li><span class="k-new">New</span>Light changes when you open or close doors, trapdoors and fence gates; fences no longer block light.</li>
+          <li><span class="k-imp">Improved</span>New waves with sharper crests and ripples that calm down in the distance.</li>
+          <li><span class="k-imp">Improved</span>Directional block light: faces turned toward a light get more of it, with a softer falloff. Stronger light bounces indoors.</li>
+          <li><span class="k-fix">Fixed</span>A colored light held in the off hand turned white.</li>
+        </ul>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v18" aria-labelledby="t-v18" hidden>
+        <div class="ver-head"><h3>v18 · Light that spreads</h3><span class="pill old">Free</span></div>
+        <ul>
+          <li><span class="k-new">New</span>Block light spreads block by block through a colored light volume, with path traced bounces on top.</li>
+          <li><span class="k-imp">Improved</span>Redstone, lapis, emerald, diamond, gold and amethyst blocks glow in much richer colors.</li>
+          <li><span class="k-fix">Fixed</span>A dark square around torches and other light sources.</li>
+          <li><span class="k-fix">Fixed</span>Water seemed to change depth depending on the viewing angle.</li>
+        </ul>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v17" aria-labelledby="t-v17" hidden>
+        <div class="ver-head"><h3>v17 · Glowing blocks</h3><span class="pill old">Archived</span></div>
+        <ul>
+          <li><span class="k-new">New</span>Glowing blocks menu: redstone, lapis and emerald blocks on by default; diamond, gold, amethyst and ores optional.</li>
+          <li><span class="k-new">New</span>The light you hold takes the color of the item (soul torch blue, redstone torch red).</li>
+          <li><span class="k-imp">Improved</span>Darker interiors lit only by the light that comes in through windows and doors.</li>
+          <li><span class="k-fix">Fixed</span>Stairs, slabs, walls, beds and signs cast their real shape instead of full-block shadows.</li>
+          <li><span class="k-fix">Fixed</span>Dark lines along the edges of paths, farmland and slabs; black fire particles.</li>
+        </ul>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v16" aria-labelledby="t-v16" hidden>
+        <div class="ver-head"><h3>v16 · The Prisma palette</h3><span class="pill old">Archived</span></div>
+        <ul>
+          <li><span class="k-new">New</span>Hand-tuned Prisma color palette for sky, sunlight and moonlight; filmic tonemap.</li>
+          <li><span class="k-new">New</span>Night sky with stars and the vanilla moon texture, phases included.</li>
+          <li><span class="k-imp">Improved</span>Golden sunsets, smaller and crisper cumulus clouds with grey bases, thin cirrus streaks.</li>
+          <li><span class="k-imp">Improved</span>Darker caves, nights and storms; warmer torches and cyan soul torches; sunlight through door and trapdoor windows.</li>
+        </ul>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="vdev" aria-labelledby="t-vdev" hidden>
+        <div class="ver-head"><h3>v1–v15 · Early development</h3><span class="pill old">Private builds</span></div>
+        <p>Private test builds that were never released. They laid the groundwork: the voxel path tracer, ray traced sun and handheld light shadows, the colored light volume, volumetric clouds, water reflections and rain puddles.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a><p>A path traced and ray traced shaderpack for Minecraft Java, by MoonWalk.</p></div>
+    <div><h2>Prisma</h2><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html" aria-current="page">Updates</a><a href="../gallery/index.html">Gallery</a></div>
+    <div><h2>Get it</h2><a href="../download/index.html">Download</a><a href="../info/index.html">Info</a></div>
+    <div><h2>More by MoonWalk</h2><a href="../textures/index.html">Lumina textures</a><a href="../mods/index.html">MCP MoonBridge mod</a></div>
+    <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="../index.html#moonwalk">MoonWalk</a></div>
+  </div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v25 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+</div></footer>
+
+<div class="clock" hidden>
+  <svg class="arc" viewBox="0 0 66 36" aria-hidden="true"><path d="M3 33a30 30 0 0 1 60 0" fill="none" stroke="rgb(255 255 255 / .35)" stroke-width="2" stroke-dasharray="3 5"/><rect class="orb" x="28" y="28" width="10" height="10" rx="2"/></svg>
+  <span id="time">06:20</span>
+  <button type="button" id="pause" aria-label="Pause the background"><svg class="icon stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="icon solid play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500Z"/></svg></button>
+</div>
+
+<script src="../world.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

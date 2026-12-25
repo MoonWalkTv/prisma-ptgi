@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download · Prisma PTGI</title>
+<meta name="description" content="Get Prisma PTGI: plans, installation and file. Versions older than v26 do not support NVIDIA graphics cards: the game crashes.">
+<meta name="author" content="MoonWalk">
+<meta property="og:title" content="Download · Prisma PTGI">
+<meta property="og:description" content="Get Prisma PTGI: plans, installation and file. Versions older than v26 do not support NVIDIA graphics cards: the game crashes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prismaptgi.com/download/">
+<meta property="og:image" content="https://prismaptgi.com/img/v25-blackhole-p.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/world.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="../img/world-tall.jpg" as="image" media="(max-aspect-ratio: 1/1)">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="30 60 456 360"><path d="M240 88 400 392H80Z" fill="none" stroke="#f0f0ee" stroke-width="30" stroke-linejoin="round"/><path d="M40 278 150 258" stroke="#fff" stroke-width="22" stroke-linecap="round"/><g stroke-width="17" stroke-linecap="round"><path d="M345 246 465 176" stroke="#ff5d6c"/><path d="M345 247 465 211" stroke="#ffa94d"/><path d="M345 248 465 246" stroke="#ffe36e"/><path d="M345 250 465 281" stroke="#6dffb3"/><path d="M345 251 465 317" stroke="#5cc8ff"/><path d="M345 252 465 352" stroke="#a07bff"/></g></symbol>
+  <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.873-.892.077.077 0 0 1-.007-.128c.126-.094.251-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div id="sky" aria-hidden="true"><canvas id="world"></canvas></div>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a>
+  <nav class="links" aria-label="Pages"><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../info/index.html">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a class="btn" href="#download">Get Prisma</a></nav>
+  <div class="phone"><a class="btn" href="#download">Get Prisma</a><details class="menu"><summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary><div class="sheetmenu"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a><a href="../download/index.html" aria-current="page">Download</a><a href="../info/index.html">Info</a><a href="../textures/index.html">Textures</a><a href="../mods/index.html">Mod</a><a class="btn" href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener"><svg class="icon solid" aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a><button type="button" class="switch" hidden>Pause the background</button></div></details></div>
+</div></header>
+
+<main id="main">
+  <section class="pagehead" data-env="sunset" data-time="18:00"><div class="wrap"><h1 class="words">Download</h1><p data-in="rise" style="--i:3">Plans, installation and the official file.</p></div></section>
+
+  <section class="sec" data-env="night" data-time="21:00"><div class="wrap"><div class="alert" role="note"><h2>NVIDIA graphics card? Read this first</h2><p><b>Versions older than v26 do not support NVIDIA graphics cards: the game crashes.</b> This includes v25v4, the free versions and the v21 releases of the Spark plan.</p></div></div></section>
+
+  <section class="sec" id="download" data-env="sunset" data-time="18:50">
+    <div class="wrap leave">
+      <div class="head mid"><h2 class="words">Pick your light</h2><p data-in="rise" style="--i:3">Prisma PTGI is available through a Patreon membership. Each plan unlocks more versions, Spectrum also includes the Lumina texture pack, and the oldest versions are free.</p></div>
+      <div class="plans">
+        <article class="plan glass lit" data-in="flip" style="--i:0"><h3>Spark</h3><p class="price"><b>€2.99</b> / month</p><p class="inc">Includes <b>v21</b>, up to v21v10</p><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Every v21 release up to v21v10</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>All the free versions too</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul><p class="warn">v21 does not run on NVIDIA cards.</p><a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Spark</a></article>
+        <article class="plan glass lit main" data-in="flip" style="--i:1"><h3>Prism</h3><p class="price"><b>€5.99</b> / month</p><p class="inc">Includes <b>v25</b>, the latest version</p><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Always the newest version of Prisma PTGI</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The newest full version, the day it comes out</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>All previous versions too</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul><a class="btn" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Prism</a></article>
+        <article class="plan glass lit" data-in="flip" style="--i:2"><h3>Spectrum</h3><p class="price"><b>€12.99</b> / month</p><p class="inc">Includes <b>v25</b> and <b>Lumina</b></p><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Everything in Prism</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><a href="../textures/index.html">Lumina texture pack</a>, 256x and 512x</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>For those who want to support the project more</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Private Discord channel with the download</span></li></ul><a class="btn ghost" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Join Spectrum</a></article>
+      </div>
+      <div class="matrix glass" data-in="rise" tabindex="0" role="region" aria-label="Contents of each plan">
+        <table><caption>What you get</caption><thead><tr><td></td><th scope="col">Free</th><th scope="col">Spark</th><th scope="col">Prism</th><th scope="col">Spectrum</th></tr></thead><tbody><tr><th scope="row">v25<span class="x">, End update</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v24<span class="x">, Nether update</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v23<span class="x">, Distant horizons</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v22<span class="x">, all the fixes</span></th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v21 to v21v10</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">v18, v19, v20<span class="x"> (up to v20v7)</span></th><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr><tr><th scope="row">Lumina textures</th><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><i aria-hidden="true">–</i><span class="vh">Not included</span></td><td><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="vh">Included</span></td></tr></tbody></table>
+      </div>
+      <p class="fine">Plans open the official MoonWalk Patreon in a new tab. Local taxes may be added at checkout. Older versions (up to v20) are free in <a href="https://www.patreon.com/cw/MoonWalkTv" target="_blank" rel="noopener">the free post on Patreon</a>. The license is included in every zip (LICENSE.txt): you can play, record and stream with it; re-uploading, sharing the file, modified versions and reuse in other shaders are not allowed.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="install" data-env="night" data-time="21:15">
+    <div class="wrap leave"><div class="install">
+      <div class="glass lit" data-in="left"><h2>How to install</h2><ol class="steps">
+            <li><span><b>Download the zip</b> from the Patreon post or the private Discord channel that matches your plan.</span></li>
+            <li><span><b>Install Fabric, Sodium and Iris</b> for your Minecraft version (the Iris installer sets up all three).</span></li>
+            <li><span><b>Open the shaderpacks folder</b>: in Minecraft go to Options → Video Settings → Shader Packs → Open Shader Pack Folder.</span></li>
+            <li><span><b>Copy the zip</b> into that folder. Do not unzip it.</span></li>
+            <li><span><b>Select Prisma PTGI</b> in the list and press Apply. Change quality with the Profile button (LOW to EXTREME).</span></li>
+          </ol><p class="fine">Updating? Iris keeps settings per file name: rename your old <code>PrismaPTGI_v….zip.txt</code> in the shaderpacks folder to the new name to keep them. Tip: press <code>K</code> in game to switch shaders off and on, the same way the comparisons on this page were made. Questions? Ask on <a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">the Discord</a>.</p></div>
+      <div class="glass lit" data-in="right" style="--i:1"><h2>The file</h2><dl class="meta"><div><dt>File</dt><dd>PrismaPTGI_v25v4.zip</dd></div><div><dt>Size</dt><dd>196 KB</dd></div><div><dt>Minecraft</dt><dd>Java Edition with Fabric</dd></div><div><dt>Needs</dt><dd>Sodium + Iris (tested with Iris 1.11.4, Minecraft 26.2)</dd></div><div><dt>Works with</dt><dd>Distant Horizons (optional)</dd></div><div><dt>PBR</dt><dd>Any LabPBR 1.3 resource pack (optional)</dd></div><div><dt>SHA-256</dt><dd><code>f6e405acf398e25f1d79aad026bf9b0f2cdde6551abf06bddf30a8f64c728c42</code></dd></div></dl><p class="fine">Compare the SHA-256 code with the one of your file to be sure it's the official one. Spark members get PrismaPTGI_v21v10.zip: <code>3314cb15751e93bf704724f22882f39c9986d0adaf8222b788987b713c4334bd</code></p></div>
+    </div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="brand" href="../index.html"><svg aria-hidden="true"><use href="#i-logo"/></svg>Prisma PTGI</a><p>A path traced and ray traced shaderpack for Minecraft Java, by MoonWalk.</p></div>
+    <div><h2>Prisma</h2><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../updates/index.html">Updates</a><a href="../gallery/index.html">Gallery</a></div>
+    <div><h2>Get it</h2><a href="../download/index.html" aria-current="page">Download</a><a href="../info/index.html">Info</a></div>
+    <div><h2>More by MoonWalk</h2><a href="../textures/index.html">Lumina textures</a><a href="../mods/index.html">MCP MoonBridge mod</a></div>
+    <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="../index.html#moonwalk">MoonWalk</a></div>
+  </div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v25 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+</div></footer>
+
+<div class="clock" hidden>
+  <svg class="arc" viewBox="0 0 66 36" aria-hidden="true"><path d="M3 33a30 30 0 0 1 60 0" fill="none" stroke="rgb(255 255 255 / .35)" stroke-width="2" stroke-dasharray="3 5"/><rect class="orb" x="28" y="28" width="10" height="10" rx="2"/></svg>
+  <span id="time">06:20</span>
+  <button type="button" id="pause" aria-label="Pause the background"><svg class="icon stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="icon solid play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500Z"/></svg></button>
+</div>
+
+<script src="../world.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
