@@ -135,6 +135,37 @@
   document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 
+  // ---- picture sequences: the pictures of one update, one after the other. The bar of the current
+  // picture is a CSS animation: when it ends the next one comes, so reduced motion means no autoplay.
+  document.querySelectorAll(".seq").forEach(seq => {
+    const figs = [...seq.querySelectorAll("figure")], nav = document.createElement("div");
+    let at = 0;
+    const show = i => {
+      at = (i + figs.length) % figs.length;
+      figs.forEach((f, n) => { f.classList.toggle("cur", n === at); f.setAttribute("aria-hidden", n !== at); });
+      steps.forEach((b, n) => { b.classList.toggle("done", n < at); b.setAttribute("aria-current", n === at); });
+      figs[(at + 1) % figs.length].querySelector("img").loading = "eager";
+    };
+    nav.className = "seq-nav";
+    const steps = figs.map((f, n) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.innerHTML = "<i></i><span></span>"; b.lastChild.textContent = f.querySelector("figcaption").textContent;
+      b.addEventListener("click", () => show(n));
+      b.addEventListener("animationend", () => show(at + 1));
+      nav.append(b); return b;
+    });
+    const stop = document.createElement("button");
+    stop.type = "button"; stop.className = "seq-stop"; stop.setAttribute("aria-label", "Pause the pictures"); stop.setAttribute("aria-pressed", false);
+    stop.addEventListener("click", () => stop.setAttribute("aria-pressed", seq.classList.toggle("paused")));
+    nav.append(stop); seq.append(nav); seq.classList.add("on");
+    seq.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { show(at + d); steps[at].focus(); e.preventDefault(); } });
+    let x = null;
+    seq.addEventListener("pointerdown", e => { x = e.target.closest("button") ? null : e.clientX; });
+    seq.addEventListener("pointerup", e => { if (x !== null && Math.abs(e.clientX - x) > 40) show(at + (e.clientX < x ? 1 : -1)); x = null; });
+    new IntersectionObserver(es => seq.classList.toggle("see", es[es.length - 1].isIntersecting), { threshold: .4 }).observe(seq);
+    show(0);
+  });
+
   const tabs = [...document.querySelectorAll(".ver-tab")];
   const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
   tabs.forEach((t, i) => {
