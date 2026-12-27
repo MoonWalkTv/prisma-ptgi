@@ -47,7 +47,8 @@
     <div class="wrap leave">
       <div class="head"><h2 class="words">What changed, version by version</h2><p data-in="rise" style="--i:3">Fix releases keep the same number with a suffix (v20v2, v20v3…), so a new number always means new features.</p></div>
       <div class="versions glass" data-in="rise"><div class="ver-tabs" role="tablist" aria-label="Versions" id="verTabs">
-        <button class="ver-tab" role="tab" aria-selected="true" aria-controls="v27" id="t-v27">v27</button>
+        <button class="ver-tab" role="tab" aria-selected="true" aria-controls="v28" id="t-v28">v28</button>
+        <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v27" id="t-v27">v27</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v26" id="t-v26">v26</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v25" id="t-v25">v25</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v24" id="t-v24">v24</button>
@@ -61,8 +62,21 @@
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="v16" id="t-v16">v16</button>
         <button class="ver-tab" role="tab" aria-selected="false" aria-controls="vdev" id="t-vdev">v1–v15</button>
       </div>
-      <div class="ver-panel" role="tabpanel" id="v27" aria-labelledby="t-v27">
-        <div class="ver-head"><h3>v27 · Moon phases</h3><span class="pill">Latest, for Prism and Spectrum</span></div>
+      <div class="ver-panel" role="tabpanel" id="v28" aria-labelledby="t-v28">
+        <div class="ver-head"><h3>v28 · Darkness and Blindness</h3><span class="pill">Latest, for Prism and Spectrum</span></div>
+        <div class="seq frame in-panel" role="group" aria-roledescription="carousel" aria-label="Pictures of v28"><figure><img src="../img/v28-darkness-p.jpg" alt="Darkness in a Warden hall with v28: the far end of the hall fades to black" loading="lazy" width="1600" height="900"><figcaption>Darkness in v28</figcaption></figure><figure><img src="../img/v28-darkness-before-p.jpg" alt="The same hall with the same effect in v27: you can see to the far end" loading="lazy" width="1600" height="900"><figcaption>Same place in v27</figcaption></figure><figure><img src="../img/v28-blindness-p.jpg" alt="Blindness in a cherry meadow with v28: only the ground nearby is visible, the rest is black" loading="lazy" width="1600" height="900"><figcaption>Blindness in v28</figcaption></figure></div>
+        <div class="ver-sub">
+          <h4><code>v28</code>When the game takes your sight</h4>
+          <ul>
+            <li><span class="k-fix">Fixed</span>The Darkness effect of the Warden and the sculk shrieker now works: you see about 15 blocks, the rest is black, and the light pulses.</li>
+            <li><span class="k-fix">Fixed</span>With Blindness you see about 5 blocks. Before, the picture only got darker.</li>
+            <li><span class="k-fix">Fixed</span>Water and glass no longer mirror a bright sky that you cannot see.</li>
+            <li><span class="k-imp">Improved</span>The black closes in and opens again smoothly, with no flash when the effect ends.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ver-panel" role="tabpanel" id="v27" aria-labelledby="t-v27" hidden>
+        <div class="ver-head"><h3>v27 · Moon phases</h3><span class="pill">Prism and Spectrum</span></div>
         <div class="seq frame in-panel" role="group" aria-roledescription="carousel" aria-label="Pictures of v27"><figure><img src="../img/v27-bay-p.jpg" alt="A bay at night under a full moon: bright ground and a shining reflection on the water" loading="lazy" width="1600" height="900"><figcaption>Bay</figcaption></figure><figure><img src="../img/v27-full-p.jpg" alt="Full moon: the landscape is bright and the shadows are clear" loading="lazy" width="1600" height="900"><figcaption>Full moon</figcaption></figure><figure><img src="../img/v27-new-p.jpg" alt="New moon, same place and time: a dark night under the stars" loading="lazy" width="1600" height="900"><figcaption>New moon</figcaption></figure></div>
         <div class="ver-sub">
           <h4><code>v27</code>The moon changes the night</h4>
@@ -123,7 +137,7 @@
         </div>
       </div>
       <div class="ver-panel" role="tabpanel" id="v24" aria-labelledby="t-v24" hidden>
-        <div class="ver-head"><h3>v24 · Nether update</h3><span class="pill">Prism and Spectrum</span></div>
+        <div class="ver-head"><h3>v24 · Nether update</h3><span class="pill old">Spark and higher</span></div>
         <div class="seq frame in-panel" role="group" aria-roledescription="carousel" aria-label="Pictures of v24"><figure><img src="../img/v24-nether-p.jpg" alt="Warped forest in the Nether with lava falls and glowstone lighting the ceiling" loading="lazy" width="1600" height="900"><figcaption>Warped forest</figcaption></figure><figure><img src="../img/v24-crimson-p.jpg" alt="A red biome of the Nether, lit by lava falls" loading="lazy" width="1600" height="900"><figcaption>Lava falls</figcaption></figure><figure><img src="../img/v24-glowstone-p.jpg" alt="A Nether cave lit by a cluster of glowstone" loading="lazy" width="1600" height="900"><figcaption>Glowstone</figcaption></figure></div>
         <div class="ver-sub">
           <h4><code>v24</code>Light in the Nether</h4>
@@ -166,7 +180,7 @@
         </div>
       </div>
       <div class="ver-panel" role="tabpanel" id="v21" aria-labelledby="t-v21" hidden>
-        <div class="ver-head"><h3>v21 · PBR materials</h3><span class="pill old">Spark and higher, up to v21v10</span></div>
+        <div class="ver-head"><h3>v21 · PBR materials</h3><span class="pill old">Free, up to v21v10</span></div>
         <div class="seq frame in-panel" role="group" aria-roledescription="carousel" aria-label="Pictures of v21"><figure><img src="../img/v21-glass-p.jpg" alt="A wooden house with a wall of stained glass in every color, at golden hour" loading="lazy" width="1600" height="900"><figcaption>Stained glass</figcaption></figure><figure><img src="../img/v21-night-p.jpg" alt="A portal, candles and torches at night" loading="lazy" width="1600" height="900"><figcaption>Night</figcaption></figure></div>
         <div class="ver-sub">
           <h4><code>v21v4 – v21v10</code>Revisions of v21: lighting and fixes</h4>
@@ -289,7 +303,7 @@
     <div><h2>More by MoonWalk</h2><a href="../textures/index.html">Lumina textures</a><a href="../mods/index.html">MCP MoonBridge mod</a></div>
     <div><h2>Community</h2><a href="https://discord.gg/TyTVbm5VgA" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Patreon</a><a href="../index.html#moonwalk">MoonWalk</a></div>
   </div>
-  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v27 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
+  <div class="legal"><p>Prisma PTGI · made by MoonWalk · © 2026 MoonWalk, all rights reserved</p><p>You may use it to play, record videos, stream and post screenshots, crediting Prisma PTGI by MoonWalk. Copying, redistributing, modifying or using any part of the pack (code, algorithms, values) to create other shaders is not allowed without written permission. The full license is in the LICENSE.txt file inside the shaderpack.</p><p>In-game captures: Prisma PTGI v20, HIGH profile, 2560 × 1440; the newer pictures of v21 to v28 are in-game screenshots too. The LabPBR illustration is a drawing, and the moving background is a small voxel world drawn live by this page, with its own 16x textures: it is not Minecraft and not the shaderpack itself. Minecraft is a trademark of Mojang Studios; Prisma PTGI is not affiliated with Mojang or Microsoft.</p></div>
 </div></footer>
 
 <div class="clock" hidden>
