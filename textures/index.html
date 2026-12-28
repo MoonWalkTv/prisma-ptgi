@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumina · a PBR texture pack by MoonWalk</title>
-<meta name="description" content="Lumina by MoonWalk: a Minecraft Java texture pack in 256x and 512x with LabPBR normal and specular maps. Included in the Spectrum plan on Patreon.">
+<meta name="description" content="Lumina by MoonWalk: a realistic Minecraft Java texture pack in 128x made from photo scans, with LabPBR support. Version 1.9 is out. Included in the Spectrum plan on Patreon.">
 <meta property="og:title" content="Lumina · by MoonWalk">
 <meta property="og:url" content="https://prismaptgi.com/textures/">
-<meta property="og:image" content="https://prismaptgi.com/img/warmocean-p.jpg">
+<meta property="og:image" content="https://prismaptgi.com/img/lumina19-blocks-p.jpg">
 <meta name="theme-color" content="#0b0e16">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="../more.css">
@@ -20,6 +20,7 @@
 .picks button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .3s var(--ease); } .picks button:hover { transform: translateY(-4px); }
 .picks button img { width: 100%; border-radius: 8px; } .picks button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--sun); }
 .flat { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 12px; background: #1a1f2c; color: #fff; font: 600 1rem/1.2 var(--body); cursor: pointer; }
+#new .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
 @media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -30,9 +31,20 @@
 <main>
   <div class="wrap hero">
     <h1>Lumina: blocks that catch the light</h1>
-    <p class="lead">A texture pack for Minecraft Java by MoonWalk, in 256x and 512x, with LabPBR normal and specular maps. Included in the <a href="../download/index.html">Spectrum plan</a>.</p>
+    <p class="lead">Lumina 1.9 is out: a realistic texture pack by MoonWalk, made from photo scans, in 128x for Minecraft Java 26.2, with LabPBR support. Included in the <a href="../download/index.html">Spectrum plan</a>.</p>
     <div class="actions"><a class="btn" href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">Get Lumina on Patreon</a><a class="btn ghost" href="#try">Try the light</a></div>
   </div>
+
+  <section class="sec" id="new"><div class="wrap">
+    <h2 data-in>Lumina 1.0 to 1.9: the first release</h2>
+    <div class="grid">
+      <figure data-in style="--i:0"><img src="../img/lumina19-blocks-p.jpg" alt="Lumina terrain, ore, wood and plant blocks lined up on white pillars" loading="lazy" width="1600" height="900"><figcaption><b>Terrain and ores:</b> grass with overlapping edges, dirt, stone, andesite, diorite, granite, deepslate, sand, red sand, gravel, clay; coal, iron, copper, gold and diamond ores.</figcaption></figure>
+      <figure data-in style="--i:1"><img src="../img/lumina19-building-p.jpg" alt="Stone brick variants, spruce wood and furnaces with Lumina" loading="lazy" width="1600" height="900"><figcaption><b>Wood and building:</b> the whole oak set, spruce planks and logs, stone bricks in four variants, crafting table, furnaces, smoker, glass and torches.</figcaption></figure>
+      <figure data-in style="--i:2"><img src="../img/lumina19-animals-p.jpg" alt="Cows, a mooshroom, sheep and pigs with Lumina" loading="lazy" width="1600" height="900"><figcaption><b>Animals:</b> cows, mooshrooms, sheep and pigs, adults and babies.</figcaption></figure>
+      <figure data-in style="--i:3"><img src="../img/lumina19-tools-p.jpg" alt="Diamond and iron tools above a meadow with 3D plants" loading="lazy" width="1600" height="900"><figcaption><b>Tools and plants:</b> diamond and iron sword, pickaxe, axe, shovel, hoe and spear with new icons and 3D models in hand; 3D grass, ferns, flowers, bushes and dry grass.</figcaption></figure>
+    </div>
+    <p class="note" data-in>Pictures taken with the Prisma PTGI shaders.</p>
+  </div></section>
 
   <section class="sec" id="try"><div class="wrap">
     <h2 data-in>Move the light over a block</h2>
@@ -42,7 +54,7 @@
         <p>Pick a block, then move your mouse or finger over it. The bumps and grooves come from the normal map shipped with the pack.</p>
         <div class="picks" id="picks"></div>
         <button type="button" class="flat" id="flat" aria-pressed="false">Show without the normal map</button>
-        <p class="note">A small preview drawn by this page, at a lower resolution than the pack. In game the look depends on your shaderpack.</p>
+        <p class="note">A small preview drawn by this page. In game the look depends on your shaderpack.</p>
       </div>
     </div>
   </div></section>
@@ -50,9 +62,9 @@
   <section class="sec"><div class="wrap">
     <h2 data-in>How to get it</h2>
     <ol class="steps grid">
-      <li class="glass" data-in style="--i:0"><h3>Join Spectrum</h3><p>Open <a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">MoonWalk's Patreon</a> join the Spectrum plan and download Lumina in 256x or 512x.</p></li>
-      <li class="glass" data-in style="--i:1"><h3>Drop it in the folder</h3><p>Put the pack in <code>.minecraft/resourcepacks</code>. In game: Options, Resource Packs, then move Lumina to the right.</p></li>
-      <li class="glass" data-in style="--i:2"><h3>Turn on the shaders</h3><p>The normal and specular maps need a shaderpack that reads LabPBR, such as <a href="../index.html">Prisma PTGI</a>.</p></li>
+      <li class="glass" data-in style="--i:0"><h3>Join Spectrum</h3><p>Open <a href="https://www.patreon.com/cw/MoonWalkTv/membership" target="_blank" rel="noopener">MoonWalk's Patreon</a> join the Spectrum plan and download the four Lumina 1.9 files: basic, addon, items and mobs.</p></li>
+      <li class="glass" data-in style="--i:1"><h3>Drop it in the folder</h3><p>Put the four files in <code>.minecraft/resourcepacks</code>. In game: Options, Resource Packs, then move them to the right. From bottom to top: basic, addon, items, mobs.</p></li>
+      <li class="glass" data-in style="--i:2"><h3>Turn on the shaders</h3><p>The normal and specular maps need a shaderpack that reads LabPBR, such as <a href="../index.html">Prisma PTGI</a>. Grass edges and non-repeating terrain also need Continuity (Fabric) or OptiFine.</p></li>
     </ol>
   </div></section>
 </main>
@@ -63,7 +75,7 @@
 <script src="../more.js"></script>
 <script>
 (function () {
-  const names = "stone_bricks deepslate_tiles mossy_stone_bricks tuff_bricks cobblestone oak_planks cherry_planks bricks diamond_ore gold_block copper_block amethyst_block obsidian polished_blackstone_bricks prismarine_bricks red_nether_bricks".split(" ");
+  const names = "stone_bricks mossy_stone_bricks cracked_stone_bricks stone andesite diorite granite deepslate gravel oak_planks spruce_planks oak_log coal_ore iron_ore gold_ore diamond_ore".split(" ");
   const tile = document.getElementById("tile"), g = tile.getContext("2d"), picks = document.getElementById("picks"), flat = document.getElementById("flat"), N = 192;
   let color, normal, current, light = { x: .2, y: .2 }, moved = false, plain = false, queued = false;
   const image = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
